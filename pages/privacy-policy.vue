@@ -12,7 +12,7 @@
 const { $asset } = useNuxtApp()
 
 useHead({
-  title: "Privacy Policy | GCC School",
+  title: "Privacy Policy | How GCC School Protects Your Data",
   meta: [
     { name: "description", content: "Your privacy matters to us. Read the GCC School privacy policy to understand how we collect, protect, and securely manage your personal data and information." },
     // Open Graph
@@ -22,7 +22,7 @@ useHead({
     },
     {
       property: "og:title",
-      content: "Privacy Policy | GCC School",
+      content: "Privacy Policy | How GCC School Protects Your Data",
     },
     {
       property: "og:description",
@@ -54,7 +54,7 @@ useHead({
     },
     {
       name: "twitter:title",
-      content: "Privacy Policy | GCC School",
+      content: "Privacy Policy | How GCC School Protects Your Data",
     },
     {
       name: "twitter:description",

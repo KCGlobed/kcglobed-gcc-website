@@ -6,9 +6,9 @@
                     <div class="contact-content mb-5 text-center">
                         <div class="section-title">
                             <span class="sub-title">Join Us</span>
-                            <h2 class="heading reveal3">
+                            <h1 class="heading reveal3">
                                 Become a Campus CEO (Faculty)
-                            </h2>
+                            </h1>
                             <p class="reveal3">
                                 Empower your students and lead the change on your campus. Connect your institution with
                                 career opportunities and professional growth. Apply now to become a Campus CEO

@@ -2,7 +2,7 @@
   <div class="privacy-policy-warp ptb-100">
     <div class="container">
       <div class="privacy-policy-content">
-        <h3>Payment & Refund Policy</h3>
+        <h1>Payment & Refund Policy</h1>
 
         <div class="main-content">
           <p>

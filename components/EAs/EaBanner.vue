@@ -1,5 +1,6 @@
 <template>
     <div class="hero-warp">
+        <h1 class="visually-hidden">US Taxation Program</h1>
         <Swiper :loop="banners.length > 1" :effect="'fade'" :speed="2000" :pagination="{
             el: '.swiper-pagination2',
             clickable: true,

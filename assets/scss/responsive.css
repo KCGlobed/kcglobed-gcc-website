@@ -107,6 +107,7 @@
     margin-bottom: 35px;
   }
 
+  .section-title h1,
   .section-title h2 {
     font-size: 22px;
     margin-bottom: 0;
@@ -2233,6 +2234,7 @@
     display: block;
   }
 
+  .section-title h1,
   .section-title h2 {
     font-size: 30px;
     margin-bottom: 0;

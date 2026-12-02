@@ -13,7 +13,7 @@
 const { $asset } = useNuxtApp()
 
 useHead({
-  title: "Student Login | GCC School",
+  title: "Student Login | Access Your GCC School Account",
 
   meta: [
     {
@@ -29,7 +29,7 @@ useHead({
     },
     {
       property: "og:title",
-      content: "Student Login | GCC School",
+      content: "Student Login | Access Your GCC School Account",
     },
     {
       property: "og:description",
@@ -61,7 +61,7 @@ useHead({
     },
     {
       name: "twitter:title",
-      content: "Student Login | GCC School",
+      content: "Student Login | Access Your GCC School Account",
     },
     {
       name: "twitter:description",

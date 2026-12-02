@@ -2,7 +2,7 @@
   <div class="privacy-policy-warp ptb-100">
     <div class="container">
       <div class="privacy-policy-content">
-        <h3>Privacy Policy</h3>
+        <h1>Privacy Policy</h1>
         <h4>Please read the following carefully</h4>
         <h6 style="margin-top: 1rem;">We are Committed to Privacy</h6>
         <!-- <span>Last Updated: November 29, 2024</span> -->
