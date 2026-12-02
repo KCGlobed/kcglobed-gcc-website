@@ -2,7 +2,7 @@
     <section class="faq-section ptb-100">
         <div class="container">
             <div class="section-title text-center mb-50">
-                <span class="subtitle">Got Questions?</span>
+                <!-- <span class="subtitle">Got Questions?</span> -->
                 <h2>Frequently Asked <span class="highlight">Questions</span></h2>
                 <p>Everything you need to know about GCC School, NFET, and your future career in Global Capability Centres.
                 </p>
@@ -94,7 +94,7 @@ const faqs = [
     {
         category: 0,
         question: 'Who leads GCC School?',
-        answer: 'GCC School is led by Dr. Kamal Chhabra and Prof. (Dr.) Manpreet Singh Manna, Executive Director, GCC School.'
+        answer: 'GCC School is led by Dr. Kamal Chhabra, a U.S. Certified Public Accountant (CPA) and Indian Chartered Accountant (CA), with over 20 years of experience in leading consulting firms.'
     },
     {
         category: 0,
@@ -387,6 +387,16 @@ const accordionStyle = (index: number) => {
     color: #0d0d25;
     margin-bottom: 20px;
     letter-spacing: -1px;
+}
+
+.section-title h2::after {
+    content: "";
+    display: block;
+    width: 70px;
+    height: 4px;
+    background: #F1A63E;
+    margin: 18px auto 0;
+    border-radius: 10px;
 }
 
 .section-title p {
