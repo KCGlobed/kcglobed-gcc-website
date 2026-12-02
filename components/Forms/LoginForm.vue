@@ -20,7 +20,7 @@
                 </div>
 
                 <div class="">
-                    <h5 style="text-align: center; margin-bottom:15px;" class="">Welcome to GCC School</h5>
+                    <h1 style="text-align: center; margin-bottom:15px;" class="h5">Welcome to GCC School</h1>
                 </div>
 
                 <form class="login-form" novalidate @submit.prevent="handleSubmit">
@@ -243,11 +243,6 @@ async function handleSubmit() {
     }
 }
 
-// --- Meta ---
-useHead({
-    title: 'Sign In',
-    meta: [{ name: 'description', content: 'Sign in to your account.' }],
-})
 </script>
 
 <style scoped lang="scss">

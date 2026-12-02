@@ -12,7 +12,7 @@
 const { $asset } = useNuxtApp()
 
 useHead({
-  title: "Terms & Conditions | GCC School",
+  title: "Terms & Conditions | GCC School Website Use & Services",
   meta: [
     { name: "description", content: "Read the official terms and conditions for using the GCC School website, services, and academic programs. Stay informed about our guidelines and policies." },
     {
@@ -21,7 +21,7 @@ useHead({
     },
     {
       property: "og:title",
-      content: "Terms & Conditions | GCC School",
+      content: "Terms & Conditions | GCC School Website Use & Services",
     },
     {
       property: "og:description",
@@ -53,7 +53,7 @@ useHead({
     },
     {
       name: "twitter:title",
-      content: "Terms & Conditions | GCC School",
+      content: "Terms & Conditions | GCC School Website Use & Services",
     },
     {
       name: "twitter:description",

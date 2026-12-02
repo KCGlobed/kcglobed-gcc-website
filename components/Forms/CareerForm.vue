@@ -6,9 +6,9 @@
                     <div class="contact-content mb-5 text-center">
                         <div class="section-title">
                             <span class="sub-title">Careers</span>
-                            <h2 class="heading reveal3">
+                            <h1 class="heading reveal3">
                                 Grow With Us
-                            </h2>
+                            </h1>
                             <p class="reveal3">
                                 Join our team and help shape the future of education. Apply now!
                             </p>

@@ -245,8 +245,13 @@ const { data: blogsData, pending, error, refresh } = useFetch(`${apiBase}/api/bl
       console.log(data.length,'-----data')
     // Extract total results from the pagination object provided by the backend
     const total = res.pagination?.total_results || res.count || res.total || data.length;
-    
-    return { data, total };
+
+    // Keep only what BlogCard renders; full blog content was ~318 KB of page payload
+    const cards = data.map(({ id, slug, title, featuredImage, categories, published_at }) => ({
+      id, slug, title, featuredImage, categories, published_at,
+    }));
+
+    return { data: cards, total };
   }
 });
 

@@ -9,7 +9,8 @@
 
                 <!-- Content + Dots stacked in one column -->
                 <div class="content-wrap">
-                    <h1 class="slide-heading" v-html="heading" />
+                    <!-- Same heading on every slide: only the first is the page H1 -->
+                    <component :is="i === 0 ? 'h1' : 'h2'" class="slide-heading" v-html="heading" />
                     <p class="slide-desc">{{ description }}</p>
                 </div>
                 <div class="dots">

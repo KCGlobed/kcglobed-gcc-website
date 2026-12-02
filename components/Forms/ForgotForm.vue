@@ -20,7 +20,7 @@
                 <!-- Default: request reset -->
                 <template v-if="!submitted">
                     <div class="card-header">
-                        <p class="card-title">Forgot your password?</p>
+                        <h1 class="card-title">Forgot your password?</h1>
                     </div>
 
                     <form class="login-form" novalidate @submit.prevent="handleSubmit">

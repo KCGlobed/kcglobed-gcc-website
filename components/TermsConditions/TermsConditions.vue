@@ -2,7 +2,7 @@
   <div class="privacy-policy-warp ptb-100">
     <div class="container">
       <div class="privacy-policy-content">
-        <h3>Terms and Conditions of Use of this Website Agreement</h3>
+        <h1>Terms and Conditions of Use of this Website Agreement</h1>
         <h6>Please read this license agreement carefully before using this site.</h6>
         <!-- <span>Last Updated: November 27, 2024</span> -->
         <div class="main-content">
