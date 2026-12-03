@@ -3,7 +3,7 @@
     <div class="container">
       <div class="privacy-policy-content">
         <h1>Terms and Conditions of Use of this Website Agreement</h1>
-        <h6>Please read this license agreement carefully before using this site.</h6>
+        <p class="h6">Please read this license agreement carefully before using this site.</p>
         <!-- <span>Last Updated: November 27, 2024</span> -->
         <div class="main-content">
           <!-- <h4>1. Introduction</h4> -->
@@ -17,9 +17,9 @@
             terms, please do not use this site. GCC School may revise and update this agreement at any time. Your
             continued usage of the website will mean you accept those changes.
           </p>
-          <h6>
+          <h2 class="h6">
             License and Restrictions :
-          </h6>
+          </h2>
           <p>
             GCC School authorizes you to browse and print pages of the GCC School’s website solely for personal,
             educational, and informational purposes.
@@ -74,7 +74,7 @@
             All rights not expressly granted herein are reserved to KC Global Edutech Private Limited and its licensors.
 
           </p>
-          <h6>Disclaimer :</h6>
+          <h2 class="h6">Disclaimer :</h2>
           <p>
             <b>
               You agree that: <br>
@@ -83,9 +83,9 @@
             feedback contained on the GCC School’s website are for informational purposes only.
 
           </p>
-          <h6>
+          <h2 class="h6">
             Warranty and Limited Liability :
-          </h6>
+          </h2>
           <p>
             The use of the GCC School’s Website and the Content is at your own risk. When using the GCC School’s
             Website, information will be transmitted over a medium that is beyond the control and jurisdiction of KC
@@ -101,9 +101,9 @@
             MERCHANTABILITY, AND NON-INFRINGEMENT OF THIRD PARTIES' RIGHTS.
 
           </p>
-          <h6>
+          <h2 class="h6">
             Advertisement :
-          </h6>
+          </h2>
           <p>
             <NuxtLink href="https://gccschool.com" target="_blank"> https://gccschool.com/</NuxtLink> does not include
             any
@@ -117,16 +117,16 @@
             Edutech Private Limited and GCC School does not endorse any product advertised on third-party websites.
 
           </p>
-          <h6>Indemnity :</h6>
+          <h2 class="h6">Indemnity :</h2>
           <p>
             You agree to defend, indemnify, and hold KC Global Edutech Private Limited, its officers, directors,
             employees, agents, licensors, and suppliers, harmless from and against any claims, actions or demands,
             liabilities and settlements including without limitation, reasonable legal and accounting fees, resulting
             from, or alleged to result from, your violation of these Terms and Conditions.
           </p>
-          <h6>
+          <h2 class="h6">
             Termination :
-          </h6>
+          </h2>
           <p>
             You may terminate this agreement at any time by stopping use of the GCC School’s Website.
           </p>
@@ -138,9 +138,9 @@
             If you violate any of these Terms and Conditions, your permission to use the Content automatically
             terminates.
           </p>
-          <h6>
+          <h2 class="h6">
             General :
-          </h6>
+          </h2>
           <p>
             You expressly agree that exclusive jurisdiction for any dispute with KC Global Edutech Private Limited or
             GCC School, or in any way relating to your use of the GCC School’s Website, resides in the courts and you
@@ -164,10 +164,10 @@
             and GCC School with respect to the use of the GCC School’s Website and Content. Your use of the GCC School’s
             Website is also subject to the Privacy Policy.
           </p>
-          <h6>Additional Terms & Conditions – Eligibility & Selection Process</h6>
-          <h6>
+          <h2 class="h6">Additional Terms & Conditions – Eligibility & Selection Process</h2>
+          <h3 class="h6">
             1. Declaration & Eligibility Confirmation
-          </h6>
+          </h3>
           <p>
             By selecting the declaration checkbox while submitting the <b>“Apply Now”</b> form and/or proceeding with
             <b>“Pay
@@ -197,9 +197,9 @@
             <b>immediate
               disqualification</b>, at the sole discretion of KC Global Edutech Private Limited
           </p>
-          <h6>
+          <h3 class="h6">
             2. NFET Assessment & Result Disclosure
-          </h6>
+          </h3>
           <ul>
             <li>
               Upon completion of the <b> NFET (National Finance Eligibility Test), candidates will receive only the
@@ -224,9 +224,9 @@
               under any circumstances.
             </li>
           </ul>
-          <h6>
+          <h3 class="h6">
             3. Selection Process
-          </h6>
+          </h3>
           <ul>
             <li>
               The entire selection process shall be conducted strictly on a <b>merit basis</b>.
@@ -260,9 +260,9 @@
               GCC School is powered by KC Global Edutech Private Limited (KC GlobEd).
             </b>
           </p>
-          <h6>
+          <h3 class="h6">
             4. Disqualification Clause
-          </h6>
+          </h3>
           <p>
             KC Global Edutech Private Limited reserves the right to disqualify any candidate at any stage if:
           </p>
@@ -272,7 +272,7 @@
             <li>The candidate does not meet the prescribed eligibility criteria
             </li>
           </ul>
-          <h6>5. Communication Consent</h6>
+          <h3 class="h6">5. Communication Consent</h3>
           <p>
             By submitting the application, you expressly consent to receive communications from <b>GCC School / KC
               Global
@@ -287,7 +287,7 @@
             Such communication may include updates, notifications, and other relevant information regarding the
             application and selection process.
           </p>
-          <h6>6. Final Authority</h6>
+          <h3 class="h6">6. Final Authority</h3>
           <p>
             All decisions regarding eligibility, assessment outcomes, shortlisting, and final selection shall rest
             solely with <b>KC Global Edutech Private Limited</b>, and such decisions shall be <b>final, binding, and

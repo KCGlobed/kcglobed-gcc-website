@@ -217,6 +217,11 @@ export default defineNuxtConfig({
     },
     // Allow large file uploads through the profile proxy without body-size limits
     routeRules: {
+      // HSTS: browsers only use HTTPS for this site from now on (SEO audit: "no HSTS support").
+      // One year, this host only (no includeSubDomains, so other subdomains are not affected).
+      // www.gccschool.com is redirected by nginx before it reaches Nuxt, so its
+      // server block needs the same header in the nginx config.
+      '/**': { headers: { 'Strict-Transport-Security': 'max-age=31536000' } },
       '/api/proxy-profile-update': {
         // Disable automatic body parsing so the raw stream can be forwarded
         // directly to Django. Nitro's default body parser would buffer the

@@ -53,6 +53,9 @@
                   <li>
                     <NuxtLink to="/blogs">Blogs</NuxtLink>
                   </li>
+                  <li>
+                    <NuxtLink to="/news">News</NuxtLink>
+                  </li>
                   <li class="apply-now-li">
                     <button class="footer-apply-btn" @click="openApplyModal">Apply Now</button>
                   </li>
