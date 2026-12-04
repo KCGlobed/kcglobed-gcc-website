@@ -9,8 +9,8 @@
         <div class="main-content">
           <p>
             This privacy statement discloses the privacy practices of KC Global Edutech Private Limited, (owner of the
-            brand KC GlobEd and GCC School) for the website located at <NuxtLink to="https://www.gccschool.com"
-              target="_blank">https://www.gccschool.com</NuxtLink> (the “Site”), related
+            brand KC GlobEd and GCC School) for the <NuxtLink to="/">GCC School website</NuxtLink> at gccschool.com
+            (the “Site”), related
             services, and Email communication to @ info@gccschool.com domain.
           </p>
           <p>
