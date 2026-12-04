@@ -1,26 +1,26 @@
 <template>
     <div class="campus-banner">
-        <!-- Slides -->
+        <!-- Slides: background images only. The heading and text are rendered once (below),
+             so the page has a single H1 and no repeated slide headings. -->
         <transition-group name="slide-fade" tag="div" class="slides-container">
             <div v-for="(slide, i) in slides" v-show="current === i" :key="slide.id" class="slide"
                 :style="{ backgroundImage: `url(${slide.image})` }">
                 <!-- Dark overlay -->
                 <div class="overlay" />
-
-                <!-- Content + Dots stacked in one column -->
-                <div class="content-wrap">
-                    <!-- Same heading on every slide: only the first is the page H1 -->
-                    <!-- Plain tags: v-html on a dynamic <component> is not server-rendered -->
-                    <h1 v-if="i === 0" class="slide-heading" v-html="heading" />
-                    <h2 v-else class="slide-heading" v-html="heading" />
-                    <p class="slide-desc">{{ description }}</p>
-                </div>
-                <div class="dots">
-                    <span v-for="(_, j) in slides" :key="j" class="dot" :class="{ active: current === j }"
-                        @click="goTo(j)" />
-                </div>
             </div>
         </transition-group>
+
+        <!-- Content shown over every slide -->
+        <div class="hero-layer">
+            <div class="content-wrap">
+                <h1 class="slide-heading">Campus Life at GCC School, <em class="accent">DLF Cyber City</em></h1>
+                <p class="slide-desc">{{ description }}</p>
+            </div>
+        </div>
+        <div class="dots">
+            <span v-for="(_, j) in slides" :key="j" class="dot" :class="{ active: current === j }"
+                @click="goTo(j)" />
+        </div>
     </div>
 </template>
 
@@ -32,8 +32,7 @@ import campus2 from '../../assets/img/campus/image2.jpg';
 import campus3 from '../../assets/img/campus/image4.jpg';
 import campusHero from '../../assets/img/campus/image3.jpg';
 
-const heading = `Our campus is nestled within the vibrant <em class="accent">DLF Cyber City, located in Building 9B.</em>`;
-const description = `You'll find yourself in the hub of India's GCCs and leading Fortune 500 firms, creating unparalleled opportunities for networking and growth for you.`;
+const description = `GCC School's campus is on the 16th floor of Building 9B, DLF Cyber City, Sector 24, Gurugram. You study a few floors away from the Global Capability Centres and Fortune 500 firms you are preparing to join. That closeness shapes daily life here: industry leaders walk in for roundtables, and networking happens in the same building where you attend class.`;
 
 const slides = [
     { id: 1, image: campus1 },
@@ -87,6 +86,21 @@ onUnmounted(() => { if (timer) clearInterval(timer); });
     padding-left: clamp(24px, 14vw, 260px);
 }
 
+/* ── Content layer over the slides (same placement the per-slide content had) ── */
+.hero-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    padding-left: clamp(24px, 14vw, 260px);
+    pointer-events: none;
+}
+
+.hero-layer .content-wrap {
+    pointer-events: auto;
+}
+
 /* ── Gradient overlay (matches colour picker) ─────────────── */
 .overlay {
     position: absolute;
@@ -131,7 +145,7 @@ onUnmounted(() => { if (timer) clearInterval(timer); });
     font-size: 13.5px;
     color: rgba(255, 255, 255, 0.80);
     line-height: 1.75;
-    max-width: 340px;
+    max-width: 560px;
     margin: 0 0 28px;
 }
 
@@ -147,6 +161,7 @@ onUnmounted(() => { if (timer) clearInterval(timer); });
     display: flex;
     gap: 10px;
     align-items: center;
+    z-index: 3;
 }
 
 .dot {
@@ -196,6 +211,12 @@ onUnmounted(() => { if (timer) clearInterval(timer); });
     }
 
     /* ✅ Better cinematic overlay */
+    .hero-layer {
+        align-items: flex-end;
+        justify-content: center;
+        padding: 0 18px 70px;
+    }
+
     .overlay {
         background: linear-gradient(189.93deg, rgba(0, 0, 0, 0) 8.48%, rgba(0, 0, 0, 0.97) 69.11%);
 

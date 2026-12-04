@@ -3,27 +3,25 @@
         <div class="container">
             <div class="row">
                 <div class="col-lg-12">
-                    <h2>Testing Window & Slot Booking</h2>
+                    <h2>NFET Exam Dates and Slot Booking</h2>
                     <p>Select your preferred date and time</p>
                 </div>
                 <div class="exam-window">
                     <p>Examination Window</p>
-                    <h2>March 10 - June 27 2026</h2>
-                    <p class="daily-slot">Daily Slots Available</p>
+                    <p class="exam-window-dates">March 10 - June 27 2026</p>
+                    <p class="daily-slot">Slots run daily during the testing window. Seats in each slot are limited, so book early.</p>
 
                     <p class="discription">Select your preferred date and time and take the first decisive step toward
                         global career
                         opportunities.</p>
-                    <button data-bs-toggle="modal" data-bs-target="#testingWindowApplyModal">Apply Now</button>
+                    <button data-bs-toggle="modal" data-bs-target="#siteApplyNowModal">Apply Now</button>
 
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Apply Now Modal -->
-    <CommonDossierModal modal-id="testingWindowApplyModal" modal-title="Apply Now"
-        subtitle="Enter your details to complete your application" mode="apply" />
+    <!-- Apply Now: the button above opens the site-wide form (#siteApplyNowModal, layouts/MobileDeviceNavbar.vue) -->
 </template>
 <script setup lang="ts">
 </script>
@@ -119,6 +117,16 @@
     /* 155.556% */
 }
 
+/* Dates were an <h2>; now a paragraph with the same look */
+.exam-window p.exam-window-dates {
+    color: #FAFAFA;
+    font-family: Inter;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 48px;
+    margin-bottom: 0.5rem;
+}
+
 @media (max-width: 768px) {
     .testing-window {
         padding: 40px 0px;
@@ -133,7 +141,7 @@
         padding: 24px;
     }
 
-    .exam-window h2 {
+    .exam-window p.exam-window-dates {
         font-size: 24px;
         line-height: 32px;
     }

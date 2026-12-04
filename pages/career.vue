@@ -20,7 +20,7 @@ const { $asset } = useNuxtApp()
 useHead({
     title: "Careers at GCC School | Join Our Team",
     meta: [
-        { name: "description", content: "Build a rewarding career with GCC School. Explore corporate job openings, faculty positions, and exciting growth opportunities within our educational community." },
+        { name: "description", content: "Build your career with GCC School in Gurugram. Apply for roles in academics, sales and marketing, operations, technology, and content and design." },
           // Open Graph
     {
       property: "og:type",
@@ -33,7 +33,7 @@ useHead({
     {
       property: "og:description",
       content:
-        "Explore career opportunities at GCC School and become part of a fast-growing education and finance ecosystem.",
+        "Build your career with GCC School in Gurugram. Apply for roles in academics, sales and marketing, operations, technology, and content and design.",
     },
     {
       property: "og:url",
@@ -65,7 +65,7 @@ useHead({
     {
       name: "twitter:description",
       content:
-        "Explore career opportunities at GCC School and become part of a fast-growing education and finance ecosystem.",
+        "Build your career with GCC School in Gurugram. Apply for roles in academics, sales and marketing, operations, technology, and content and design.",
     },
     {
       name: "twitter:image",

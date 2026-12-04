@@ -10,7 +10,7 @@
 
             <!-- Book Cards Section -->
             <div class="row g-4 justify-content-center mb-30">
-                <img src="../../assets/img/books/EA-book.png" alt="books" style="width: 80%; border-radius: 40px; ">
+                <img src="../../assets/img/books/EA-book.png" alt="TEEE adaptive learning: tailored study plan" style="width: 80%; border-radius: 40px; ">
             </div>
 
             <!-- Steps Grid -->

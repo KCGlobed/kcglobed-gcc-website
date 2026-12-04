@@ -5,16 +5,16 @@
         <!-- Programs Widget -->
         <div class="col-lg-3 col-sm-12">
           <div class="footer-widget">
-            <h3>Programs</h3>
+            <p class="footer-title">Programs</p>
             <ul class="footer-list">
               <li>
-                <NuxtLink to="/programs/acca">AEIAP – International Accounting</NuxtLink>
+                <NuxtLink to="/programs/acca">ACCA – International Accounting (AEIAP)</NuxtLink>
               </li>
               <li>
-                <NuxtLink to="/programs/cpa">AEUAP – US Accounting</NuxtLink>
+                <NuxtLink to="/programs/cpa">US CPA – US Accounting (AEUAP)</NuxtLink>
               </li>
               <li>
-                <NuxtLink to="/programs/ea">AEUTP – US Taxation</NuxtLink>
+                <NuxtLink to="/programs/ea">Enrolled Agent – US Taxation (AEUTP)</NuxtLink>
               </li>
               
               <li>
@@ -27,7 +27,7 @@
         <!-- Quick Links Widget -->
         <div class="col-lg-5 col-sm-12">
           <div class="footer-widget">
-            <h3>Quick Links</h3>
+            <p class="footer-title">Quick Links</p>
             <div class="row">
               <div class="col-lg-12">
                 <ul class="footer-list footer-links-grid">
@@ -42,7 +42,7 @@
                   </li>
                   <li><a href="https://www.kcglobed.com/" target="_blank">KC GlobEd</a></li>
                   <li>
-                    <NuxtLink to="/campus-ceo/student">Ambassador</NuxtLink>
+                    <NuxtLink to="/campus-ceo/student">Campus CEO</NuxtLink>
                   </li>
                   <li>
                     <NuxtLink to="/partner-with-us">Corporate Partner</NuxtLink>
@@ -76,7 +76,7 @@
         </div>
         <div class="col-lg-4 col-sm-12">
           <div class="footer-widget">
-            <h3>Subscribe Newsletter</h3>
+            <p class="footer-title">Subscribe to Our Newsletter</p>
             <div class="footer-form mb-4">
               <form @submit.prevent="subscribe">
                 <input v-model="email" type="email" required class="form-control" placeholder="Enter Email Address" />
@@ -95,7 +95,7 @@
               <div class="row g-4">
                 <div class="col-lg-4 col-md-4">
                   <div class="address-item">
-                    <h6 class="text-white mb-2">Visit us</h6>
+                    <p class="address-title text-white mb-2">Visit us</p>
                     <p>Building 9B , 16th Floor , DLF Cyber City , Sector 24 ,<br />
                       Gurugram , Haryana - 122002</p>
                   </div>
@@ -110,7 +110,7 @@
 
                 <div class="col-lg-4 col-md-4">
                   <div class="address-item">
-                    <h6 class="text-white mb-2">Follow Us</h6>
+                    <p class="address-title text-white mb-2">Follow Us</p>
                     <ul class="social-list">
                       <li>
                         <a href="https://www.facebook.com/share/187jgT5gev/" target="_blank" class="icon">
@@ -149,9 +149,8 @@
     </div>
   </div>
 
-  <!-- Apply Now Modal (footer) -->
-  <DossierModal modal-id="footerApplyModal" modal-title="Apply Now"
-    subtitle="Fill in your details to start your application" mode="apply" />
+  <!-- The Apply Now button opens the site-wide form (#siteApplyNowModal) rendered once
+       in layouts/MobileDeviceNavbar.vue, so the form is not repeated in the HTML here. -->
 </template>
 
 <script setup>
@@ -171,12 +170,8 @@ const handleLogout = () => {
 </script>
 
 <script>
-import { defineAsyncComponent } from 'vue';
 export default {
   name: "MainFooter",
-  components: {
-    DossierModal: defineAsyncComponent(() => import('~/components/Common/DossierModal.vue'))
-  },
   data() {
     return {
       email: "",
@@ -209,14 +204,33 @@ export default {
     },
     async openApplyModal() {
       const { Modal } = await import('bootstrap');
-      const el = document.getElementById('footerApplyModal');
-      if (el) new Modal(el).show();
+      const el = document.getElementById('siteApplyNowModal');
+      if (el) Modal.getOrCreateInstance(el).show();
     }
   }
 };
 </script>
 
 <style scoped>
+/* Footer column labels are <p>, not headings; same look as the global
+   ".footer-widget h3" rule (style.css + responsive.css) they replace. */
+.footer-widget .footer-title {
+  color: var(--white);
+  font-family: var(--headingFont);
+  font-weight: 700;
+  line-height: 1.4;
+  font-size: 20px;
+  margin-top: 0;
+  margin-bottom: 25px;
+}
+
+@media only screen and (max-width: 991px) {
+  .footer-widget .footer-title {
+    font-size: 18px;
+    margin-bottom: 15px;
+  }
+}
+
 .footer-links-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -266,7 +280,10 @@ export default {
   padding-top: 30px;
 }
 
-.address-item h6 {
+.address-item h6,
+.address-item .address-title {
+  font-family: var(--headingFont);
+  line-height: 1.4;
   font-size: 15px;
   font-weight: 600;
   letter-spacing: 0.5px;

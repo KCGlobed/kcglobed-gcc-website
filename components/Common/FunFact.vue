@@ -3,7 +3,7 @@
         <div class="container-fluid p-0">
             <div class="section-title text-center">
                 <h2 class="reveal2">
-                    <span class="highlight">200+</span> GLOBAL HIRING PARTNERS!
+                    <span class="highlight">200+</span> Global Hiring Partners
                 </h2>
                 <p class="max-600 mx-auto">Indulge in Career Accelerating Programs and Placement Drives!</p>
                 <div class="sub-highlight">Get hired by leading companies across diverse industries.</div>
@@ -26,7 +26,7 @@
                         <div class="fun-fact-card">
                             <div class="icon">
                                 <div class="icon style">
-                                    <img :src="funfact.icon" :alt="funfact.alt" loading="lazy" decoding="async" />
+                                    <img :src="funfact.icon" alt="" loading="lazy" decoding="async" />
                                 </div>
                             </div>
                         </div>
@@ -50,7 +50,7 @@
                         <div class="fun-fact-card">
                             <div class="icon">
                                 <div class="icon style">
-                                    <img :src="funfact.icon" :alt="funfact.alt" loading="lazy" decoding="async" />
+                                    <img :src="funfact.icon" alt="" loading="lazy" decoding="async" />
                                 </div>
                             </div>
                         </div>
@@ -73,25 +73,25 @@ export default defineComponent({
         });
 
         const altMap: Record<string, string> = {
-            '2z2634.tif.png': 'standard chartered',
-            '4OQbNb.png': 'BCG',
-            'Group (1).png': 'American Express',
-            'Group (10).png': 'SS Kothari Mehta & Company',
-            'Group (2).png': 'Google',
-            'Group (3).png': 'UBS',
-            'Group (8).png': 'bnp paribas',
-            'Group.png': 'barclays',
-            'Layer 0 (1).png': 'cognizant',
-            'Layer 0.png': 'ASA bakertilly',
-            'Mazars Logo 2C RGB v12.png': 'mazars',
-            'OoWkZd.tif.png': 'bain & company',
-            'Rectangle (6).png': 'BDO',
-            'Rectangle (7).png': 'uniqus',
-            'Vector (2).png': 'goldman sachs',
-            'g3.png': 'coca cola',
-            'layer1 (1).png': 'mckinsey & company',
-            'layer1 (2).png': 'ford',
-            'path3678.png': 'capegimini'
+            '2z2634.tif.png': 'Standard Chartered logo',
+            '4OQbNb.png': 'BCG logo',
+            'Group (1).png': 'American Express logo',
+            'Group (10).png': 'SS Kothari Mehta & Company logo',
+            'Group (2).png': 'Google logo',
+            'Group (3).png': 'UBS logo',
+            'Group (8).png': 'BNP Paribas logo',
+            'Group.png': 'Barclays logo',
+            'Layer 0 (1).png': 'Cognizant logo',
+            'Layer 0.png': 'ASA Baker Tilly logo',
+            'Mazars Logo 2C RGB v12.png': 'Mazars logo',
+            'OoWkZd.tif.png': 'Bain & Company logo',
+            'Rectangle (6).png': 'BDO logo',
+            'Rectangle (7).png': 'Uniqus logo',
+            'Vector (2).png': 'Goldman Sachs logo',
+            'g3.png': 'Coca-Cola logo',
+            'layer1 (1).png': 'McKinsey & Company logo',
+            'layer1 (2).png': 'Ford logo',
+            'path3678.png': 'Capgemini logo'
         };
 
         // Generate the funfacts array based on the images
@@ -101,10 +101,10 @@ export default defineComponent({
 
             // Fallbacks for cases where the exact filename might differ slightly
             if (!altText) {
-                if (filename.includes('Mazars')) altText = 'mazars';
-                else if (filename.includes('2z2634')) altText = 'standard chartered';
-                else if (filename.includes('4OQbNb')) altText = 'BCG';
-                else if (filename.includes('OoWkZd')) altText = 'bain & company';
+                if (filename.includes('Mazars')) altText = 'Mazars logo';
+                else if (filename.includes('2z2634')) altText = 'Standard Chartered logo';
+                else if (filename.includes('4OQbNb')) altText = 'BCG logo';
+                else if (filename.includes('OoWkZd')) altText = 'Bain & Company logo';
             }
 
             return {

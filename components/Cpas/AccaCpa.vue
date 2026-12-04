@@ -5,11 +5,18 @@
             <!-- Main Heading -->
             <div class="cpa-heading-wrapper">
                 <h2 class="cpa-main-heading">
-                    US CPA - THE GLOBAL PASSPORT TO
-                    ACCOUNTING &amp; <span class="highlight">FINANCE CAREERS</span>
+                    US CPA Exam Structure: 3 Core Sections and <span class="highlight">1 Discipline</span>
                 </h2>
 
                 <div class="heading-line"></div>
+
+                <p class="cpa-exam-intro">
+                    The US CPA exam has four sections and takes 16 hours in total. Every candidate sits three core
+                    sections: Financial Accounting and Reporting (FAR), Auditing and Attestation (AUD), and Taxation
+                    and Regulation (REG). You then choose one discipline section: Business Analysis and Reporting
+                    (BAR), Information Systems and Controls (ISC), or Tax Compliance and Planning (TCP). The passing
+                    score for each section is 75.
+                </p>
             </div>
 
             <!-- Content Banner -->
@@ -33,7 +40,7 @@
                 <!-- Right Image -->
                 <div class="cpa-info-image">
                     <div class="card-image-side">
-                        <img src="../../assets/img/aicpa_building.jpg" alt="AICPA Building" loading="lazy"
+                        <img src="../../assets/img/aicpa_building.jpg" alt="AICPA headquarters building" loading="lazy"
                             decoding="async">
                     </div>
                 </div>
@@ -90,6 +97,22 @@
 
 
 /* Yellow underline */
+
+.cpa-exam-intro {
+    max-width: 900px;
+    margin: 20px auto 0;
+    text-align: center;
+    font-size: 18px;
+    color: #666666;
+    line-height: 1.7;
+}
+
+@media (max-width: 767px) {
+    .cpa-exam-intro {
+        font-size: 15px;
+        line-height: 1.6;
+    }
+}
 
 .heading-line {
     width: 20%;

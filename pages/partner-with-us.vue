@@ -18,7 +18,7 @@ const { $asset } = useNuxtApp()
 useHead({
     title: "Partner With GCC School | Collaboration Opportunities",
     meta: [
-        { name: "description", content: "Partner with GCC School to bridge the gap between education and industry. Explore institutional collaborations, affiliate opportunities, and corporate alliances." },
+        { name: "description", content: "Partner with GCC School to connect education and industry. Explore institutional collaborations, affiliate opportunities and corporate alliances." },
         // Open Graph
         {
             property: "og:type",
@@ -32,7 +32,7 @@ useHead({
         {
             property: "og:description",
             content:
-                "Collaborate with GCC School for academic partnerships, industry initiatives, recruitment and educational growth.",
+                "Partner with GCC School to connect education and industry. Explore institutional collaborations, affiliate opportunities and corporate alliances.",
         },
         {
             property: "og:url",
@@ -65,7 +65,7 @@ useHead({
         {
             name: "twitter:description",
             content:
-                "Collaborate with GCC School for academic partnerships, industry initiatives, recruitment and educational growth.",
+                "Partner with GCC School to connect education and industry. Explore institutional collaborations, affiliate opportunities and corporate alliances.",
         },
         {
             name: "twitter:image",

@@ -4,7 +4,7 @@
             <div class="partner-card">
                 <!-- Knowledge Partners -->
                 <div class="partner-group">
-                    <div class="group-header dark-purple">KNOWLEDGE PARTNERS</div>
+                    <h3 class="group-header dark-purple">Knowledge Partners</h3>
                     <div class="partner-rows">
                         <div class="partner-row">
                             <div class="partner-logo">
@@ -42,7 +42,7 @@
 
                 <!-- Testing & Technical Partners -->
                 <div class="partner-group">
-                    <div class="group-header">TESTING & TECHNICAL PARTNERS</div>
+                    <h3 class="group-header">Testing &amp; Technical Partners</h3>
                     <div class="partner-rows">
                         <div class="partner-row">
                             <div class="partner-logo">
@@ -61,7 +61,7 @@
 
                 <!-- Financing Partners -->
                 <div class="partner-group mb-0">
-                    <div class="group-header">FINANCING PARTNERS</div>
+                    <h3 class="group-header">Financing Partners</h3>
                     <div class="financing-logos">
                         <div class="fin-logo">
                             <img src="~/assets/img/companylogo/8.png" alt="HDFC Credila" loading="lazy" decoding="async">
@@ -121,6 +121,9 @@
     font-size: 1.15rem;
     text-transform: uppercase;
     margin: 0;
+    /* Now an <h3>: keep the look of the former <div> (no heading font/line-height). */
+    font-family: inherit;
+    line-height: inherit;
 }
 
 .group-header.dark-purple {

@@ -452,7 +452,9 @@
         "Delhi",
         "New Delhi"
     ],
-    "Dadra and Nagar Haveli": [
+    "Dadra and Nagar Haveli and Daman and Diu": [
+        "Daman",
+        "Diu",
         "Silvassa"
     ],
     "Puducherry": [
@@ -776,5 +778,15 @@
         "Purulia",
         "South 24 Parganas",
         "Uttar Dinajpur"
+    ],
+    "Ladakh": [
+        "Leh",
+        "Kargil"
+    ],
+    "Lakshadweep": [
+        "Kavaratti"
+    ],
+    "Sikkim": [
+        "Gangtok"
     ]
 }

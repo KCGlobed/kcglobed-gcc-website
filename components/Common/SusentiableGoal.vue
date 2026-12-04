@@ -2,7 +2,7 @@
     <div class="sustainable-goals-wrapper">
         <!-- Yellow dots decoration - hidden on mobile -->
         <div class="d-none d-lg-flex align-items-center justify-content-start">
-            <img :src="yellowSquareDots" alt="Yellow Square Dots" class="position-absolute dots-yellow" loading="lazy" decoding="async" />
+            <img :src="yellowSquareDots" alt="" class="position-absolute dots-yellow" loading="lazy" decoding="async" />
         </div>
 
         <!-- Main content -->
@@ -21,14 +21,14 @@
             <div class="goals-grid px-2 px-lg-4 mt-4 mt-lg-5 mb-4 mb-lg-5 mx-3 mx-lg-5">
                 <div v-for="(image, index) in goals" :key="index" class="goal-item"
                     :class="{ 'is-active': activeGoalIndexes.includes(index + 1) }">
-                    <img class="goal-image" :src="$asset(image)" :alt="`Goal ${index + 1}`" loading="lazy" decoding="async" />
+                    <img class="goal-image" :src="$asset(image)" :alt="goalAlts[index]" loading="lazy" decoding="async" />
                 </div>
             </div>
         </div>
 
         <!-- Purple dots decoration - hidden on mobile -->
         <div class="d-none d-lg-flex align-items-center justify-content-end">
-            <img :src="purpleSquareDots" alt="Purple Square Dots" class="position-absolute dots-purple" loading="lazy" decoding="async" />
+            <img :src="purpleSquareDots" alt="" class="position-absolute dots-purple" loading="lazy" decoding="async" />
         </div>
     </div>
 </template>
@@ -65,6 +65,29 @@ export default defineComponent({
             '/media/landing/goal18.svg', // This is likely the "Sustainable Development Goals" logo
         ];
 
+        // Alt text for each image above, in the same order. The UN has 17 SDGs;
+        // the 18th image is the SDG logo, not a goal.
+        const goalAlts = [
+            'SDG 1: No Poverty',
+            'SDG 2: Zero Hunger',
+            'SDG 3: Good Health and Well-being',
+            'SDG 4: Quality Education',
+            'SDG 5: Gender Equality',
+            'SDG 6: Clean Water and Sanitation',
+            'SDG 7: Affordable and Clean Energy',
+            'SDG 8: Decent Work and Economic Growth',
+            'SDG 9: Industry, Innovation and Infrastructure',
+            'SDG 10: Reduced Inequalities',
+            'SDG 11: Sustainable Cities and Communities',
+            'SDG 12: Responsible Consumption and Production',
+            'SDG 13: Climate Action',
+            'SDG 14: Life Below Water',
+            'SDG 15: Life on Land',
+            'SDG 16: Peace, Justice and Strong Institutions',
+            'SDG 17: Partnerships for the Goals',
+            'SDG logo',
+        ];
+
         // Based on the image, goals 4, 5, 8, 10, 17 are colored/active
         const activeGoalIndexes = [4, 5, 8, 10, 17, 18];
 
@@ -72,7 +95,8 @@ export default defineComponent({
             goals,
             yellowSquareDots,
             purpleSquareDots,
-            activeGoalIndexes
+            activeGoalIndexes,
+            goalAlts
         };
     },
 });

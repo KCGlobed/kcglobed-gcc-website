@@ -1,4 +1,7 @@
 <template>
+    <!-- Client-only: a Teleport to "body" rendered on the server does not match on hydration
+         ("Hydration completed but contains mismatches"). The alert only opens after a user action. -->
+    <ClientOnly>
     <Teleport to="body">
         <div v-if="show" class="custom-modal-overlay">
             <div class="custom-modal p-4 position-relative">
@@ -17,6 +20,7 @@
             </div>
         </div>
     </Teleport>
+    </ClientOnly>
 </template>
 
 <script setup lang="ts">

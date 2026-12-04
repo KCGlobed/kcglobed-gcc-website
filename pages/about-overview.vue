@@ -10,8 +10,9 @@
     <AboutCoreValue />
     <AboutIndustryMentor />
     <CommonSubjectMatterExpert />
-    <AboutTechPartner />
     <CommonTrustecoSystem />
+    <!-- Knowledge / Testing & Technical / Financing Partners: H3s under the 'Trusted Ecosystem' H2 -->
+    <AboutTechPartner />
 
 
 
@@ -28,9 +29,9 @@
 const { $asset } = useNuxtApp()
 
 useHead({
-  title: "About GCC School",
+  title: "About GCC School | Get Hired First, Then Trained",
   meta: [
-    { name: "description", content: "Learn about GCC School's vision, leadership and distinctive Get Hired First. Then Trained. model for connecting professional education with corporate opportunities." },
+    { name: "description", content: "Learn about GCC School's vision, leadership and its Get Hired First, Then Trained model that links finance education with corporate hiring." },
     // Open Graph
     {
       property: "og:type",
@@ -38,12 +39,12 @@ useHead({
     },
     {
       property: "og:title",
-      content: "About GCC School",
+      content: "About GCC School | Get Hired First, Then Trained",
     },
     {
       property: "og:description",
       content:
-        "Learn about GCC School's vision, leadership and distinctive Get Hired First. Then Trained. model for connecting professional education with corporate opportunities.",
+        "Learn about GCC School's vision, leadership and its Get Hired First, Then Trained model that links finance education with corporate hiring.",
     },
     {
       property: "og:url",
@@ -78,12 +79,12 @@ useHead({
     },
     {
       name: "twitter:title",
-      content: "About GCC School",
+      content: "About GCC School | Get Hired First, Then Trained",
     },
     {
       name: "twitter:description",
       content:
-        "Learn about GCC School's vision, leadership and distinctive Get Hired First. Then Trained. model for connecting professional education with corporate opportunities.",
+        "Learn about GCC School's vision, leadership and its Get Hired First, Then Trained model that links finance education with corporate hiring.",
     },
     {
       name: "twitter:image",

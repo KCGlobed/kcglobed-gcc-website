@@ -5,9 +5,8 @@
             <div class="section-header">
                 <h2 class="section-title">
 
-                    WORLD'S FIRST SCHOOL, BUILT BY GCC LEADERS TO SHAPE<br /> <span class="highlight">THE NATION'S
-                        FUTURE GCC
-                        TALENT</span>
+                    India's First School Built by GCC Leaders to Shape<br /> <span class="highlight">the Nation's
+                        Future GCC Talent</span>
                 </h2>
                 <h3 class="section-subtitle">
 
@@ -16,7 +15,7 @@
 
             <!-- Features Grid -->
             <div class="d-flex justify-content-center mt-2 gcc-commerce-image">
-                <img src="~/assets/img/common/without_internship.svg" alt="Why choose gcc school" srcset="" loading="lazy" decoding="async">
+                <img src="~/assets/img/common/without_internship.svg" alt="Why choose GCC School" srcset="" loading="lazy" decoding="async">
             </div>
 
         </div>

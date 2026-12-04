@@ -3,11 +3,15 @@
         <div class="container-fluid">
             <div class="inner-hero-content">
                 <h1>
-                    Reimagining
+                    About GCC School: Reimagining
                     <span>Finance Education</span>
                 </h1>
+                <p>GCC School is India's first school for commerce graduates built around the hiring needs of Global
+                    Capability Centres. It was founded by Dr. Kamal Chhabra, a US CPA and CA, author and former EY and
+                    PwC professional, and is backed by KC GlobEd. Our model is Get Hired First, Then Trained: candidates
+                    are selected by employers before classroom training begins.</p>
                 <p>At GCC School, we prepare future professionals by focusing on the core technical skills required by
-                    the GCC industry. candidates gain practical, industry-aligned expertise in finance, audit,
+                    the GCC industry. Candidates gain practical, industry-aligned expertise in finance, audit,
                     accounting, taxation, risk management, and related global business functions through real-world
                     learning experiences from industry mentors.</p>
 

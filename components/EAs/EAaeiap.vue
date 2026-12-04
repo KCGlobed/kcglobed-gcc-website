@@ -2,7 +2,7 @@
     <section class="aeiap-area ptb-100 bg-F8F8F9">
         <div class="container">
             <div class="section-title text-center mb-50">
-                <h2 class="title" style="font-size: 31px;">AI- Enabled US Tax Professional (AEUTP) Program
+                <h2 class="title" style="font-size: 31px;">What the AEUTP Enrolled Agent Program Includes
                     <!-- <span class="highlight"> </span> -->
                 </h2>
 
@@ -15,14 +15,14 @@
                         <div class="flip-card">
                             <!-- Front Side: Logo -->
                             <div class="flip-card-front">
-                                <img style="padding: 15px;" src="../../assets/img/IRS_logo.png" alt="ACCA"
+                                <img style="padding: 15px;" src="../../assets/img/IRS_logo.png" alt="IRS logo"
                                     class="flip-logo-img">
                                 <!-- <p class="flip-hint">Hover to explore</p> -->
                             </div>
                             <!-- Back Side: Content -->
                             <div class="flip-card-back">
                                 <h3 class="card-title-back">US Enrolled Agent (EA)</h3>
-                                <p class="card-desc-back">The US Enrolled Agent (EA) is a globally recognized tax
+                                <p class="card-desc-back">The US Enrolled Agent (EA) is a globally recognised tax
                                     certification authorized by the Internal Revenue Service (IRS), USA. It is one of
                                     the highest credentials for tax professionals, allowing individuals to represent
                                     taxpayers before the IRS in matters related to tax filing, audits, appeals, and
@@ -37,7 +37,7 @@
                     <div class="flip-card-wrapper">
                         <div class="flip-card">
                             <div class="flip-card-front">
-                                <img src="https://www.gccschool.com/_nuxt/2.CtVezq0E.png" alt="British Council"
+                                <img src="~/assets/img/companylogo/2.png" alt="British Council"
                                     class="flip-logo-img">
                                 <!-- <p class="flip-hint">Hover to explore</p> -->
                             </div>
@@ -113,7 +113,7 @@
                             <div class="flip-card-back">
                                 <h3 class="card-title-back">PGCM – Public Accounting</h3>
                                 <p class="card-desc-back">A Post Graduate Certificate in Management (AIMA,
-                                    AICTE-approved) awarded alongside US Tax.</p>
+                                    AICTE-approved) awarded alongside the US Enrolled Agent credential.</p>
                                 <div class="key-benefit-box">
                                     <h4 class="benefit-title">
                                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
@@ -215,12 +215,12 @@
                         <div class="flip-card">
                             <div class="flip-card-front">
                                 <img :src="$asset('static/images/chx.png')"
-                                    alt="CHX Logo" class="flip-logo-img">
+                                    alt="CCH tax software logo" class="flip-logo-img">
                                 <!-- <p class="flip-hint">Hover to explore</p> -->
                             </div>
                             <div class="flip-card-back">
                                 <h3 class="card-title-back">CCH Tax Software</h3>
-                                <p class="card-desc-back">Gain hands-on exposure to professional tax software used for preparing, reviewing, and managing US tax returns efficiently.</p>
+                                <p class="card-desc-back">You will train on CCH, a professional tax software used by US tax teams. The training covers individual and business returns, tax data entry and review, tax calculation and modelling, compliance workflows, error identification and return management.</p>
                                 <div class="course-badges">
                                     <p class="course-badges-title">Key Skills</p>
                                     <ul style="font-size: 11px; color: #4b5563;">
@@ -228,7 +228,7 @@
                                         <li>Tax Data Entry and Review</li>
                                         <li>Tax Calculation &amp; Modeling</li>
                                         <li>Compliance Workflows</li>
-                                        <li>Error Identification & Return Managemen</li>
+                                        <li>Error Identification & Return Management</li>
                                     </ul>
                                     <!-- <p>This makes the distinction clearer:</p> -->
                                 </div>

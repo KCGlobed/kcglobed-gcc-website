@@ -7,11 +7,27 @@
                         <div class="section-title">
                             <span class="sub-title">Join Us</span>
                             <h1 class="heading reveal3">
-                                Become a Campus CEO
+                                Become a GCC School Campus CEO (Student)
                             </h1>
                             <p class="reveal3">
-                                Lead the change on your campus. Connect your peers with career opportunities and build
-                                your leadership skills. Apply now to become a Campus CEO (Student).
+                                The Campus CEO (Student) program is GCC School's student leadership initiative. As a
+                                Campus CEO, you represent GCC School on your campus and connect fellow students with
+                                finance career opportunities.
+                            </p>
+                            <p class="reveal3">
+                                What you do: promote the initiative through social media, WhatsApp and Telegram groups,
+                                college events and peer-to-peer outreach.
+                            </p>
+                            <p class="reveal3">
+                                What you gain: leadership, marketing and corporate skills, plus a Campus CEO kit
+                                delivered to your address.
+                            </p>
+                            <p class="reveal3">
+                                Who can apply: students currently enrolled in an undergraduate or postgraduate course at
+                                a college or university.
+                            </p>
+                            <p class="reveal3">
+                                Learn about <NuxtLink to="/programs">GCC School's programs</NuxtLink> before you apply.
                             </p>
                         </div>
                     </div>
@@ -104,9 +120,9 @@
                             <div class="row">
                                 <div class="col-lg-12">
                                     <div class="input-box">
-                                        <label class="form-label">College / University Name <span>*</span></label>
+                                        <label class="form-label">Institution/University <span>*</span></label>
                                         <input v-model="form.collegeName" type="text" class="form-control"
-                                            placeholder="College / University Name">
+                                            placeholder="Institution/University">
                                         <small class="text-danger" v-if="errors.collegeName">{{ errors.collegeName
                                             }}</small>
                                     </div>
@@ -237,7 +253,7 @@
                                 </div>
                                 <div class="col-lg-12 mt-3">
                                     <div class="input-box">
-                                        <label class="form-label">Would you like to be promoted this initiative in your
+                                        <label class="form-label">Would you like to promote this initiative in your
                                             social circle? <span>*</span></label>
                                         <div class="d-flex flex-wrap gap-3 mt-2">
                                             <div class="form-check" v-for="channel in promotionChannelsList"
@@ -253,9 +269,9 @@
                                 </div>
                             </div>
 
-                            <!-- Availability & Consent -->
+                            <!-- Consent -->
                             <div class="col-lg-12">
-                                <h5 class="mt-4 mb-2">Availability & Consent</h5>
+                                <h5 class="mt-4 mb-2">Consent</h5>
                                 <div class="form-check mt-2">
                                     <input class="form-check-input" type="checkbox" v-model="form.consent"
                                         id="consentCheck">
@@ -549,6 +565,11 @@ export default defineComponent({
 <style scoped>
 .main-contact-warp {
     background-color: #f6f8fb;
+}
+
+.section-title p a {
+    color: #A13E99;
+    font-weight: 600;
 }
 
 .main-contact-content {

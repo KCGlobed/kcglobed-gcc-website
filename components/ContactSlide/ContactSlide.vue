@@ -10,7 +10,7 @@
 
       <!-- Header -->
       <div class="panel-header">
-        <h3>Quick Contact Form</h3>
+        <p class="panel-title">Quick Contact Form</p>
         <span class="close" @click="toggleForm">✕</span>
       </div>
 
@@ -31,7 +31,7 @@
 
         <div class="row">
           <div class="input-group">
-            <label>Mobile*</label>
+            <label>Mobile Number*</label>
             <input v-model="form.phone" type="text" placeholder="Mobile Number" required />
           </div>
 
@@ -196,9 +196,18 @@ const submitForm = async () => {
   margin-bottom: 18px;
 }
 
-.panel-header h3 {
+.panel-header h3,
+.panel-header .panel-title {
   font-size: 18px;
   font-weight: 600;
+}
+
+/* <p> instead of <h3> (not a page heading); keeps the heading look */
+.panel-header .panel-title {
+  color: var(--dark);
+  font-family: var(--headingFont);
+  line-height: 1.4;
+  margin: 0 0 0.5rem;
 }
 
 .close {

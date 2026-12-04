@@ -16,14 +16,23 @@
                     </h1>
 
                     <!-- Description -->
-                    <p class="nfet-desc mb-5">
-                        An AI-enabled, human-proctored online assessment designed to evaluate whether
-                        candidates are academically and analytically prepared for Global Capability Centre
-                        (GCC) Audit, Assurance, Risk Management, Accounting and Tax Advisory roles.
+                    <p class="nfet-desc mb-3">
+                        NFET, the National Finance Entrance Test, is GCC School's entrance exam for commerce
+                        graduates who want a career in Global Capability Centres. It is an AI-enabled,
+                        human-proctored online test run in association with Aon. NFET has 60 multiple-choice
+                        questions, lasts 90 minutes and has no negative marking. It is the first step to
+                        admission in the <NuxtLink to="/programs/acca" class="nfet-desc-link">ACCA</NuxtLink>,
+                        <NuxtLink to="/programs/cpa" class="nfet-desc-link">US CPA</NuxtLink> and
+                        <NuxtLink to="/programs/ea" class="nfet-desc-link">Enrolled Agent programs</NuxtLink>.
+                    </p>
+
+                    <p class="nfet-desc nfet-read-more mb-5">
+                        New to NFET? Read: <NuxtLink to="/blogs/what-is-nfet-exam" class="nfet-desc-link">What is
+                            the NFET exam?</NuxtLink>
                     </p>
 
                     <!-- CTA Button -->
-                    <button class="btn-nfet-apply" data-bs-toggle="modal" data-bs-target="#nfetApplyNowModal">
+                    <button class="btn-nfet-apply" data-bs-toggle="modal" data-bs-target="#siteApplyNowModal">
                         Apply for NFET
                     </button>
                 </div>
@@ -34,7 +43,7 @@
                         <div class="video-container" @click="playVideo">
                             <template v-if="!isPlaying">
                                 <img :src="$asset('static/images/nitish_sir_thmbnl.jpg')"
-                                    alt="ED Message Video Preview" class="preview-img">
+                                    alt="Message from the Executive Director on the NFET exam" class="preview-img">
                                 <div class="play-overlay">
                                     <div class="play-btn">
                                         <i class="ti ti-player-play-filled"></i>
@@ -56,9 +65,7 @@
         </div>
     </section>
 
-    <!-- Apply Now Modal -->
-    <CommonDossierModal modal-id="nfetApplyNowModal" modal-title="Apply Now"
-        subtitle="Enter your details to complete your application" mode="apply" />
+    <!-- Apply Now: the button above opens the site-wide form (#siteApplyNowModal, layouts/MobileDeviceNavbar.vue) -->
 </template>
 
 <script setup lang="ts">
@@ -114,6 +121,19 @@ function playVideo() {
     color: rgba(255, 255, 255, 0.75);
     line-height: 1.8;
     max-width: 520px;
+}
+
+.nfet-desc-link {
+    color: #FB923C;
+    text-decoration: underline !important;
+}
+
+.nfet-desc-link:hover {
+    color: #ffffff;
+}
+
+.nfet-read-more {
+    font-size: 15px;
 }
 
 /* CTA Button */

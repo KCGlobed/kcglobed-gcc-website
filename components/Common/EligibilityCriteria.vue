@@ -4,7 +4,7 @@
             <div class="content-wrapper">
                 <!-- Title Section -->
                 <div class="title-box">
-                    <h2>NFET EXAM <span class="highlight">ELIGIBILITY</span></h2>
+                    <h2>NFET Exam <span class="highlight">Eligibility</span></h2>
                 </div>
 
                 <!-- Criteria Grid -->

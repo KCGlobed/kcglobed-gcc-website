@@ -2,15 +2,19 @@
     <div class="ea-intro-area ptb-100 bg-white">
         <div class="container">
             <div class="ea-intro-content max-900 mx-auto" data-aos="fade-up">
-                <h2 class="ea-title">ENROLLED AGENT</h2>
-                <h2 class="ea-subtitle">
-                    Unlock boundless opportunities in tax preparation br and representation with the best Enrolled Agent
-                    course.
-                </h2>
+                <h2 class="ea-title">What Is an Enrolled Agent (EA)?</h2>
+                <p class="ea-subtitle">
+                    Unlock opportunities in US tax preparation and representation
+                </p>
+                <p class="ea-description">
+                    An Enrolled Agent is a tax professional authorised by the US Internal Revenue Service (IRS). An EA
+                    can represent taxpayers before the IRS in tax filing, audits, appeals and compliance matters. It is
+                    the credential that US tax teams in Global Capability Centres look for.
+                </p>
                 <p class="ea-description">
                     Step aboard a journey of expertise with the US Enrolled Agent (EA) certification, endorsed by the
                     Internal Revenue Service (IRS). Elevate your skills in tax planning, compliance, and representation
-                    to navigate complex tax landscapes with confidence
+                    to navigate complex tax landscapes with confidence.
                 </p>
             </div>
         </div>
@@ -41,6 +45,11 @@
 }
 
 .ea-subtitle {
+    /* Was an h2: keep the heading look now that it is a paragraph. */
+    font-family: var(--headingFont);
+    font-weight: 700;
+    margin-top: 0;
+    margin-bottom: .5rem;
     text-align: center;
     font-size: clamp(16px, 4vw, 24px);
     /* font-weight: 800; */
