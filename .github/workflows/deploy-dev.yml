@@ -47,8 +47,10 @@ jobs:
       # Install and Build (package-lock.json is not in git, so npm install)
       # Output: dist/server (Node server with its own node_modules) and dist/public
       ######################################################
+      # npm 10 (bundled with Node 22) crashes resolving this dependency tree with
+      # "Cannot read properties of null (reading 'edgesOut')"; npm 11 does not.
       - name: Install Dependencies
-        run: npm install --no-audit --no-fund
+        run: npx -y npm@11 install --no-audit --no-fund
  
       - name: Build Nuxt Application
         run: npm run build
