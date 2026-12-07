@@ -1,10 +1,10 @@
 <template>
     <div class="eligibility-section">
-        <div class="container">
+        <div class="container w">
             <div class="content-wrapper">
                 <!-- Title Section -->
                 <div class="title-box">
-                    <h2>NFET EXAM <span class="highlight">ELIGIBILITY</span></h2>
+                    <h2>NFET EXAM ELIGIBILITY</h2>
                 </div>
 
                 <!-- Criteria Grid -->
@@ -12,25 +12,25 @@
                     <div class="criteria-grid">
                         <div class="criteria-item">
                             <div class="icon-box">
-                                <i class="ti ti-circle-check-filled"></i>
+                                <!-- <i class="ti ti-circle-check-filled"></i> -->
                             </div>
-                            <span>B.Com (First Division From UGC Approved University)</span>
+                            <span>B.Com / BBA / MBA (First Division From UGC Approved University)</span>
                         </div>
                         <div class="criteria-item">
                             <div class="icon-box">
-                                <i class="ti ti-circle-check-filled"></i>
+                                <!-- <i class="ti ti-circle-check-filled"></i> -->
                             </div>
-                            <span>B.Com + M.Com / MBA / PG (First Division)</span>
+                            <span>B.Com / BBA + M.Com / MBA / PG (First Division)</span>
                         </div>
                         <div class="criteria-item">
                             <div class="icon-box">
-                                <i class="ti ti-circle-check-filled"></i>
+                                <!-- <i class="ti ti-circle-check-filled"></i> -->
                             </div>
                             <span>Indian Citizen</span>
                         </div>
                         <div class="criteria-item">
                             <div class="icon-box">
-                                <i class="ti ti-circle-check-filled"></i>
+                                <!-- <i class="ti ti-circle-check-filled"></i> -->
                             </div>
                             <span>Born on or after January 1, 1996</span>
                         </div>
@@ -66,12 +66,14 @@
 }
 
 .title-box h2 {
-    font-size: 32px;
+    font-family: 'Inter', sans-serif;
+    font-style: normal;
     font-weight: 700;
+    font-size: 36px;
+    line-height: 58px;
+    letter-spacing: -0.02em;
     color: #ffffff;
     margin: 0;
-    text-transform: uppercase;
-    line-height: 1.2;
 }
 
 .highlight {

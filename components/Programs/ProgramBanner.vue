@@ -225,7 +225,7 @@
                                     <div class="video-section">
                                         <div class="video-wrapper">
                                             <template v-if="!banner.showVideo">
-                                                <img :src="$asset('media/images/nitish%20sir%20thmbnl_.jpg')"
+                                                <img src="https://pub-1c3aa4d882c24d66ac8e49a3fe6fbb71.r2.dev/static/images/nitish_sir_thmbnl.jpg"
                                                     alt="Program Video" class="video-thumbnail">
                                                 <!-- <div class="video-badge-4k">
                                                     4k
@@ -602,7 +602,7 @@
     flex-grow: 1;
     display: flex;
     flex-direction: column;
-    min-height: 350px;
+    min-height: 400px;
 }
 
 .video-wrapper {

@@ -2,38 +2,15 @@
   <div>
     <LayoutTopHeader />
     <LayoutMainNavbar />
-
-     <EAsEaBanner />
+    <EAsEaBanner />
     <ProgramsGovtOnprogram />
-
-    <!-- <ProgramsAIProgram /> -->
-    
-    <!-- <ProgramsAeiap /> -->
-     <EAsEAaeiap />
-     <EaCareerPath />
-    <!-- <ProgramsIAProgram /> -->
+    <EAsEAaeiap />
+    <EaCareerPath />
     <EAIAProgram />
-
-    <!-- <ProgramsAccaProgram /> -->
-     <EAsEAAccaProgram />
-    <!-- <ProgramsAccQualification /> -->
-     <EAaccQualification />
-     
-
-    <!-- <HomeThreeAboutUniversity />
-
-    <HomeThreeGraduatePrograms />
-
-
-    <Events />
-    <HomeTwoApplyUniversityInEasySteps />
-    <NationalExecusive /> -->
-    <!-- <ProgramsProgramTimlineTwo /> -->
-     <EATimeLine/>
-
-    <!-- <ProgramsProgramTimeLine /> -->
-    <!-- <ProgramsTeeeProgram /> -->
-     <EABooks />
+    <EAsEAAccaProgram />
+    <EAaccQualification />
+    <EATimeLine />
+    <EABooks />
     <ProgramsLmsProgram />
 
 

@@ -33,13 +33,13 @@ import icon7 from "~/assets/icon/timlineicon/7.svg"
 import icon8 from "~/assets/icon/timlineicon/8.svg"
 const timeline = [
     {
-        label: 'NFET\nEnrollment',
+        label: 'NFET Enrollment',
         icon: icon1,
         date: 'Live',
         color: 'linear-gradient(135deg, #4c1d95 0%, #6d28d9 100%)',
     },
     {
-        label: 'NFET Slot\nBooking',
+        label: 'NFET Slot Booking',
         icon: icon2,
         date: 'Live',
         color: 'linear-gradient(135deg, #5b21b6 0%, #7c3aed 100%)',

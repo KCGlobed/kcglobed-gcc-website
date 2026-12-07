@@ -6,116 +6,86 @@
     }" :modules="[SwiperEffectFade, SwiperPagination]" class="hero-slider">
       <SwiperSlide v-for="banner in banners" :key="banner.id">
         <div class="hero-slider-warp" :style="{
-          'background-image': `url(${banner.image})`,
+          '--banner-img': `url(${banner.image})`,
         }">
-          <div class="container-fluid">
-            <div class="row align-items-center">
-              <!-- Left Content -->
-              <div class="col-lg-6">
-                <span class="hero-badge">
-                  <!-- <span class="badge-dot"></span> -->
-                  <span class="blinking-text">{{ banner.subTitle }}</span>
-                </span>
+          <div class="container-fluid w hero-container px-lg-5 px-md-4 px-3 ">
+            <!-- Top Content (Main Hero Area) -->
+            <div class="row align-items-center justify-content-between main-hero-row gy-4 mt-4">
+
+              <!-- Left Side: Heading Content -->
+              <div class="col-lg-7 col-xl-6 text-start mb-lg-0 mb-4 heading">
+                <div class="hero-badge">
+                  <span>Cohort 2026 Applications are open</span>
+                </div>
 
                 <h1 class="hero-title mt-3">
-                  India's 1st School<br />
-                  for Commerce Graduates
-                  <br />
-
+                  India’s First Career-Focused School for Commerce & Management Graduates
                 </h1>
-                <p class="hero-subtitle-first">
-                  Powered by Industry Titans,<br />
-                  Defined by Performance
+
+                <p class="hero-subtitle hero-intro mt-3">
+                  GCC School is shaping the future of global finance talent through its unique “Get Hired First. Then Trained.” model, making corporate careers more accessible through global qualifications and industry-led training.
                 </p>
 
-                <!-- Primary H2 of the home page (wording supplied by the DM team). -->
-                <h2 class="hero-subtitle">
-                  Get Hired First, Then Trained
-                </h2>
-
-                <!-- <p class="hero-description">
-                  Don't just prepare for the corporate world — you enter it. Every session, project,
-                  and mentor experience mirrors the way top global firms actually operate.
-                </p> -->
-
-                <div class="d-flex gap-3 flex-wrap">
-                  <button class="btn btn-primary px-4 py-3" data-bs-toggle="modal" data-bs-target="#applyNowModal">
-                    {{ banner.btnText }}
+                <div class="d-flex gap-3 flex-wrap mt-4 justify-content-lg-start justify-content-center">
+                  <button class="btn btn-apply px-4 py-3" data-bs-toggle="modal" data-bs-target="#applyNowModal">
+                    Apply Now
                   </button>
-                  <!-- <button class="btn btn-light px-4 py-3" data-bs-toggle="modal" data-bs-target="#enquiryModal">
-                    {{ banner.btnTextTwo }}
-                  </button> -->
+                  <!-- <button class="btn btn-explore px-4 py-3">
+                      Explore Programs
+                    </button> -->
                 </div>
               </div>
-               <!-- Right Card -->
-              <div class="col-lg-6">
-                <div class="journey-card">
-                  <div class="row">
-                    <!-- Left side - Content -->
-                    <div class="col-md-7">
-                      <h2 class="card-title mb-4">
 
-                        <span class="text-gradient">
-                          Start Your Journey With GCC School
-                        </span>
-                        <br />
-                        <!-- For A Unique 12 Months AI-Enabled International Accounting Professionals (AEIAP) Program -->
-                         For A Unique 12 Months AI-Enabled US Accounting Professional (AEUAP) Program
-                      </h2>
+              <!-- Right Side: Apply Now Form Card (hidden: the form now opens from the "Apply Now" side tab) -->
+              <!-- <div class="col-lg-5 col-xl-5 mt-[40px]">
+                <CommonDossierModal :inline="true" modal-id="mainBannerInlineForm" modal-title="Apply Now"
+                  subtitle="Enter your details to complete your application" mode="apply" />
+              </div> -->
 
-                      <!-- <p class="text-muted small mb-4">For A Unique 12 Months Professional Program</p> -->
 
-                      <!-- <div class="mb-4">
-                        <div class="d-flex gap-2 mb-3 align-items-start card-feature">
-                          <div class="feature-icon">
-                            <img src="../../assets/img/heros/heroSec1.png" />
-                          </div>
-                          <div>
-                            <div class="fw-bold small">12 Month Program</div>
-                            <small class="text-muted-small">Intensive professional fast track</small>
-                          </div>
-                        </div>
 
-                        <div class="d-flex gap-2 mb-3 align-items-start  card-feature">
-                          <div class="feature-icon">
-                            <img src="../../assets/img/heros/heroSec2.png" />
-                          </div>
-                          <div>
-                            <div class="fw-bold small">AEIAP </div>
-                            <small class="text-muted-small">AI-Enabled International Accounting Certification
-                              Program</small>
-                          </div>
-                        </div>
-                   
-                        <div class="d-flex gap-2 mb-3 align-items-start  card-feature">
-                          <div class="feature-icon">
-                            <img src="../../assets/img/heros/heroSec3.png" />
-                          </div>
-                          <div>
-                            <div class="fw-bold small">GCC Talent Ready</div>
-                            <small class="text-muted-small">Industry proven global requirements</small>
-                          </div>
-                        </div>
-                      </div> -->
-
-                      <button class="btn btn-gradient w-100 mb-2" data-bs-toggle="modal" data-bs-target="#dossierModal">
-                        Download Dossier <img src="../../assets/img/heros/heroSec5.png" alt="Get Dossier" />
-                      </button>
-
-                      <!-- <p class="text-center text-muted small">Join to transform your career</p> -->
-                    </div>
-
-                    <!-- Right side - Profile Image -->
-                    <div class="col-5 rightSideBox">
-                      <div class="profile-badge">
-                        <img src="../../assets/img/heros/heroSec4.png" alt="profile image" />
-                        <div>
-                          <div class="fw-bold small">Global Recognition</div>
-                          <small class="text-muted">Certified AI-Accountant</small>
-                        </div>
-                      </div>
-                    </div>
+              <!-- Right Card -->
+              <!-- <div class="col-lg-4 d-flex justify-content-lg-end justify-content-center">
+                <div class="cohort-card">
+                  <div class="cohort-card-content">
+                    <div class="cohort-label">NOVEMBER 2026 COHORT</div>
+                    <div class="cohort-seats">120 SEATS - ONE EXAM</div>
+                    <div class="cohort-location">DLF CYBER CITY, GURUGRAM</div>
                   </div>
+                </div>
+              </div> -->
+            </div>
+
+            <!-- Stats Row at the bottom of the hero -->
+            <div class="row stats-row g-3 row-cols-2 row-cols-md-3 row-cols-lg-5">
+              <div class="col stats-col">
+                <div class="stat-box">
+                  <div class="stat-number">₹10 LPA</div>
+                  <div class="stat-label">Pre-placement offer*</div>
+                </div>
+              </div>
+              <div class="col stats-col">
+                <div class="stat-box">
+                  <div class="stat-number">2,100+</div>
+                  <div class="stat-label">GCCs in India</div>
+                </div>
+              </div>
+              <div class="col stats-col">
+                <div class="stat-box">
+                  <div class="stat-number">26 Lc+</div>
+                  <div class="stat-label">Employees Currently<br>Working in India</div>
+                </div>
+              </div>
+              <div class="col stats-col">
+                <div class="stat-box">
+                  <div class="stat-number">$105B</div>
+                  <div class="stat-label">sector expected by 2030</div>
+                </div>
+              </div>
+              <div class="col stats-col">
+                <div class="stat-box">
+                  <div class="stat-number">120</div>
+                  <div class="stat-label">Seats Only</div>
                 </div>
               </div>
             </div>
@@ -125,228 +95,13 @@
     </Swiper>
   </div>
 
-  <!-- The only button that opens this modal (data-bs-target="#enquiryModal", above) is
-       commented out, so the modal is not rendered: its College select alone put ~1,900
-       <option>s (215 KB) into the home page HTML. Set enquiryModalEnabled to true in
-       data() when re-enabling that button. -->
-  <div v-if="enquiryModalEnabled" class="modal fade" id="enquiryModal" tabindex="-1" style="z-index: 99999;">
-    <div class="modal-dialog modal-lg modal-dialog-centered">
-      <div class="modal-content">
-
-        <div class="modal-header">
-          <h5 class="modal-title">GCC School – Enquiry Form</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" ref="closeModalBtn"></button>
-        </div>
-
-        <div class="modal-body">
-          <form @submit.prevent="submitForm">
-
-            <h6 class="mb-3">Personal Details</h6>
-
-            <div class="row g-3">
-              <div class="col-md-6">
-                <div class="form-floating">
-                  <input v-model="form.name" class="form-control" placeholder="Full Name">
-                  <label>Full Name</label>
-                  <small class="text-danger" v-if="errors.name">{{ errors.name }}</small>
-                </div>
-              </div>
-
-              <div class="col-md-6">
-                <div class="form-floating ">
-                  <!-- <div class="prefix">+91</div> -->
-                  <input v-model="form.mobile" class="form-control" placeholder="Mobile Number">
-                  <label>Mobile Number</label>
-                  <small class="text-danger" v-if="errors.mobile">{{ errors.mobile }}</small>
-                </div>
-              </div>
-
-              <div class="col-md-6">
-                <div class="form-floating">
-                  <input v-model="form.email" class="form-control" placeholder="Email ID">
-                  <label>Email ID</label>
-                  <small class="text-danger" v-if="errors.email">{{ errors.email }}</small>
-                </div>
-              </div>
-
-              <div class="col-md-6">
-                <div class="form-floating">
-                  <select v-model="form.city" class="form-select" :disabled="!form.state">
-                    <option value="">Select City</option>
-                    <option v-for="city in citiesList" :key="city" :value="city">{{ city }}</option>
-                  </select>
-                  <label>District/City</label>
-                  <small class="text-danger" v-if="errors.city">{{ errors.city }}</small>
-                </div>
-              </div>
-
-              <div class="col-md-6">
-                <div class="form-floating">
-                  <select v-model="form.state" class="form-select" @change="onStateChange">
-                    <option value="">Select State</option>
-                    <option v-for="state in statesList" :key="state" :value="state">{{ state }}</option>
-                  </select>
-                  <label>State/UT</label>
-                  <small class="text-danger" v-if="errors.state">{{ errors.state }}</small>
-                </div>
-              </div>
-
-              <div class="col-md-6">
-                <div class="form-floating">
-                  <input v-model="form.pincode" class="form-control" placeholder="Pincode">
-                  <label>Pincode</label>
-                  <small class="text-danger" v-if="errors.pincode">{{ errors.pincode }}</small>
-                </div>
-              </div>
-            </div>
-
-            <hr class="my-4">
-
-            <h6 class="mb-3">Graduation Details</h6>
-
-            <!-- Graduation Program -->
-            <div class="form-floating mb-2">
-              <select v-model="form.graduationProgram" class="form-select " @change="resetGraduationFields">
-                <option value="">Select your graduation program</option>
-                <option>B.Com</option>
-                <option>B.B.A</option>
-                <option>B.Tech</option>
-                <option>Other</option>
-              </select>
-              <label>Graduation Program</label>
-              <small class="text-danger" v-if="errors.graduationProgram">{{ errors.graduationProgram }}</small>
-            </div>
-
-
-            <!-- Other Graduation Program (if selected) -->
-            <div v-if="form.graduationProgram === 'Other'" class="form-floating mb-2">
-              <input v-model="form.graduationProgramOther" class="form-control" placeholder="Please specify">
-              <label>Please specify your graduation program</label>
-              <small class="text-danger" v-if="errors.graduationProgramOther">{{ errors.graduationProgramOther
-              }}</small>
-            </div>
-
-            <!-- Graduation Status -->
-            <div class="form-floating mb-2">
-              <select v-model="form.graduationStatus" class="form-select" @change="resetStatusFields">
-                <option value="">Have you completed or are you pursuing your graduation?</option>
-                <option>Completed</option>
-                <option>Pursuing</option>
-              </select>
-              <label>Graduation Status</label>
-              <small class="text-danger" v-if="errors.graduationStatus">{{ errors.graduationStatus }}</small>
-            </div>
-
-
-            <!-- If Pursuing - Current CGPA/Percentage -->
-            <div v-if="form.graduationStatus === 'Pursuing'" class="form-floating mb-2">
-              <input v-model="form.currentCGPA" class="form-control" placeholder="Enter your current CGPA/Percentage">
-              <label>Current CGPA/Percentage</label>
-              <small class="text-danger" v-if="errors.currentCGPA">{{ errors.currentCGPA }}</small>
-            </div>
-
-            <!-- If Completed - First Division Check -->
-            <div v-if="form.graduationStatus === 'Completed'">
-              <div class="form-floating mb-2">
-                <select v-model="form.firstDivision" class="form-select " @change="resetHigherQualification">
-                  <option value="">Did you pass with First Division (≥60%)?</option>
-                  <option>Yes</option>
-                  <option>No</option>
-                </select>
-                <label>First Division (≥60%)</label>
-                <small class="text-danger" v-if="errors.firstDivision">{{ errors.firstDivision }}</small>
-              </div>
-
-
-              <!-- If Yes - Higher Qualification (Optional) -->
-              <div v-if="form.firstDivision === 'Yes'" class="form-floating mb-2">
-                <select v-model="form.higherQualification" class="form-select mb-3">
-                  <option value="">Higher Qualification (Optional)</option>
-                  <option>M.Com</option>
-                  <option>M.B.A</option>
-                  <option>M.Tech</option>
-                  <option>Other</option>
-                </select>
-                <label>Higher Qualification (Optional)</label>
-              </div>
-
-              <!-- Other Higher Qualification (if selected) -->
-              <div v-if="form.higherQualification === 'Other'" class="form-floating mb-2">
-                <input v-model="form.higherQualificationOther" class="form-control" placeholder="Please specify">
-                <label>Please specify your higher qualification</label>
-              </div>
-            </div>
-
-
-
-            <!-- College / University -->
-            <div class="form-floating mb-2">
-              <select v-model="form.college" class="form-select">
-                <option value="">Select College / University</option>
-                <option v-for="college in colleges" :key="college.id" :value="college.name">
-                  {{ college.name }}
-                </option>
-              </select>
-              <label>College / University</label>
-              <small class="text-danger" v-if="errors.college">{{ errors.college }}</small>
-            </div>
-
-
-            <hr class="my-4">
-
-            <h6 class="mb-3">How Did You Hear About GCC School?</h6>
-
-            <div class="form-floating mb-2">
-              <select v-model="form.source" class="form-select ">
-                <option value="">Select Source</option>
-                <option>College / University</option>
-                <option>Event / Seminar</option>
-                <option>Friend / Referral</option>
-                <option>Social Media</option>
-                <option>Website</option>
-                <option>Student Ambassador / Faculty Ambassador</option>
-                <option>Other</option>
-              </select>
-              <label>How Did You Hear About GCC School?</label>
-              <small class="text-danger" v-if="errors.source">{{ errors.source }}</small>
-            </div>
-
-
-            <div class="form-floating mb-2">
-              <textarea v-model="form.remarks" class="form-control mt-3" rows="3"
-                placeholder="Query / Remarks (Optional)">
-            </textarea>
-              <label>Query / Remarks (Optional)</label>
-            </div>
-
-            <div class="form-check mt-3">
-              <input class="form-check-input" type="checkbox" v-model="form.consent">
-              <label class="form-check-label">
-                I agree to be contacted by GCC School.
-              </label>
-            </div>
-            <small class="text-danger" v-if="errors.consent">{{ errors.consent }}</small>
-
-            <div class="modal-footer">
-              <!-- <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button> -->
-              <button class="btn btn-primary" type="submit" :disabled="isSubmitting">
-                <span v-if="isSubmitting" class="spinner-border spinner-border-sm" role="status"
-                  aria-hidden="true"></span>
-                <span v-else>Submit</span>
-              </button>
-            </div>
-
-          </form>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <CommonDossierModal />
-
   <!-- Apply Now Modal -->
   <CommonDossierModal modal-id="applyNowModal" modal-title="Apply Now"
     subtitle="Enter your details to complete your application" mode="apply" />
+
+  <!-- Dossier Modal -->
+  <CommonDossierModal modal-id="dossierModal" />
+
 </template>
 
 <style scoped>
@@ -357,509 +112,332 @@
   line-height: 44px;
 }
 
-.rightSideBox {
-  background-image: url("../../assets/img/heros/student_hero.png");
-  background-size: cover;
-  background-position: center;
-  border-radius: 0px;
-  display: grid;
-  place-content: center;
-}
-
-.card-feature {
-  background-color: #F8F4FB;
-  border: 1px solid #DDA1FF;
-  border-radius: 10px;
-  padding: 10px;
-  line-height: 18px;
-  align-items: center;
-}
-
-.text-muted-small {
-  font-size: 12px !important;
-}
-
 .hero-slider-warp {
   min-height: 100vh;
   display: flex;
   align-items: center;
+  background-image: var(--banner-img);
   background-size: cover;
+  background-repeat: no-repeat;
   background-position: center;
-  padding: 80px 0;
-  /* background-image: url("~/assets/img/heros/mobileBanner.svg") !important; */
+  padding-bottom: 40px;
+  padding-top: 140px;
 }
 
-
-
-/* Left Content */
-.hero-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 14px;
-  border-radius: 50px;
-  border: 2.286px solid #D98E23;
-  background: #FFAF3D;
-  color: #000;
-  font-size: 20px;
-  font-weight: 600;
-  margin-top: 60px;
-  margin-bottom: 20px;
-}
-
-.badge-dot {
-  width: 8px;
-  height: 8px;
-  background-color: #facc15;
-  border-radius: 50%;
-}
-
-.hero-title {
-  font-size: 44px;
-  line-height: 1.2;
-  font-weight: 700;
-  color: white;
-}
-
-.hero-subtitle-first {
-  font-size: 34px;
-  line-height: 1.3;
-  font-weight: 400;
-  color: white;
-  font-family: Inter;
-  margin-bottom: 15px;
-}
-
-.hero-subtitle {
-  font-size: 24px;
-  font-weight: 600;
-  color: #FFC065;
-  ;
-  margin-top: 20px;
-  font-style: normal;
-  line-height: 33.321px;
-  margin-bottom: 30px;
-}
-
-.hero-description {
-  font-size: 16px;
-  line-height: 1.6;
-  color: rgba(255, 255, 255, 0.9);
-  margin: 16px 0 32px;
-}
-
-.btn-primary {
-  background: #A13E99 !important;
-  border: none;
-  font-weight: 600;
-  width: 250px
-}
-
-.btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(139, 61, 255, 0.4);
-}
-
-.btn-light:hover {
-  transform: translateY(-2px);
-}
-
-/* Right Card */
-.journey-card {
-  background: linear-gradient(135deg, #f8f5ff, #fff);
-  border-radius: 24px;
-  padding: 40px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
-  position: relative;
-  margin-top: 80px;
-  max-width: 642px;
-}
-
-.card-title {
-  color: #111827;
-  font-size: 28px;
-  font-style: normal;
-  font-weight: 600;
-  line-height: 40px;
-  /* 146.875% */
-  letter-spacing: -0.96px;
-}
-
-.text-gradient {
-  color: #862E84;
-  font-weight: 800;
-}
-
-.feature-icon {
-  width: 48px;
-  height: 48px;
-  background: #fce8b4;
-  border-radius: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  align-self: center;
-}
-
-.feature-icon img {
-  width: 24px;
-  height: 24px;
-}
-
-.btn-gradient {
-  background: #A13E99;
-  color: white;
-  border: none;
-  font-weight: 600;
-  padding: 16px;
-  border-radius: 12px;
-}
-
-.btn-gradient:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(168, 85, 247, 0.4);
-  color: white;
-}
-
-/* Profile Section - Fixed Size */
-.profile-img {
+.hero-container {
   width: 100%;
-  max-width: 280px;
   height: 100%;
-  object-fit: cover;
-  border-radius: 16px;
-  display: block;
-  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
-.profile-badge {
-  display: inline-flex;
-  background: white;
-  padding: 10px 14px;
-  border-radius: 12px;
-  opacity: 0.9;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  margin-bottom: 50px;
+.main-hero-row {
+  width: 100%;
 }
 
-.badge-check {
-  width: 28px;
-  height: 28px;
-  background: #10b981;
-  color: white;
-  border-radius: 50%;
+/* Badge styling */
+.hero-badge {
   display: flex;
   align-items: center;
-  justify-content: center;
+  width: fit-content;
+  padding: 8px 18px;
+  border-radius: 50px;
+  border: 1.5px solid #E5A93C;
+  background: #FFFFFF;
+  color: #D98E23;
   font-size: 14px;
-  flex-shrink: 0;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  margin-bottom: 15px;
+  text-transform: uppercase;
 }
 
-@keyframes blink {
+/* Title styling */
+.hero-title {
+  font-size: 36px;
+  line-height: 1.2;
+  font-weight: 800;
+  color: #FFFFFF;
+  text-align: left;
+}
 
-  0%,
-  100% {
-    opacity: 1;
+/* Subtitle styling */
+.hero-subtitle {
+  font-size: 18px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.85);
+  margin-top: 10px;
+  text-align: left;
+}
+
+.hero-intro {
+  font-size: 17px;
+  line-height: 1.6;
+  max-width: 640px;
+}
+
+/* Description styling */
+.hero-description {
+  font-size: 17px;
+  font-weight: 600;
+  color: #FFFFFF;
+  margin-top: 8px;
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+/* CTA buttons */
+.btn-apply {
+  background: #FFAF3D !important;
+  color: #000000 !important;
+  font-weight: 700;
+  border: none;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+  min-width: 160px;
+  font-size: 15px;
+}
+
+.btn-apply:hover {
+  background: #E5A93C !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(254, 175, 61, 0.3);
+}
+
+.btn-explore {
+  background: rgba(26, 12, 47, 0.9) !important;
+  color: #FFFFFF !important;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  transition: all 0.3s ease;
+  min-width: 160px;
+  font-size: 15px;
+}
+
+.btn-explore:hover {
+  background: rgba(40, 18, 70, 0.9) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Stats Section styling */
+.stats-row {
+  width: 100%;
+  margin-top: 40px;
+}
+
+/* Desktop: sit the stats cards a bit lower in the hero */
+@media (min-width: 992px) {
+  .stats-row {
+    margin-top: 90px;
   }
 
-  50% {
-    /* opacity: 0.3; */
-    color: #FFAF3D;
+  /* The "Customized for GCCs" box below overlaps the hero's bottom 65px (CompanyBar.vue).
+     Keep that much space plus a gap free below the stats so the box never covers them,
+     whatever the window height. */
+  .hero-slider-warp {
+    padding-bottom: 110px;
   }
 }
 
+.stat-box {
+  background: rgb(0 0 0 / 85%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  padding: 16px 12px;
+  text-align: center;
+  height: 100%;
+  transition: all 0.3s ease;
+}
 
-.blinking-text {
-  animation: blink 2s ease-in-out infinite;
+.stat-number {
+  font-size: 24px;
+  font-weight: 800;
+  color: #FFFFFF;
+  margin-bottom: 5px;
+  line-height: 1.2;
+}
+
+.stat-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.4;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1199px) {
+  .hero-title {
+    font-size: 32px;
+  }
 }
 
 @media (max-width: 991px) {
+  .hero-slider-warp {
+    padding: 110px 0 50px 0;
+    min-height: auto;
+  }
+
+  .main-hero-row {
+    margin-bottom: 0;
+  }
+
   .hero-title {
-    font-size: 36px;
+    font-size: 30px;
   }
 
   .hero-subtitle {
-    font-size: 20px;
+    font-size: 18px;
   }
 
-  .journey-card {
-    margin-top: 40px;
-    padding: 30px;
-  }
-
-  .hero-slider-warp {
-    padding: 60px 0;
+  .hero-description {
+    font-size: 16px;
   }
 }
 
 @media (max-width: 767px) {
-  .hero-badge {
-    margin: 0px;
+  .hero-slider-warp {
+    background-image: linear-gradient(to bottom,
+        rgba(15, 6, 26, 0.95) 0%,
+        rgba(15, 6, 26, 0.65) 45%,
+        rgba(15, 6, 26, 0.95) 100%), var(--banner-img) !important;
+    background-size: cover !important;
+    background-position: 65% center;
+    background-repeat: no-repeat !important;
+    padding-top: 50px !important;
+    padding-bottom: 24px !important;
+    display: flex !important;
+    align-items: flex-end !important;
   }
 
-  .hero-subtitle-first {
-    font-size: 24px;
-    margin-bottom: 0px;
+  .main-hero-row {
+    margin-top: 0 !important;
+  }
+
+  .heading {
+    margin-top: 0 !important;
+    margin-bottom: 20px;
+  }
+
+  .hero-container {
+    height: auto !important;
+    min-height: 100% !important;
+    justify-content: center !important;
+    align-items: center;
+    gap: 0px !important;
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+
+  .hero-badge {
+    font-size: 10px !important;
+    padding: 6px 12px !important;
+    letter-spacing: 0.5px !important;
+    margin-bottom: 12px !important;
+    border-radius: 20px !important;
+    border: 1.5px solid #E5A93C !important;
+    background: #FFFFFF !important;
+    color: #D98E23 !important;
   }
 
   .hero-title {
-    font-size: 28px;
+    font-size: 26px !important;
+    line-height: 1.2 !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.02em !important;
   }
 
   .hero-subtitle {
-    font-size: 15px;
-    margin-top: 10px;
-    margin-bottom: 25px;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    color: rgba(255, 255, 255, 0.75) !important;
+    margin-top: 8px !important;
+    line-height: 1.3 !important;
   }
 
   .hero-description {
-    font-size: 14px;
-    margin-bottom: 24px;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    color: #FFFFFF !important;
+    margin-top: 8px !important;
+    margin-bottom: 18px !important;
+    line-height: 1.3 !important;
   }
 
-  .hero-slider-warp {
-    padding: 40px 0;
-    min-height: auto;
+  .d-flex.gap-3.flex-wrap.mt-4 {
+    flex-wrap: nowrap !important;
+    gap: 12px !important;
   }
 
-  .journey-card {
-    padding: 20px;
-    margin-top: 30px;
+  .btn-apply {
+    flex: 1 !important;
+    min-width: 0 !important;
+    padding: 12px 10px !important;
+    font-size: 13px !important;
+    white-space: nowrap !important;
+    height: 48px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 6px !important;
+    width: auto !important;
   }
 
-  .card-title {
-    font-size: 20px;
-    line-height: 30px;
+  .stats-row {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    column-gap: 8px !important;
+    margin-top: 20px !important;
   }
 
-  .btn-primary {
-    padding: 10px 20px !important;
-    font-size: 14px;
+  .stats-col {
+    width: 100% !important;
+    padding: 0 !important;
+  }
+
+  .stat-box {
+    padding: 10px 6px !important;
+    border-radius: 6px !important;
+    background: rgba(0, 0, 0, 0.75) !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  }
+
+  .stat-number {
+    font-size: 15px !important;
+    font-weight: 800 !important;
+    margin-bottom: 2px !important;
+  }
+
+  .stat-label {
+    font-size: 9px !important;
+    line-height: 1.2 !important;
+    color: rgba(255, 255, 255, 0.6) !important;
   }
 }
 
-@media (max-width: 580px) {
-  .rightSideBox {
-    display: none;
-  }
-
-  /* Ensure form inputs in modal display correctly on small screens */
-  .modal-body {
-    padding: 1rem;
-  }
-
-  .hero-slider-warp {
-
-    display: flex;
-    align-items: center;
-    background-size: cover;
-    background-position: center;
-    padding: 40px 0;
-    background-image: url("~/assets/img/heros/mobileBanner.svg") !important;
-  }
-
-  .btn-primary {
-    width: 100%;
+@media (max-width: 380px) {
+  .hero-badge {
+    font-size: 9px !important;
   }
 }
 </style>
 
 <script lang="ts">
-import { defineComponent } from "vue";
-
-import image1 from "../../assets/img/heros/hero_bg.svg";
-import image2 from "../../assets/img/heros/hero2.jpg";
+import { defineComponent, defineAsyncComponent } from "vue";
+import image1 from "../../assets/newimages/banner.png";
 import gccPdf from "../../assets/gcc.pdf";
-import stateCityData from "~/state_city.json";
 
 export default defineComponent({
-
   name: "MainBanner",
-  mounted() {
-    if (this.enquiryModalEnabled) {
-      import("../../assets/universities.json").then((m) => {
-        this.colleges = m.default as { id: number | string; name: string }[];
-      });
-    }
-  },
-  methods: {
-    validateForm() {
-      this.errors = {
-        name: "",
-        mobile: "",
-        email: "",
-        city: "",
-        state: "",
-        graduationProgram: "",
-        graduationProgramOther: "",
-        graduationStatus: "",
-        currentCGPA: "",
-        firstDivision: "",
-
-        college: "",
-        source: "",
-        consent: "",
-        pincode: ""
-      }
-
-      if (!this.form.name) this.errors.name = "Name is required"
-      if (!this.form.mobile) this.errors.mobile = "Mobile number is required"
-      if (!this.form.email) this.errors.email = "Email is required"
-      if (!this.form.city) this.errors.city = "City is required"
-      if (!this.form.state) this.errors.state = "State is required"
-      if (!this.form.graduationProgram) this.errors.graduationProgram = "Select graduation program"
-
-      if (this.form.graduationProgram === "Other" && !this.form.graduationProgramOther) {
-        this.errors.graduationProgramOther = "Please specify your graduation program"
-      }
-
-      if (!this.form.graduationStatus) this.errors.graduationStatus = "Select graduation status"
-
-      if (this.form.graduationStatus === "Pursuing" && !this.form.currentCGPA) {
-        this.errors.currentCGPA = "CGPA/Percentage is required"
-      }
-
-      if (this.form.graduationStatus === "Completed" && !this.form.firstDivision) {
-        this.errors.firstDivision = "Please indicate if you passed with First Division"
-      }
-
-      if (!this.form.college) this.errors.college = "Select college/university"
-      if (!this.form.source) this.errors.source = "Select how you heard about us"
-      if (!this.form.consent) this.errors.consent = "Consent is required"
-      if (!this.form.pincode) this.errors.pincode = "Pincode is required"
-
-      return Object.values(this.errors).every(error => error === "")
-    },
-    resetGraduationFields() {
-      this.form.graduationProgramOther = ""
-      this.form.graduationStatus = ""
-      this.resetStatusFields()
-    },
-    resetStatusFields() {
-      this.form.currentCGPA = ""
-      this.form.firstDivision = ""
-      this.resetHigherQualification()
-    },
-    resetHigherQualification() {
-      this.form.higherQualification = ""
-      this.form.higherQualificationOther = ""
-    },
-    onStateChange() {
-      this.form.city = "";
-    },
-    async submitForm() {
-      if (!this.validateForm()) return
-
-      const payload = {
-        name: this.form.name,
-        mobile: this.form.mobile,
-        email: this.form.email,
-        city: this.form.city,
-        state: this.form.state,
-        graduation_program: this.form.graduationProgram,
-        graduation_program_other: this.form.graduationProgramOther,
-        graduation_status: this.form.graduationStatus,
-        current_cgpa: this.form.currentCGPA,
-        first_division: this.form.firstDivision,
-        college: this.form.college,
-        source: this.form.source,
-        remarks: this.form.remarks,
-        pincode: this.form.pincode,
-        referrer: document.referrer || ""
-      }
-
-      try {
-        this.isSubmitting = true;
-
-        const response: any = await $fetch("/api/enquery", {
-          method: "POST",
-          body: payload
-        });
-
-        if (response.success) {
-          alert("Thank you! Our team will contact you soon.")
-          const closeBtn = this.$refs.closeModalBtn as HTMLButtonElement;
-          closeBtn.click();
-          window.open(this.$asset('media/landing/GCC%20School%20Brochure%201.pdf'), "_blank");
-
-          this.form = {
-            name: "",
-            mobile: "",
-            email: "",
-            city: "",
-            state: "",
-            graduationProgram: "",
-            graduationProgramOther: "",
-            graduationStatus: "",
-            currentCGPA: "",
-            firstDivision: "",
-            higherQualification: "",
-            higherQualificationOther: "",
-            college: "",
-            source: "",
-            remarks: "",
-            pincode: "",
-            consent: false
-          }
-        } else {
-          alert(response.message || "Something went wrong. Please try again.")
-        }
-      } catch (error: any) {
-        console.error("Submission Error:", error)
-        alert(error.data?.message || "Server error. Try later.")
-      } finally {
-        this.isSubmitting = false;
-      }
-    }
+  components: {
+    CommonDossierModal: defineAsyncComponent(() => import('~/components/Common/DossierModal.vue'))
   },
   data() {
     return {
-      // See the comment on #enquiryModal in the template.
-      enquiryModalEnabled: false,
-      // Loaded on demand in mounted() (229 KB list, only needed by the enquiry modal).
-      colleges: [] as { id: number | string; name: string }[],
-      statesData: stateCityData as Record<string, string[]>,
-      form: {
-        name: "",
-        mobile: "",
-        email: "",
-        city: "",
-        state: "",
-        graduationProgram: "",
-        graduationProgramOther: "",
-        graduationStatus: "",
-        currentCGPA: "",
-        firstDivision: "",
-        higherQualification: "",
-        higherQualificationOther: "",
-        college: "",
-        source: "",
-        remarks: "",
-        pincode: "",
-        consent: false,
-      },
-      isSubmitting: false,
-      errors: {
-        name: "",
-        mobile: "",
-        email: "",
-        city: "",
-        state: "",
-        graduationProgram: "",
-        graduationProgramOther: "",
-        graduationStatus: "",
-        currentCGPA: "",
-        firstDivision: "",
-        college: "",
-        source: "",
-        consent: "",
-        pincode: ""
-      },
       banners: [{
         id: 1,
         bgClass: "bg1",
@@ -894,16 +472,7 @@ export default defineComponent({
           },
         ],
       }],
-    }
-  },
-  computed: {
-    statesList(): string[] {
-      return Object.keys(this.statesData).sort((a, b) => a.localeCompare(b));
-    },
-    citiesList(): string[] {
-      if (!this.form.state || !this.statesData[this.form.state]) return [];
-      return [...this.statesData[this.form.state]].sort((a, b) => a.localeCompare(b));
-    }
+    };
   }
 });
 </script>

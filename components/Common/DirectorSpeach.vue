@@ -1,13 +1,13 @@
 <template>
     <div class="ed-message-area ptb-100">
-        <div class="container">
+        <div class="container-fluid w  px-lg-5 px-md-4 px-3">
             <div class="row align-items-center">
                 <div class="col-lg-6 col-md-12">
                     <div class="ed-message-content pe-lg-5">
                         <!-- <div class="section-tag mb-3">
                             <span class="badge">Message from ED Desk</span>
                         </div> -->
-                        <h2 class="title mb-4">A Commitment to <span class="highlight">Excellence</span></h2>
+                        <h2 class="title mb-4">A Commitment to Excellence</h2>
                         <div class="message-text">
                             <p>
                                 The NFET Entrance Exam marks an important milestone for commerce students to discover
@@ -81,9 +81,10 @@ const playVideo = () => {
 
 <style scoped>
 .ed-message-area {
-    background-color: #ffffff;
+    background-color: #F3EBEB;
     position: relative;
     overflow: hidden;
+    width: 100%;
 }
 
 .section-tag .badge {
@@ -124,7 +125,7 @@ const playVideo = () => {
 }
 
 .signature span {
-    color: #fc6441;
+    color: #8c3781;
     font-weight: 600;
     font-size: 14px;
     text-transform: uppercase;

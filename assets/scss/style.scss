@@ -42,6 +42,7 @@ This files table contents are outlined below>>>>>
 /*
 Default  Styles
 ======================================================*/
+html,
 body {
   font-family: var(--bodyFont);
   color: var(--paragraph);
@@ -50,6 +51,12 @@ body {
   margin: 0;
   width: 100%;
   overflow-x: hidden;
+}
+
+/* Prevent background page scroll when Bootstrap modals are open */
+html.modal-open,
+html:has(body.modal-open) {
+  overflow: hidden !important;
 }
 
 .h1,
@@ -246,10 +253,16 @@ p {
   text-align: center;
 
   h2 {
-    font-family: Alfa Slab One;
-    font-size: 32px;
-    letter-spacing: 1.28px;
-    font-weight: 400;
+    font-family: 'Inter', sans-serif;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 36px;
+    line-height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    letter-spacing: -0.02em;
+    color: #181225;
     margin-bottom: 0;
   }
 }

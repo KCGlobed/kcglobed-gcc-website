@@ -1,20 +1,20 @@
 <template>
     <div class="pathway-section ptb-100">
-        <div class="container">
-            <div class="row">
+        <div class="container-fluid w">
+            <div class="row px-lg-5 px-md-4 px-3">
                 <div class="col-12">
                     <div class="section-header text-center mb-60" >
 
-                        <h2 class="title">GCC <span class="highlight">EXPERIENTIAL LEARNING PATHWAY</span></h2>
+                        <h2 class="title">GCC <span class="highlight">Experiential</span> Learning Pathway</h2>
 
                     </div>
                 </div>
 
-                <div class="col-lg-10 offset-lg-1">
+                <div class="col-12">
                     <div class="pathway-visual-container">
                         <div class="image-wrapper">
                             <div class="WebImageGraphImag">
-                                <img :src="$asset('media/images/Group%2051402%20(1).png')"
+                                <img :src='LearningPathWay'
                                     alt="GCC Learning Pathway" class="pathway-graphic" loading="lazy" decoding="async">
                             </div>
                             <div class="mobileImageGraphImag">
@@ -32,6 +32,7 @@
 </template>
 
 <script setup lang="ts">
+import LearningPathWay from "../../assets/img/LeaningPathWay.png";
 // Static component
 </script>
 
@@ -61,11 +62,25 @@
 }
 
 .title {
-    font-size: 32px;
-    font-weight: 800;
-    color: #0d0d25;
+    font-family: 'Inter', sans-serif;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 36px;
+    line-height: 58px;
+    letter-spacing: -0.02em;
+    color: #181225;
     margin-bottom: 0;
-    line-height: 1.2;
+    text-align: center;
+}
+
+.title::after {
+    content: "";
+    display: block;
+    width: 70px;
+    height: 4px;
+    background: #F1A63E;
+    margin: 14px auto 0;
+    border-radius: 10px;
 }
 
 .highlight {
@@ -99,7 +114,7 @@
     width: 100%;
     display: flex;
     justify-content: center;
-    background: #ffffff;
+    /* background: #ffffff; */
     border-radius: 30px;
     padding: 10px;
     transition: transform 0.3s ease;
@@ -111,6 +126,12 @@
     object-fit: contain;
     border-radius: 20px;
     display: block;
+}
+
+.WebImageGraphImag .pathway-graphic {
+    width: 100%;
+    max-width: 1080px;
+    height: auto;
 }
 
 .mobileImageGraphImag {
