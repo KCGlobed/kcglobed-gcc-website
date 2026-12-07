@@ -12,7 +12,7 @@
 const { $asset } = useNuxtApp()
 
 useHead({
-  title: "Payment & Refund Policy | GCC School",
+  title: "Refund Policy | GCC School",
   meta: [
     { name: "description", content: "Read the official payment & refund policy for GCC School programs, assessments, registration fees, and admission processes." },
     // Open Graph

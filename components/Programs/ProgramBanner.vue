@@ -13,7 +13,7 @@
                             <div class="col-lg-6 col-md-12 mb-4 mb-lg-0">
                                 <div class="program-hero-card h-100">
                                     <div class="card-header">
-                                        <p class="form-title">Apply Now</p>
+                                        <h2>Apply Now</h2>
                                         <p>Enter your details to receive the brochure instantly</p>
                                     </div>
 
@@ -96,7 +96,7 @@
                                         </div>
 
                                         <div class="mb-3 position-relative">
-                                            <label class="form-label fw-bold small">Institution/University*</label>
+                                            <label class="form-label fw-bold small">University*</label>
                                             <div class="searchable-select">
                                                 <input type="text" class="form-control custom-input mb-2"
                                                     v-model="searchQuery" placeholder="Search University..."
@@ -214,8 +214,8 @@
                                 <div class="program-info-section h-100 d-flex flex-column">
                                     <div class="program-header-text">
                                         <h1 class="program-title">
-                                            ACCA International Accounting<br>
-                                            Program (AEIAP)
+                                            AI-Enabled International Accounting<br>
+                                            Professional Program (AEIAP)
                                         </h1>
                                         <p class="program-subtitle">
                                             A High-Impact Finance Career Program For GCC Industry
@@ -226,7 +226,7 @@
                                         <div class="video-wrapper">
                                             <template v-if="!banner.showVideo">
                                                 <img :src="$asset('media/images/nitish%20sir%20thmbnl_.jpg')"
-                                                    alt="CPA Nitish Khatri introduces the AEIAP ACCA program" class="video-thumbnail">
+                                                    alt="Program Video" class="video-thumbnail">
                                                 <!-- <div class="video-badge-4k">
                                                     4k
                                                 </div> -->
@@ -272,8 +272,6 @@
         @close="showFeeWaiverModal = false" />
 
     <!-- 🎉 Referral Success Celebration Popup -->
-    <!-- Client-only: a Teleport to "body" does not match on hydration; the popup only opens after a user action. -->
-    <ClientOnly>
     <Teleport to="body">
         <Transition name="celebration-fade">
             <div v-if="showCelebrationPopup" class="celebration-overlay" @click.self="showCelebrationPopup = false">
@@ -327,7 +325,6 @@
             </div>
         </Transition>
     </Teleport>
-    </ClientOnly>
 </template>
 
 <style scoped>
@@ -371,8 +368,7 @@
     margin-bottom: 2rem;
 }
 
-.card-header h2,
-.card-header .form-title {
+.card-header h2 {
     font-size: 1.5rem;
     font-weight: 700;
     color: #511970;
@@ -750,8 +746,7 @@
         border-radius: 15px;
     }
 
-    .card-header h2,
-.card-header .form-title {
+    .card-header h2 {
         font-size: 1.5rem;
     }
 

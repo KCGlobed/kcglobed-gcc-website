@@ -3,10 +3,7 @@
     <div class="container h-100 position-relative">
       <div class="row h-100 align-items-center justify-content-center text-center">
         <div class="col-lg-8 col-md-10 mt-5 pt-4 banner-content-wrapper">
-          <h1 class="text-white fw-bold mb-2">GCC School Blog: Finance Careers, ACCA, US CPA, EA and NFET</h1>
-          <p class="text-white mb-0 fs-6 banner-intro">
-            Guides and advice on ACCA, US CPA, Enrolled Agent, the NFET exam and finance careers in Global Capability Centres, written by the GCC School team.
-          </p>
+          <h1 class="text-white fw-bold mb-2">Expert Insights, Practical Advice & GCC School Stories</h1>
           <!-- <p class="text-white mb-5 fs-6" style="opacity: 0.9;">
             Showing {{ resultsCount }} results for your search
           </p> -->
@@ -78,20 +75,6 @@ const triggerSearch = () => {
 
 .banner-content-wrapper {
   margin-top: -30px !important;
-}
-
-.banner-intro {
-  opacity: 0.9;
-}
-
-/* Small screens: the heading and intro wrap onto more lines, so let the banner
-   grow instead of running into the search box that overlaps its bottom edge. */
-@media (max-width: 767px) {
-  .blog-search-banner {
-    height: auto;
-    min-height: 340px;
-    padding-bottom: 70px;
-  }
 }
 
 .search-box-wrapper {

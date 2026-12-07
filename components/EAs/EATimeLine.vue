@@ -53,7 +53,7 @@ const timeline = [
     {
         label: 'Personal Interview Round',
         icon: icon5,
-        date: 'September 2026',
+        date: 'Septmeber 2026',
         color: 'linear-gradient(135deg, #7c3aed 0%, #9333ea 100%)',
     },
     {

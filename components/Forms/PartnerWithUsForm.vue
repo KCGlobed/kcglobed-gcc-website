@@ -7,14 +7,13 @@
             <div class="section-title">
               <span class="sub-title">Partner With Us</span>
               <h1 class="heading reveal3">
-                Partner With GCC School
+                Let’s Start a Conversation
               </h1>
               <p class="reveal3">
-                GCC School works with colleges and universities, training institutes, corporates and media
-                partners to connect education with industry. You can partner with us in five areas: student
-                outreach and awareness, training and upskilling, hiring and placement support, events and
-                workshops, and marketing and promotion. Tell us about your organisation in the form below. Our
-                team reviews every proposal and replies as soon as possible.
+                We’re always open to new partnerships and collaborations. If you
+                have a proposal, project, or idea you’d like to discuss, we’d
+                love to hear from you. Our team will review your submission and
+                get back to you as soon as possible.
               </p>
             </div>
           </div>

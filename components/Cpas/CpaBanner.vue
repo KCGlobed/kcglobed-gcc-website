@@ -97,7 +97,7 @@
                                         </div>
 
                                         <div class="mb-3 position-relative">
-                                            <label class="form-label fw-bold small">Institution/University*</label>
+                                            <label class="form-label fw-bold small">University*</label>
                                             <div class="searchable-select">
                                                 <input type="text" class="form-control custom-input mb-2"
                                                     v-model="searchQuery" placeholder="Search University..."
@@ -150,7 +150,7 @@
                                 </div>
                             </div>
                             <div class="col-lg-6 col-md-12 banner">
-                                <img :src="HeroBanner" alt="Students in GCC School's US CPA program (AEUAP)" style="width: 80%;">
+                                <img :src="HeroBanner" alt="hero-image" style="width: 80%;">
                             </div>
                         </div>
 

@@ -28,7 +28,7 @@
                         </div> -->
 
                         <div class="signature mt-5">
-                            <p class="h5 mb-0 signature-name">CPA Nitish Khatri</p>
+                            <h5 class="mb-0">CPA Nitish Khatri</h5>
                             <span>VP <strong style="text-transform: none;">KC GlobEd</strong></span>
 
                         </div>
@@ -44,7 +44,7 @@
                         <div class="video-preview-box shadow-lg" @click="playVideo">
                             <template v-if="!isPlaying">
                                 <img :src="$asset('static/images/nitish_sir_thmbnl.jpg')"
-                                    alt="Message from CPA Nitish Khatri, VP, KC GlobEd" class="preview-img" loading="lazy" decoding="async">
+                                    alt="ED Message Video Preview" class="preview-img" loading="lazy" decoding="async">
                                 <div class="play-btn-wrap">
                                     <div class="play-btn">
                                         <i class="ti ti-player-play-filled"></i>
@@ -117,8 +117,7 @@ const playVideo = () => {
     margin-bottom: 20px;
 }
 
-.signature h5,
-.signature .signature-name {
+.signature h5 {
     font-size: 22px;
     font-weight: 800;
     color: #0d0d25;

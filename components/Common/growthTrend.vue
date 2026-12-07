@@ -3,8 +3,8 @@
         <div class="container">
             <!-- Section Header -->
             <div class="section-header text-center  mb-3">
-                <h2 class="title">The Rise and Growth of <span class="highlight">Global Capability
-                        Centres (GCCs)</span> in India
+                <h2 class="title">THE STRATEGIC RISE & GROWTH TRAJECTORY OF <span class="highlight"> GLOBAL CAPABILITY
+                        CENTERS (GCC) </span>
                 </h2>
             </div>
 

@@ -2,7 +2,7 @@
     <div class="acca-program-wrapper">
         <div class="container">
             <div class="section-title">
-                <h2 class="title">Why ACCA Is a Global Passport to <span class="highlight">Accounting and Finance
+                <h2 class="title">UK ACCA - The Global Passport to <span class="highlight">Accounting & Finance
                         Careers</span></h2>
             </div>
         </div>
@@ -12,7 +12,7 @@
                     <div class="acca-program-image">
                          <picture>
                             <source media="(max-width: 767px)" srcset="~/assets/img/programs/acca-mobile.png">
-                            <img src="~/assets/img/programs/acca1.png" alt="ACCA qualification recognised in 180+ countries" loading="lazy" decoding="async">
+                            <img src="~/assets/img/programs/acca1.png" alt="ACCA Program" loading="lazy" decoding="async">
                         </picture>
                     </div>
                     <p>
@@ -23,17 +23,10 @@
                         professionals worldwide.
                     </p>
                     <div class="acca-post-card">
-                        <h2>Fast-Track ACCA with 5 Paper Exemptions for Commerce Graduates</h2>
+                        <h2>FAST Track ACCA with 5 Course Exemptions for Commerce Graduates </h2>
                         <h3>
-                            BT, MA, FA, TX and LW
+                            BT, MA , FA , TX , & LW
                         </h3>
-                        <p class="acca-post-desc">
-                            Commerce graduates can claim exemptions from five ACCA papers: Business and Technology (BT),
-                            Management Accounting (MA), Financial Accounting (FA), Taxation (TX) and Corporate and
-                            Business Law (LW). That leaves four Applied Skills papers (PM, FR, AA and FM), four
-                            Strategic Professional papers (SBR, SBL, AAA and AFM) and the Ethics and Professional Skills
-                            module. Exemptions are subject to ACCA's assessment of your degree.
-                        </p>
 
                     </div>
                 </div>
@@ -118,18 +111,7 @@
     line-height: 49.392px;
 }
 
-.acca-post-card .acca-post-desc {
-    color: #FFF;
-    text-align: center;
-    max-width: 1000px;
-    margin: 10px auto 0;
-}
-
 @media (max-width: 767px) {
-    .acca-post-card .acca-post-desc {
-        font-size: 14px;
-    }
-
     .title {
         font-size: 24px;
         line-height: 32px;

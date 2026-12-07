@@ -5,7 +5,7 @@
             <div class="container">
                 <!-- Heading -->
                 <div class="text-center mb-4">
-                    <h2 class="fw-bold">How to Apply for NFET and Exam-Day Guidelines</h2>
+                    <h2 class="fw-bold">Application & Examination Guidelines</h2>
                     <p class="text-muted small">
                         Everything you need to know before applying
                     </p>
@@ -41,8 +41,7 @@
                                 </button>
                                 <div class="accordion-body">
                                     <ul class="list-style">
-                                        <li>B.Com with first division from a UGC-approved university.</li>
-                                        <li>Candidates who also hold an M.Com, MBA or other PG degree can apply.</li>
+                                        <li>B.Com graduates with <strong>First Division.</strong></li>
                                         <li>Indian Citizen</li>
                                         <li>Born after Jan 1, 1996</li>
                                         <li><strong>Valid photo ID required.</strong></li>
@@ -228,8 +227,6 @@
                                 </div>
                                 <div class="detailed-header-text-group">
                                     <span class="detailed-header-title">{{ section.title }}</span>
-                                    <!-- space keeps the label words apart in the page text (flex hides it visually) -->
-                                    <template v-if="section.subtitle">{{ ' ' }}</template>
                                     <span v-if="section.subtitle" class="detailed-header-subtitle">{{ section.subtitle
                                         }}</span>
                                 </div>
@@ -262,14 +259,14 @@
                                                 <div class="ac-left">
                                                     <div class="ac-photo-box">
                                                         <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1974&auto=format&fit=crop"
-                                                            alt="Sample NFET admit card" class="ac-photo" />
+                                                            alt="Candidate" class="ac-photo" />
                                                     </div>
                                                     <span class="ac-candidate-label">CANDIDATE</span>
                                                 </div>
                                                 <div class="ac-right">
                                                     <div class="ac-detail-group">
                                                         <label>FULL NAME</label>
-                                                        <div class="ac-value highlight">Sample Candidate</div>
+                                                        <div class="ac-value highlight">Alex Morgan</div>
                                                     </div>
                                                     <div class="ac-detail-group">
                                                         <label>ENROLLMENT NUMBER</label>
@@ -299,7 +296,7 @@
                                                                 </div>
                                                                 <div class="ac-row">
                                                                     <span class="ac-label-sm">Duration:</span>
-                                                                    <span class="ac-value-sm">90 Mins</span>
+                                                                    <span class="ac-value-sm">120 Mins</span>
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -311,8 +308,6 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <p v-if="section.type === 'admit-card'" class="ac-caption">Sample admit card for
-                                        illustration only.</p>
 
                                     <!-- Special Case: CBT Guidelines Grid Design -->
                                     <div v-if="section.type === 'cbt-guidelines'" class="cbt-guidelines-container mt-3">
@@ -477,8 +472,8 @@
                                             </svg>
                                         </div>
                                         <p class="detailed-callout-text">
-                                            Slots run daily during the testing window. Seats in each slot are limited, so
-                                            book early.
+                                            Applicants are advised to register early and secure their preferred slot, as
+                                            limited seats are available for each testing window.
                                         </p>
                                     </div>
                                 </div>
@@ -540,7 +535,7 @@ const detailedGuidelines = [
         ]
     },
     {
-        title: "CBT Guidelines for the NFET",
+        title: "CBT Guidelines for NFET",
         subtitle: "Exam",
         headerColor: "#5E4496",
         type: "cbt-guidelines",
@@ -918,14 +913,6 @@ const detailedGuidelines = [
 }
 
 /* Admit Card CSS */
-.ac-caption {
-    text-align: center;
-    font-size: 0.8rem;
-    font-style: italic;
-    color: #64748B;
-    margin: -0.75rem 0 1.5rem;
-}
-
 .admit-card-graphic {
     display: flex;
     justify-content: center;

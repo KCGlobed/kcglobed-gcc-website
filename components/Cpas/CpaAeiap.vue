@@ -2,8 +2,8 @@
     <section class="aeiap-area ptb-100 bg-F8F8F9">
         <div class="container">
             <div class="section-title text-center mb-50">
-                <h2 class="title" style="font-size: 31px;">What the AEUAP <span class="highlight">US CPA Program
-                        Includes</span>
+                <h2 class="title" style="font-size: 31px;">AI ENABLED US ACCOUNTING <span class="highlight">PROFESSIONAL
+                        (AEUAP) PROGRAM</span>
                     <!-- <span class="highlight"> </span> -->
                 </h2>
 
@@ -16,14 +16,14 @@
                         <div class="flip-card">
                             <!-- Front Side: Logo -->
                             <div class="flip-card-front">
-                                <img src="../../assets/img/AICPA_logo.png" alt="AICPA logo" class="flip-logo-img">
+                                <img src="../../assets/img/AICPA_logo.png" alt="AICPA" class="flip-logo-img">
                                 <!-- <p class="flip-hint">Hover to explore</p> -->
                             </div>
                             <!-- Back Side: Content -->
                             <div class="flip-card-back">
                                 <h3 class="card-title-back">US Certified Public Accountant</h3>
                                 <p class="card-desc-back">The US Certified Public Accountant (US CPA) is a globally
-                                    recognised accounting qualification that equips professionals with expertise in
+                                    recognized accounting qualification that equips professionals with expertise in
                                     accounting, auditing, taxation, financial reporting, and business regulations
                                 </p>
                             </div>
@@ -36,7 +36,7 @@
                     <div class="flip-card-wrapper">
                         <div class="flip-card">
                             <div class="flip-card-front">
-                                <img src="~/assets/img/companylogo/2.png" alt="British Council"
+                                <img src="https://www.gccschool.com/_nuxt/2.CtVezq0E.png" alt="British Council"
                                     class="flip-logo-img">
                                 <!-- <p class="flip-hint">Hover to explore</p> -->
                             </div>
@@ -112,7 +112,7 @@
                             <div class="flip-card-back">
                                 <h3 class="card-title-back">PGCM – Public Accounting</h3>
                                 <p class="card-desc-back">A Post Graduate Certificate in Management (AIMA,
-                                    AICTE-approved) awarded alongside the US CPA.</p>
+                                    AICTE-approved) awarded alongside US CPA .</p>
                                 <div class="key-benefit-box">
                                     <h4 class="benefit-title">
                                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
@@ -189,7 +189,7 @@
                                 <!-- <p class="flip-hint">Hover to explore</p> -->
                             </div>
                             <div class="flip-card-back">
-                                <h3 class="card-title-back">US Tax Analytics</h3>
+                                <h3 class="card-title-back">Analytics</h3>
                                 <p class="card-desc-back">Learn how to examine tax data, identify inconsistencies,
                                     assess tax positions, and support accurate return preparation and review.</p>
                                 <div class="course-badges">

@@ -17,7 +17,7 @@
                 <NuxtLink to="https://kcglobed.com/" target="_blank">KC GlobEd</NuxtLink>
               </li>
               <li class="dropdown-wrapper" @mouseenter="openDropdown" @mouseleave="closeDropdown">
-                <span class="dropdown-trigger">Campus CEO <i class="ti ti-chevron-down"></i></span>
+                <span class="dropdown-trigger">Ambassador <i class="ti ti-chevron-down"></i></span>
                 <ul class="dropdown-menu" :class="{ show: showDropdown }">
                   <li>
                     <NuxtLink to="/campus-ceo/student">Student</NuxtLink>

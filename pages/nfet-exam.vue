@@ -8,14 +8,12 @@
     <NfetForGraduate />
     <NfetSyllbus />
     <NfetExamStructure />
-    <NfetAfterClearing />
     <NfetTestingWindow />
     <!-- <NfetDiagonstic /> -->
 
     <NfetGuidline />
     <NfetPartner />
     <NfetFinanceCareer />
-    <NfetFaq />
 
     <LayoutMainFooter />
     <LayoutCopyRight />
@@ -28,12 +26,12 @@ import NfetBanner from '~/components/nfet/NfetBanner.vue';
 const { $asset } = useNuxtApp()
 
 useHead({
-  title: "NFET Exam: Eligibility, Syllabus & Dates | GCC School",
+  title: "Admissions & NFET | GCC School",
   meta: [
     {
       name: "description",
       content:
-        "NFET is GCC School's National Finance Entrance Test for commerce graduates. See eligibility, syllabus, exam pattern, test dates and how to register."
+        "Find information on GCC School admissions, NFET entrance exam, eligibility criteria, selection stages and the process for applying to its professional programs."
     },
     // Open Graph
     {
@@ -43,12 +41,12 @@ useHead({
     {
       property: "og:title",
       content:
-        "NFET Exam: Eligibility, Syllabus & Dates | GCC School",
+        "Admissions & NFET | GCC School",
     },
     {
       property: "og:description",
       content:
-        "NFET is GCC School's National Finance Entrance Test for commerce graduates. See eligibility, syllabus, exam pattern, test dates and how to register.",
+        "Find information on GCC School admissions, NFET entrance exam, eligibility criteria, selection stages and the process for applying to its professional programs.",
     },
     {
       property: "og:url",
@@ -76,12 +74,12 @@ useHead({
     {
       name: "twitter:title",
       content:
-        "NFET Exam: Eligibility, Syllabus & Dates | GCC School",
+        "Admissions & NFET | GCC School",
     },
     {
       name: "twitter:description",
       content:
-        "NFET is GCC School's National Finance Entrance Test for commerce graduates. See eligibility, syllabus, exam pattern, test dates and how to register.",
+        "Find information on GCC School admissions, NFET entrance exam, eligibility criteria, selection stages and the process for applying to its professional programs.",
     },
     {
       name: "twitter:image",

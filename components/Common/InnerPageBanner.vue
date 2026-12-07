@@ -14,7 +14,7 @@
       </div>
     </div>
     <div class="all-shapes">
-      <img src="~/assets/img/shapes/inner-page-shape1.png" class="inner-page-shape1" alt="" loading="lazy" decoding="async" />
+      <img src="~/assets/img/shapes/inner-page-shape1.png" class="inner-page-shape1" alt="image" loading="lazy" decoding="async" />
     </div>
   </div>
 </template>

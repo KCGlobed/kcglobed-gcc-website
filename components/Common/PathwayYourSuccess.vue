@@ -3,7 +3,7 @@
         <div class="container">
             <!-- Header -->
             <div class="section-header text-center mb-60">
-                <h2 class="title">Your Pathway from NFET to <span class="highlight">a GCC Career</span></h2>
+                <h2 class="title">PATHWAY TO <span class="highlight">YOUR SUCCESS</span></h2>
                 <!-- <p class="subtitle max-800 mx-auto">
                     Your journey from preparation to professional excellence. Follow these steps to secure your future
                     at
@@ -31,7 +31,7 @@
                             <div class="icon-wrapper">
                                 <i class="ti ti-checklist"></i>
                             </div>
-                            <h4>Qualify the <NuxtLink to="/nfet-exam" class="pathway-inline-link">NFET entrance exam</NuxtLink>.</h4>
+                            <h4>Qualify NFET Entrance Exam</h4>
                         </div>
                     </div>
                 </div>
@@ -43,7 +43,7 @@
                             <div class="icon-wrapper">
                                 <i class="ti ti-ticket"></i>
                             </div>
-                            <h4>Get The Ticket To DLF Cyber City, Gurugram</h4>
+                            <h4>Get The Ticket To DLF Cyber City,Gurugram</h4>
                         </div>
                     </div>
                     <div class="timeline-marker">
@@ -344,11 +344,6 @@
     margin: 0;
     line-height: 1.4;
     text-align: left;
-}
-
-.feature-card h4 .pathway-inline-link {
-    color: inherit;
-    text-decoration: underline;
 }
 
 /* Card Backgrounds */

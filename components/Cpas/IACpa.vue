@@ -10,7 +10,7 @@
                 <!-- Laptop View Image -->
                 <img 
                     src="~/assets/img/CPA-img/CPA-table-laptop.svg" 
-                    alt="I-Gen Pathway table for the US CPA program" 
+                    alt="I-Gen Pathway Laptop" 
                     class="w-100 d-none d-md-block img-fluid" 
                     loading="lazy" 
                     decoding="async" 
@@ -18,7 +18,7 @@
                 <!-- Mobile View Image -->
                 <img 
                     src="~/assets/img/CPA-img/CPA-table-mobile.png" 
-                    alt="I-Gen Pathway table for the US CPA program" 
+                    alt="I-Gen Pathway Mobile" 
                     class="w-100 d-block d-md-none img-fluid" 
                     loading="lazy" 
                     decoding="async" 

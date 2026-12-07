@@ -3,19 +3,15 @@
         <div class="container">
 
             <div class="exam-group">
-                <h2 class="group-title">Enrolled Agent (EA) Exam Structure: 3 Parts</h2>
-                <p class="exam-intro">
-                    The EA exam has three parts. Part 1 covers Individuals. Part 2 covers Businesses. Part 3 covers
-                    Representation, Practices and Procedures. Each part has 100 multiple-choice questions.
-                </p>
+                <h2 class="group-title">ENROLLED AGENT (EA) EXAM</h2>
 
                 <div class="exam-grid">
 
                     <!-- Card 1: Individuals -->
                     <div class="exam-card" data-aos="fade-up">
-                        <h3 class="exam-card-title">
-                            Part 1: Individuals
-                        </h3>
+                        <div class="exam-card-title">
+                            INDIVIDUALS
+                        </div>
 
                         <div class="exam-content">
                             <div class="table-header">
@@ -56,9 +52,9 @@
 
                     <!-- Card 2: Businesses -->
                     <div class="exam-card" data-aos="fade-up" data-aos-delay="100">
-                        <h3 class="exam-card-title">
-                            Part 2: Businesses
-                        </h3>
+                        <div class="exam-card-title">
+                            BUSINESSES
+                        </div>
 
                         <div class="exam-content">
                             <div class="table-header">
@@ -87,9 +83,9 @@
 
                     <!-- Card 3: Representation, Practices & Procedures -->
                     <div class="exam-card" data-aos="fade-up" data-aos-delay="200">
-                        <h3 class="exam-card-title">
-                            Part 3: Representation, Practices <br />and Procedures
-                        </h3>
+                        <div class="exam-card-title">
+                            REPRESENTATION, PRACTICES<br />&amp; PROCEDURES
+                        </div>
 
                         <div class="exam-content">
                             <div class="table-header">
@@ -174,15 +170,6 @@
     margin: 0 0 25px;
 }
 
-.exam-intro {
-    max-width: 900px;
-    margin: -10px auto 25px;
-    text-align: center;
-    color: #333333;
-    font-size: 16px;
-    line-height: 1.6;
-}
-
 .exam-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -216,11 +203,6 @@
     font-size: 14px;
     line-height: 1.2;
     font-weight: 700;
-
-    /* Now an h3: keep the look of the former div (no heading margin/font, upper case). */
-    margin: 0;
-    font-family: inherit;
-    text-transform: uppercase;
 
     display: flex;
     align-items: center;

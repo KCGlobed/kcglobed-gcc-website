@@ -6,7 +6,7 @@
 
           <div class="panelBox">
             <div class="title-strip">
-              <h3>Customised for GCCs' Talent Requirements</h3>
+              <h3>CUSTOMIZED FOR GCCs TALENT REQUIREMENTS</h3>
             </div>
             <div class="boxes-container">
               <div class="box">
@@ -22,16 +22,16 @@
                   decoding="async">
               </div>
               <div class="box">
-                <img src="/img/acca.svg" alt="ACCA logo" class="logo" loading="lazy" decoding="async" />
+                <img src="/img/acca.svg" alt="acca" class="logo" loading="lazy" decoding="async" />
                 <span class="mt-1">UK ACCA <br> Integrated</span>
               </div>
               <div class="box">
-                <img src="../../assets/img/heros/panleIcon4.png" alt="British Council logo" class="logo" loading="lazy"
+                <img src="../../assets/img/heros/panleIcon4.png" alt="british council" class="logo" loading="lazy"
                   decoding="async" />
                 <span class="mt-2">Approved Partner</span>
               </div>
               <div class="box">
-                <img src="../../assets/img/heros/panleIcon5.png" alt="AIMA logo" class="logo" loading="lazy"
+                <img src="../../assets/img/heros/panleIcon5.png" alt="AIMA" class="logo" loading="lazy"
                   decoding="async" />
                 <span class="mt-2">AICTE Approved PGCM Certificate from AIMA</span>
               </div>

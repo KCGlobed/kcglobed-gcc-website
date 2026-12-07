@@ -4,7 +4,7 @@
 
             <!-- ================= CORE EXAMS ================= -->
             <div class="exam-group">
-                <h2 class="group-title">Core Sections (All Three Required)</h2>
+                <h2 class="group-title">CORE EXAMS</h2>
 
                 <div class="exam-grid">
 
@@ -156,7 +156,7 @@
             <!-- ================= DISCIPLINARY EXAMS ================= -->
             <div class="exam-group disciplinary-group">
                 <h2 class="group-title">
-                    Discipline Section (Choose One)
+                    DISCIPLINARY EXAM (Select One Option)
                 </h2>
 
                 <div class="exam-grid">
@@ -307,24 +307,17 @@
 
                     <!-- STEP 1 -->
                     <div class="process-step">
-                        <h3>Step 1: Eligibility</h3>
+                        <h3>STEP-01</h3>
 
                         <h4>
-                            Eligibility: 120 credits to sit the exam, 150 credits for the licence
+                            Check your eligibility for<br />
+                            minimum 120 credits
                         </h4>
 
                         <div class="step-line"></div>
 
-                        <p class="step-intro">
-                            You need 120 credits to sit the US CPA exam and 150 credits to receive the licence. A
-                            three-year B.Com or BBA gives 90 credits, so it is not enough on its own. A B.Com or BBA with
-                            a one-year postgraduate diploma in accounting gives 120 credits. A B.Com or BBA with an
-                            M.Com, MBA, CA, CS or CWA gives 150 to 180 credits.
-                        </p>
-
                         <ul>
-                            <li>B.Com / BBA (3 years × 30 credits per year) = 90 credits. This alone is below the
-                                120-credit minimum, so one of the routes below is needed.</li>
+                            <li>B.Com / BBA – 3 years * 30 Credits Per Year = 90 credits</li>
                             <li>B.Com / BBA + M.Com / MBA = 150 - 180 Credits</li>
                             <li>B.Com / BBA + (CA / CS / CWA) = 150 - 180 Credits</li>
                             <li>
@@ -336,7 +329,7 @@
 
                     <!-- STEP 2 -->
                     <div class="process-step">
-                        <h3>Step 2: Admission and Evaluation</h3>
+                        <h3>STEP-02</h3>
 
                         <h4>Admission</h4>
 
@@ -351,7 +344,7 @@
 
                     <!-- STEP 3 -->
                     <div class="process-step">
-                        <h3>Step 3: Examination</h3>
+                        <h3>STEP-03</h3>
 
                         <h4>Examination</h4>
 
@@ -623,13 +616,6 @@
     padding: 0;
     margin: 0;
     list-style: none;
-}
-
-.process-step .step-intro {
-    font-size: 10.5px;
-    line-height: 1.4;
-    color: #111111;
-    margin: 0 0 9px;
 }
 
 .process-step li {

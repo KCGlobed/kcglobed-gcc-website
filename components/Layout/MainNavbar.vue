@@ -29,17 +29,17 @@
             <ul class="dropdown-menu">
               <li class="nav-item">
                 <NuxtLink to="/programs/acca" class="nav-link">
-                  ACCA (AEIAP)
+                  AEIAP
                 </NuxtLink>
               </li>
               <li class="nav-item">
                 <NuxtLink to="/programs/cpa" class="nav-link">
-                  US CPA (AEUAP)
+                  AEUAP
                 </NuxtLink>
               </li>
               <li class="nav-item">
                 <NuxtLink to="/programs/ea" class="nav-link">
-                  Enrolled Agent (AEUTP)
+                  AEUTP
                 </NuxtLink>
               </li>
             </ul>
@@ -71,7 +71,7 @@
             </NuxtLink>
           </li>
           <li class="nav-item apply-btn">
-            <button class="nav-link apply-now-btn" data-bs-toggle="modal" data-bs-target="#siteApplyNowModal">
+            <button class="nav-link apply-now-btn" data-bs-toggle="modal" data-bs-target="#navApplyNowModal">
               Apply Now
             </button>
           </li>
@@ -156,8 +156,9 @@
     </div>
   </nav>
 
-  <!-- The Apply Now button opens the site-wide form (#siteApplyNowModal) rendered once
-       in layouts/MobileDeviceNavbar.vue, so the form is not repeated in the HTML here. -->
+  <!-- Apply Now Modal -->
+  <CommonDossierModal modal-id="navApplyNowModal" modal-title="Apply Now"
+    subtitle="Enter your details to complete your application" mode="apply" />
 </template>
 
 <script lang="ts">
@@ -395,8 +396,7 @@ export default defineComponent({
 
 /* Programs dropdown: same look as the Ambassador dropdown in the top header. */
 .navbar.first-navbar .navbar-nav .nav-item .dropdown-menu {
-  /* Wide enough for "Enrolled Agent (AEUTP)" on one line */
-  width: 240px;
+  width: 200px;
   padding: 10px 0;
   border-radius: 4px;
   overflow: hidden;

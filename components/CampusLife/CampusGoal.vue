@@ -3,10 +3,8 @@
 
         <!-- Heading -->
         <h2 class="title">
-            Roundtables with <span>Industry <br> Leaders</span>
+            INSIGHTFUL MEETINGS WITH <span>INDUSTRY <br> LEADERS</span>
         </h2>
-        <p class="leaders-intro">Senior professionals from GCCs and consulting firms visit the campus for roundtable
-            discussions with students.</p>
 
         <!-- Image Grid -->
         <div class="leaders-grid">
@@ -24,11 +22,6 @@
         <!-- <div class="dots">
             <span v-for="i in 5" :key="i" :class="{ active: i === 1 }"></span>
         </div> -->
-
-        <!-- End of page: link to the programs -->
-        <p class="leaders-programs-link">
-            See <NuxtLink to="/programs">our programs</NuxtLink> for commerce graduates.
-        </p>
 
     </div>
 </template>
@@ -57,24 +50,6 @@ const images = [img1, img2, img3, img4, img5];
     font-size: 36px;
     font-weight: 700;
     margin-bottom: 40px;
-}
-
-.leaders-intro {
-    color: rgba(255, 255, 255, 0.8);
-    font-size: 16px;
-    max-width: 720px;
-    margin: -24px auto 40px;
-}
-
-.leaders-programs-link {
-    color: rgba(255, 255, 255, 0.85);
-    font-size: 16px;
-    margin: 40px 0 0;
-}
-
-.leaders-programs-link a {
-    color: #f59e0b;
-    font-weight: 600;
 }
 
 .title span {

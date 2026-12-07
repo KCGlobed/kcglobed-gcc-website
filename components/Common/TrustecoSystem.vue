@@ -18,7 +18,7 @@
             <div class="trust-grid ">
                 <div v-for="(item, index) in ecosystemData" :key="index" :class="['trust-card', `color-${index + 1}`]">
                     <div class="card-content">
-                        <p v-if="item.number" class="h3 number text-white">{{ item.number }}</p>
+                        <h3 v-if="item.number" class="number text-white">{{ item.number }}</h3>
                         <p class="label">{{ item.label }}</p>
                         <p v-if="item.subLabel" class="sub-label">{{ item.subLabel }}</p>
                         <div v-if="item.tags" class="tags">
@@ -34,7 +34,7 @@
         <div class="container">
             <div class="row">
                 <div class="header-v2">
-                    <h2 class="title">Trusted <span class="highlight">Ecosystem</span></h2>
+                    <h2 class="title">TRUSTED <span class="highlight">ECO SYSTEM</span></h2>
                 </div>
 
             </div>

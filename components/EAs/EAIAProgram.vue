@@ -14,7 +14,7 @@
                         <source media="(max-width: 767px)" :srcset="EAmobile" />
 
                         <!-- Desktop: above 767px -->
-                        <img :src="EAdesktop" alt="I-Gen Pathway table for the Enrolled Agent program" class="teee-banner-image" />
+                        <img :src="EAdesktop" alt="TEEE Tailored Education" class="teee-banner-image" />
                     </picture>
                 </div>
             </div>

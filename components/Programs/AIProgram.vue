@@ -2,8 +2,8 @@
     <div class="ai-program-main ptb-100">
         <div class="container">
             <div class="section-title text-center mb-50">
-                <h2 class="title">Nine GCC Career Domains This ACCA Program <span class="highlight">Prepares You For</span></h2>
-                <p class="sub-title">Fully aligned to the niche finance domains GCCs hire for.</p>
+                <h2 class="title">AI-ENABLED <span class="highlight">INTEGRATED PROGRAM</span></h2>
+                <h3 class="sub-title">100% ALIGNED FOR THE GCC NICHE DOMAINS FOR NEXT-GEN PREMIUM CAREERS</h3>
             </div>
 
             <div class="domains-grid">
@@ -29,15 +29,15 @@ export default {
     data() {
         return {
             domains: [
-                { title: 'Audit &<br>Assurance', icon: 'ti ti-shield-check', subtitle: "110K+ jobs available", color: 'blue' },
-                { title: 'Accounting<br>Advisory', icon: 'ti ti-building-bank', subtitle: "235K+ jobs available", color: 'magenta' },
-                { title: 'Risk<br>Management', icon: 'ti ti-shield', subtitle: "37K+ jobs available", color: 'purple' },
-                { title: 'Financial<br>Accounting &<br>Reporting', icon: 'ti ti-file-text', subtitle: "269K+ jobs available", color: 'magenta' },
-                { title: 'Management<br>Accounting', icon: 'ti ti-user-cog', subtitle: "224K+ jobs available", color: 'purple' },
-                { title: 'FP&A', icon: 'ti ti-chart-arrows', subtitle: "77K+ jobs available", color: 'blue' },
-                { title: 'CFO<br>Advisory', icon: 'ti ti-user-search', subtitle: "20K+ jobs available", color: 'blue' },
-                { title: 'Transaction<br>Advisory', icon: 'ti ti-coins', subtitle: "11K+ jobs available", color: 'magenta' },
-                { title: 'Corporate<br>Governance &<br>Compliance', icon: 'ti ti-gavel', subtitle: "165K+ jobs available", color: 'purple' },
+                { title: 'Audit &<br>Assurance', icon: 'ti ti-shield-check', subtitle: "110K+Jobs Available", color: 'blue' },
+                { title: 'Accounting<br>Advisory', icon: 'ti ti-building-bank', subtitle: "235K+ Jobs Available", color: 'magenta' },
+                { title: 'Risk<br>Management', icon: 'ti ti-shield', subtitle: "37K+Jobs Available", color: 'purple' },
+                { title: 'Financial<br>Accounting &<br>Reporting', icon: 'ti ti-file-text', subtitle: "269K+ Jobs Available", color: 'magenta' },
+                { title: 'Management<br>Accounting', icon: 'ti ti-user-cog', subtitle: "224K+ Jobs Available", color: 'purple' },
+                { title: 'FP&A', icon: 'ti ti-chart-arrows', subtitle: "77K+ Jobs Available", color: 'blue' },
+                { title: 'CFO<br>Advisory', icon: 'ti ti-user-search', subtitle: "20K + Jobs Available ", color: 'blue' },
+                { title: 'Transaction<br>Advisory', icon: 'ti ti-coins', subtitle: "11K+ Jobs Available", color: 'magenta' },
+                { title: 'Corporate<br>Governance &<br>Compliance', icon: 'ti ti-gavel', subtitle: "165K+ Jobs Available", color: 'purple' },
                 // { title: 'International<br>Tax Advisory', icon: 'ti ti-calculator', color: 'purple', centered: true },
             ]
         }
@@ -87,9 +87,6 @@ export default {
 }
 
 .sub-title {
-    /* Was an h3: keep the heading font and line height on the paragraph. */
-    font-family: var(--headingFont);
-    line-height: 1.4;
     font-size: 18px;
     font-weight: 600;
     color: #555;

@@ -5,16 +5,15 @@
             <!-- Heading -->
             <div class="career-path-heading">
                 <h2 class="title">
-                    {{ titleMain }}<span class="highlight">{{ titleHighlight }}</span>
+                    CAREER GROWTH - <span class="highlight">PATH</span>
                 </h2>
-                <p v-if="intro" class="career-path-intro">{{ intro }}</p>
             </div>
 
             <!-- Career Path Image -->
             <div class="career-path-image">
                 <img
                     src="../../assets/img/career-path.png"
-                    :alt="alt"
+                    alt="EA Career Path"
                     loading="lazy"
                     decoding="async"
                 />
@@ -23,22 +22,6 @@
         </div>
     </section>
 </template>
-
-<script setup lang="ts">
-// Used by /programs/acca and /programs/cpa. Defaults keep the original text;
-// each page passes its own heading, intro copy and image alt text.
-withDefaults(defineProps<{
-    titleMain?: string;
-    titleHighlight?: string;
-    intro?: string;
-    alt?: string;
-}>(), {
-    titleMain: 'CAREER GROWTH - ',
-    titleHighlight: 'PATH',
-    intro: '',
-    alt: 'EA Career Path',
-});
-</script>
 
 <style scoped>
 
@@ -83,14 +66,6 @@ withDefaults(defineProps<{
     background: #F1A63E;
     margin: 15px auto 0;
     border-radius: 10px;
-}
-
-.career-path-intro {
-    max-width: 900px;
-    margin: 20px auto 30px;
-    font-size: 18px;
-    color: #666666;
-    line-height: 1.7;
 }
 
 .career-path-heading h2 span {
@@ -151,11 +126,6 @@ withDefaults(defineProps<{
 
     .career-path-section {
         padding: 35px 0 30px;
-    }
-
-    .career-path-intro {
-        font-size: 15px;
-        line-height: 1.6;
     }
 
     .container {

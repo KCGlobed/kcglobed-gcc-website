@@ -4,7 +4,7 @@
             <div class="section-container bg-F5F5F7 p-4 p-md-5 rounded-20">
                 <!-- Section Header -->
                 <div class="section-title text-center mb-60">
-                    <h2 class="title">{{ titleMain }}<span class="highlight">{{ titleHighlight }}</span></h2>
+                    <h2 class="title">LMS PROMINENT <span class="highlight">FEATURES</span></h2>
                 </div>
 
                 <!-- Features Grid -->
@@ -27,16 +27,6 @@
 </template>
 
 <script setup lang="ts">
-// Shared by /programs/acca, /programs/cpa and /programs/ea. Defaults keep the
-// original heading; a page can pass its own.
-withDefaults(defineProps<{
-    titleMain?: string;
-    titleHighlight?: string;
-}>(), {
-    titleMain: 'LMS PROMINENT ',
-    titleHighlight: 'FEATURES',
-});
-
 const features = [
     {
         title: "T.E.E.E Technology",

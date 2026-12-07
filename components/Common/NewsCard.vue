@@ -17,7 +17,7 @@
                         <CommonNewsItemCard :news="news" />
                     </SwiperSlide>
                 </Swiper>
-                <div v-else-if="pending" class="text-center py-5">
+                <div v-else-if="loading" class="text-center py-5">
                     <div class="spinner-border text-primary" role="status">
                         <span class="visually-hidden">Loading...</span>
                     </div>
@@ -36,21 +36,31 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { ref, onMounted, computed } from 'vue'
 
-const config = useRuntimeConfig()
+const newsList = ref<any[]>([])
+const loading = ref(true)
 
-// Fetched during server rendering, so the headlines are in the home page's HTML.
-// This block hydrates late (hydrate-on-visible on the home page), after the app has
-// finished hydrating, so the server's copy is reused from the payload explicitly;
-// otherwise the client would fetch again and show the spinner first.
-const { data, pending } = useFetch<any>(`${config.public.apiBase}/api/blog/website_seminar_page_list`, {
-    key: 'home-media-news',
-    getCachedData: (key, nuxtApp) => nuxtApp.payload.data[key] ?? nuxtApp.static.data[key],
-    transform: (response: any) => (response?.success ? (response.data || []) : []),
+// Only loop if we have enough items to avoid sliding glitches (at least 6 for 3 slides per view)
+const shouldLoop = computed(() => newsList.value.length >= 6)
+
+const fetchNews = async () => {
+    const config = useRuntimeConfig()
+    try {
+        const response: any = await $fetch(`${config.public.apiBase}/api/blog/website_seminar_page_list`)
+        if (response.success) {
+            newsList.value = response.data
+        }
+    } catch (error) {
+        console.error('Error fetching news:', error)
+    } finally {
+        loading.value = false
+    }
+}
+
+onMounted(() => {
+    fetchNews()
 })
-
-const newsList = computed<any[]>(() => data.value || [])
 </script>
 
 <style scoped>

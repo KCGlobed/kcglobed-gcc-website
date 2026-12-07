@@ -11,9 +11,9 @@
 
 <script setup lang="ts">
 useHead({
-  title: "GCC School News, Media Coverage & Updates",
+  title: "News & Updates | GCC School",
   meta: [
-    { name: 'description', content: 'Read the latest GCC School news, media coverage, events and announcements from GCC School and KC GlobEd, including university and industry tie-ups.' }
+    { name: 'description', content: 'Stay updated with the latest news, announcements, and insights from GCC School and KC GlobEd.' }
   ]
 })
 </script>

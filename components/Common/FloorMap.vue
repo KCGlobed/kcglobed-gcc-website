@@ -21,9 +21,6 @@
 
         <!-- CTA -->
         <div class="cta">
-            <h2 class="visit-title">Visit the Campus</h2>
-            <p class="visit-text">Want to see the campus before you apply? Book a campus tour and meet our team at
-                Building 9B, 16th Floor, DLF Cyber City, Sector 24, Gurugram, Haryana 122002.</p>
             <button>Book a Campus Tour</button>
         </div>
     </div>
@@ -39,41 +36,17 @@ import img3 from '../../assets/img/campus/image7.jpg';
 // Dynamically import all campus_img*.jpg files using Vite's import.meta.glob
 const campusGlob = import.meta.glob<{ default: string }>('../../assets/img/campus/campus_img*.jpg', { eager: true });
 
-// Alt text describes each photo (campus_img1.jpg ... campus_img20.jpg, in order).
-const campusAlts = [
-    'Café and lounge area at GCC School',
-    'Reception at GCC School campus',
-    'Reception and lounge seating at GCC School',
-    'Open study area at GCC School',
-    'Student lounge with pool table at GCC School',
-    'Glass-walled cabin at GCC School',
-    'Study tables and lounge seating at GCC School',
-    'Glass-walled meeting cabin at GCC School',
-    'Private office with city view at GCC School',
-    'Corridor with glass-walled offices at GCC School',
-    'Glass-walled lounge room at GCC School',
-    'Lounge seating area at GCC School',
-    'Corridor at GCC School campus',
-    'Boardroom at GCC School',
-    'Meeting room at GCC School',
-    'Conference room at GCC School',
-    'Classroom with display screens at GCC School',
-    'Training classroom at GCC School',
-    'Lecture classroom at GCC School',
-    'Pantry and dining counter at GCC School',
-];
-
 const images = [
-    { src: img1, alt: 'Finance classroom at GCC School, DLF Cyber City' },
-    { src: img2, alt: 'Study area and lounge at GCC School' },
-    { src: img3, alt: 'Reception and study area at GCC School' },
+    { src: img1, alt: 'Classroom' },
+    { src: img2, alt: 'Campus' },
+    { src: img3, alt: 'Campus' },
     ...Array.from({ length: 20 }, (_, index) => {
         const num = index + 1;
         const path = `../../assets/img/campus/campus_img${num}.jpg`;
         return {
             src: campusGlob[path]?.default || '',
             // scale: Number((1.4 + index * 0.1).toFixed(1)),
-            alt: campusAlts[index]
+            alt: 'Campus'
         };
     })
 ];
@@ -200,21 +173,6 @@ function getClass(i: number) {
 .cta {
     text-align: center;
     margin-top: 60px;
-}
-
-.visit-title {
-    font-size: 28px;
-    font-weight: 700;
-    color: #0d0d25;
-    margin-bottom: 12px;
-}
-
-.visit-text {
-    font-size: 16px;
-    color: #475569;
-    max-width: 640px;
-    margin: 0 auto 24px;
-    padding: 0 16px;
 }
 
 .cta button {

@@ -56,7 +56,7 @@
                 </li>
                 <li>
                   <b>Payment Information</b> - We do not collect any credit card information to protect you against any
-                  unauthorised transactions, claims and other liabilities. We allow third-party vendors to collect
+                  unauthorized transactions. claims and other liabilities. We allow third-party vendors to collect
                   information for the purpose of collecting the fee from our customers on our website. We do not have
                   any access to the payment information that you provide to our third-party vendors and all this
                   information provided is subject to the privacy policy and the terms and conditions of the third party
@@ -237,7 +237,7 @@
                 Click on the “Account Settings” link from the site home page, and un-check the undesired promotions.
               </li>
               <li>
-                Send an e-mail to letting us know which promotional emails you wish to opt-out of at info@gccschool.com.
+                Send an e-mail to letting us know which promotional emails you wish to opt-out of at info@gccshool.com.
 
               </li>
             </ol>

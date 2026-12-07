@@ -18,7 +18,7 @@
 const { $asset } = useNuxtApp()
 
 useHead({
-    title: "Campus CEO Faculty Program | GCC School",
+    title: "Campus CEO Faculty | GCC School",
     meta: [
         { name: "description", content: "Empower your students as a GCC School Faculty Campus CEO. Mentor the next generation of professionals and lead corporate engagement initiatives at your college." },
          // Open Graph
@@ -28,7 +28,7 @@ useHead({
     },
     {
       property: "og:title",
-      content: "Campus CEO Faculty Program | GCC School",
+      content: "Campus CEO Faculty | GCC School",
     },
     {
       property: "og:description",
@@ -60,7 +60,7 @@ useHead({
     },
     {
       name: "twitter:title",
-      content: "Campus CEO Faculty Program | GCC School",
+      content: "Campus CEO Faculty | GCC School",
     },
     {
       name: "twitter:description",

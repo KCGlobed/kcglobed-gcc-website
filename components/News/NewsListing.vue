@@ -1,8 +1,7 @@
 <template>
     <div class="news-listing-area ptb-100">
         <div class="container">
-            <p class="news-intro text-center">News, media coverage and announcements from GCC School and KC GlobEd.</p>
-            <div v-if="pending && newsList.length === 0" class="text-center py-5">
+            <div v-if="loading" class="text-center py-5">
                 <div class="spinner-border text-primary" role="status">
                     <span class="visually-hidden">Loading...</span>
                 </div>
@@ -16,25 +15,22 @@
                 </div>
             </div>
 
-            <!-- Pagination: real links (/news, /news?page=2 ...) -->
-            <nav v-if="totalPages > 1" aria-label="News pages" class="inner-pages-pagination mt-5">
+            <!-- Pagination -->
+            <nav v-if="totalPages > 1 && !loading" aria-label="Page navigation example" class="inner-pages-pagination mt-5">
                 <ul class="pagination">
                     <li class="page-item" :class="{ disabled: currentPage === 1 }">
-                        <a class="page-link" :href="pageHref(Math.max(currentPage - 1, 1))" rel="prev" aria-label="Previous page"
-                            @click.prevent="changePage(currentPage - 1)">
-                            <i class="ti ti-chevron-left" aria-hidden="true"></i>
+                        <a class="page-link" href="javascript:void(0)" @click="changePage(currentPage - 1)">
+                            <i class="ri-arrow-left-s-line"></i>
                         </a>
                     </li>
                     <li v-for="page in totalPages" :key="page" class="page-item">
-                        <a class="page-link" :class="{ active: page === currentPage }" :href="pageHref(page)"
-                            :aria-current="page === currentPage ? 'page' : undefined" @click.prevent="changePage(page)">
+                        <a class="page-link" :class="{ active: page === currentPage }" href="javascript:void(0)" @click="changePage(page)">
                             {{ page }}
                         </a>
                     </li>
                     <li class="page-item" :class="{ disabled: currentPage === totalPages }">
-                        <a class="page-link" :href="pageHref(Math.min(currentPage + 1, totalPages))" rel="next" aria-label="Next page"
-                            @click.prevent="changePage(currentPage + 1)">
-                            <i class="ti ti-chevron-right" aria-hidden="true"></i>
+                        <a class="page-link" href="javascript:void(0)" @click="changePage(currentPage + 1)">
+                            <i class="ri-arrow-right-s-line"></i>
                         </a>
                     </li>
                 </ul>
@@ -44,54 +40,55 @@
 </template>
 
 <script setup lang="ts">
-import { computed, watch } from 'vue'
+import { ref, onMounted, watch } from 'vue'
 
-const PAGE_SIZE = 6
-const config = useRuntimeConfig()
-const route = useRoute()
-const router = useRouter()
+const newsList = ref<any[]>([])
+const loading = ref(true)
+const currentPage = ref(1)
+const totalPages = ref(1)
+const pageSize = ref(6)
 
-// Page number comes from the address (/news?page=2) so every page is a real link
-const currentPage = computed(() => {
-    const n = parseInt(String(route.query.page ?? '1'), 10)
-    return Number.isFinite(n) && n > 0 ? n : 1
-})
-const pageHref = (page: number) => (page > 1 ? `/news?page=${page}` : '/news')
-
-// Fetched during server rendering, so the headlines are in the page's HTML
-const { data, pending } = useFetch<any>(`${config.public.apiBase}/api/blog/website_seminar_page_list`, {
-    key: computed(() => `news-list-${currentPage.value}`),
-    query: computed(() => ({ page: currentPage.value, page_size: PAGE_SIZE })),
-    transform: (response: any) => ({
-        items: response?.success ? (response.data || []) : [],
-        totalPages: response?.pagination?.total_pages || 1,
-    }),
-})
-
-const newsList = computed<any[]>(() => data.value?.items || [])
-const totalPages = computed(() => data.value?.totalPages || 1)
+const fetchNews = async (page = 1) => {
+    loading.value = true
+    const config = useRuntimeConfig()
+    try {
+        const response: any = await $fetch(`${config.public.apiBase}/api/blog/website_seminar_page_list`, {
+            params: {
+                page: page,
+                page_size: pageSize.value
+            }
+        })
+        if (response.success) {
+            newsList.value = response.data
+            if (response.pagination) {
+                totalPages.value = response.pagination.total_pages
+                currentPage.value = response.pagination.current_page
+            }
+        }
+    } catch (error) {
+        console.error('Error fetching news:', error)
+    } finally {
+        loading.value = false
+        // Scroll to top of listing after fetch
+        if (import.meta.client) {
+            window.scrollTo({ top: 0, behavior: 'smooth' })
+        }
+    }
+}
 
 const changePage = (page: number) => {
     if (page < 1 || page > totalPages.value || page === currentPage.value) return
-    router.push(pageHref(page))
+    fetchNews(page)
 }
 
-// Scroll to top of listing after changing page
-watch(currentPage, () => {
-    if (import.meta.client) {
-        window.scrollTo({ top: 0, behavior: 'smooth' })
-    }
+onMounted(() => {
+    fetchNews()
 })
 </script>
 
 <style scoped>
 .news-listing-area {
     background: #f8fafc;
-}
-
-.news-intro {
-    max-width: 720px;
-    margin: 0 auto 40px;
 }
 
 .ptb-100 {

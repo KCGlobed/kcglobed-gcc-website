@@ -28,15 +28,15 @@
           <div v-show="showProgramsDropdown" class="mobile-submenu">
             <NuxtLink to="/programs/acca" class="nav-item sub-item" @click="handleClick">
               <span class="dot"></span>
-              <span>ACCA (AEIAP)</span>
+              <span>AEIAP</span>
             </NuxtLink>
             <NuxtLink to="/programs/cpa" class="nav-item sub-item" @click="handleClick">
               <span class="dot"></span>
-              <span>US CPA (AEUAP)</span>
+              <span>AEUAP</span>
             </NuxtLink>
             <NuxtLink to="/programs/ea" class="nav-item sub-item" @click="handleClick">
               <span class="dot"></span>
-              <span>Enrolled Agent (AEUTP)</span>
+              <span>AEUTP</span>
             </NuxtLink>
           </div>
         </div>
@@ -84,10 +84,8 @@
     </button>
   </div>
 
-  <!-- Apply Now Modal: the only site-wide copy of the form. This component is in the
-       default layout, so it is on every page; the header, footer and mobile menu
-       Apply Now buttons all open this one instance (#siteApplyNowModal). -->
-  <DossierModal modal-id="siteApplyNowModal" modal-title="Apply Now"
+  <!-- Apply Now Modal -->
+  <DossierModal modal-id="mobileApplyModal" modal-title="Apply Now"
     subtitle="Fill in your details to start your application" mode="apply" />
 </template>
 
@@ -134,8 +132,8 @@ export default defineComponent({
       // wait for navbar close animation, then open modal
       setTimeout(async () => {
         const { Modal } = await import('bootstrap');
-        const el = document.getElementById('siteApplyNowModal');
-        if (el) Modal.getOrCreateInstance(el).show();
+        const el = document.getElementById('mobileApplyModal');
+        if (el) new Modal(el).show();
       }, 350);
     };
 

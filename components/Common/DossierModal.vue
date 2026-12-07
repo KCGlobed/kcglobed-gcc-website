@@ -7,9 +7,8 @@
                         ref="closeModalBtn"></button>
 
                     <div class="text-center mb-4">
-                        <!-- Paragraph, not a heading: this form is in the HTML of every page, before the page heading. -->
-                        <p class="modal-title form-title mb-2">{{ modalTitle }}</p>
-                        <p class="text-muted">{{ displaySubtitle }}</p>
+                        <h2 class="modal-title  mb-2">{{ modalTitle }}</h2>
+                        <p class="text-muted">{{ subtitle }}</p>
                     </div>
 
                     <form @submit.prevent="submitForm" class="dossier-form">
@@ -29,7 +28,7 @@
                             </div>
 
                             <div class="col-md-6 mb-2">
-                                <label class="form-label fw-bold small">Mobile Number*</label>
+                                <label class="form-label fw-bold small">Phone Number*</label>
                                 <input v-model="form.phone" type="tel" class="form-control custom-input"
                                     placeholder="Enter your phone number">
                                 <small class="text-danger" v-if="errors.phone">{{ errors.phone }}</small>
@@ -288,8 +287,6 @@
         @close="showFeeWaiverModal = false" />
 
     <!-- 🎉 Referral Success Celebration Popup -->
-    <!-- Client-only: a Teleport to "body" does not match on hydration; the popup only opens after a user action. -->
-    <ClientOnly>
     <Teleport to="body">
         <Transition name="celebration-fade">
             <div v-if="showCelebrationPopup" class="celebration-overlay" @click.self="showCelebrationPopup = false">
@@ -343,7 +340,6 @@
             </div>
         </Transition>
     </Teleport>
-    </ClientOnly>
 </template>
 <script lang="ts">
 import { defineComponent, ref, reactive, nextTick, defineAsyncComponent, onMounted, onUnmounted, watch, computed } from "vue";
@@ -381,10 +377,6 @@ export default defineComponent({
     },
     setup(props) {
         const statusModalId = `paymentStatusModal_${props.modalId}`;
-        // Every Apply Now form shows the same line, whatever subtitle the caller passes.
-        const displaySubtitle = computed(() =>
-            props.mode === 'apply' ? 'Fill in your details to start your application' : props.subtitle
-        );
         const isSubmitting = ref(false);
         const isPaymentInProgress = ref(false);
         const isDownloaded = ref(false);
@@ -1362,7 +1354,6 @@ export default defineComponent({
         });
 
         return {
-            displaySubtitle,
             form,
             formId,
             errors,

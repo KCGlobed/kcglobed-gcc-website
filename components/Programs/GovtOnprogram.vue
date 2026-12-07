@@ -3,7 +3,7 @@
         <div class="container">
             <!-- Section Header -->
             <div class="section-title text-center mb-50">
-                <h2 class="title">{{ titleMain }}<span class="highlight">{{ titleHighlight }}</span></h2>
+                <h2 class="title">India – GCC <span class="highlight">Hub Of The World</span></h2>
             </div>
 
             <!-- Program Cards Grid -->
@@ -34,18 +34,6 @@ import PMModi from "~/assets/img/abouts/PM-Modi.png";
 import President from "~/assets/img/abouts/President.png";
 import sitaRaman from "~/assets/img/abouts/Sita-Ramam.png";
 
-// Shared by /programs/acca, /programs/cpa and /programs/ea. Defaults keep the
-// original text; a page can pass its own heading or Future Outlook copy.
-const props = withDefaults(defineProps<{
-    titleMain?: string;
-    titleHighlight?: string;
-    outlookDesc?: string;
-}>(), {
-    titleMain: 'India – GCC ',
-    titleHighlight: 'Hub Of The World',
-    outlookDesc: 'Projected to rise to 2,200 centres and a $105 billion market valuation by March 2030.',
-});
-
 const programs = [
     {
         title: "The Rise of Indian GCC",
@@ -61,7 +49,7 @@ const programs = [
     },
     {
         title: "Future Outlook 2030",
-        desc: props.outlookDesc,
+        desc: "Projected to rise to 2,200 centers and a $105 billion market valuation by March 2030.",
         image: sitaRaman,
         link: "https://www.hindustantimes.com/india-news/union-budget-2026-27-proposes-15-5-minimum-profit-for-taxing-foreign-tech-units-101769970853444.html"
     },

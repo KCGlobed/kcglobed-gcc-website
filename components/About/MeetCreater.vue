@@ -21,13 +21,13 @@
 
                             <!-- Content -->
                             <div class="col-md-8 text-white p-4 p-md-5">
-                                <h2 class="fw-bold mb-3">Our Founder: Dr. Kamal Chhabra</h2>
+                                <h2 class="fw-bold mb-3">Meet the Creator</h2>
                                 <p class="lh-base">
                                     We are building a globally trusted and equitable AI-literate
                                     finance niche talent ecosystem that identifies hidden potential
                                     early and connects it directly to real-world global opportunities.
-                                    Through India's first 'inverse education' model, in which candidates are
-                                    selected by employers before classroom training begins, we transform selected talent into
+                                    Through India’s first inverse education model—where corporate outcomes
+                                    come before classroom learning—we transform selected talent into
                                     future finance leaders with immersive industry exposure and measurable global
                                     impact.
                                 </p>
@@ -37,20 +37,6 @@
                 </div>
             </div>
 
-
-            <!-- Programs links, under the founder block -->
-            <div class="row mb-md-5 mb-2">
-                <div class="col-lg-10">
-                    <p class="founder-programs-links">
-                        Explore our programs:
-                        <NuxtLink to="/programs/acca">ACCA (AEIAP)</NuxtLink>,
-                        <NuxtLink to="/programs/cpa">US CPA (AEUAP)</NuxtLink> and
-                        <NuxtLink to="/programs/ea">Enrolled Agent (AEUTP)</NuxtLink>.
-                        Admission to all three is through the
-                        <NuxtLink to="/nfet-exam">NFET entrance exam</NuxtLink>.
-                    </p>
-                </div>
-            </div>
 
             <!-- Director Card -->
             <!-- <div class="row justify-content-end mt-md-5 mt-2 pt-4">
@@ -97,17 +83,6 @@
 <style scoped>
 .meet-section {
     background: #eeeeee;
-}
-
-.founder-programs-links {
-    font-size: 17px;
-    color: #0d0d25;
-    margin: 0;
-}
-
-.founder-programs-links a {
-    color: #A13E99;
-    font-weight: 600;
 }
 
 .text-purple {

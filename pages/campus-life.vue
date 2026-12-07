@@ -21,9 +21,9 @@ import CampusTour from '~/components/Common/CampusTour.vue';
 const { $asset } = useNuxtApp()
 
 useHead({
-    title: "Campus Life at GCC School | DLF Cyber City, Gurugram",
+    title: "Campus Life | GCC School",
     meta: [
-        { name: "description", content: "See life at GCC School's DLF Cyber City campus in Gurugram: student clubs, sessions with industry leaders and facilities. Book a campus tour." },
+        { name: "description", content: "Explore life at GCC School's Gurugram campus, from practical training in SAP FI-CO, NetSuite and Applied AI to mentorship and a corporate learning environment." },
         // Open Graph
         {
             property: "og:type",
@@ -32,12 +32,12 @@ useHead({
         {
             property: "og:title",
             content:
-                "Campus Life at GCC School | DLF Cyber City, Gurugram",
+                "Campus Life | GCC School",
         },
         {
             property: "og:description",
             content:
-                "See life at GCC School's DLF Cyber City campus in Gurugram: student clubs, sessions with industry leaders and facilities. Book a campus tour.",
+                "Explore life at GCC School's Gurugram campus, from practical training in SAP FI-CO, NetSuite and Applied AI to mentorship and a corporate learning environment.",
         },
         {
             property: "og:url",
@@ -65,12 +65,12 @@ useHead({
         {
             name: "twitter:title",
             content:
-                "Campus Life at GCC School | DLF Cyber City, Gurugram",
+                "Campus Life | GCC School",
         },
         {
             name: "twitter:description",
             content:
-                "See life at GCC School's DLF Cyber City campus in Gurugram: student clubs, sessions with industry leaders and facilities. Book a campus tour.",
+                "Explore life at GCC School's Gurugram campus, from practical training in SAP FI-CO, NetSuite and Applied AI to mentorship and a corporate learning environment.",
         },
         {
             name: "twitter:image",

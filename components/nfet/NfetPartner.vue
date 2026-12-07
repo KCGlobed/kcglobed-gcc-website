@@ -9,7 +9,7 @@
             <div class="cards">
                 <div v-for="partner in partners" :key="partner.name" class="card">
                     <div class="logo-wrapper">
-                        <img :src="partner.logo" :alt="partner.alt" class="logo" loading="lazy" decoding="async" />
+                        <img :src="partner.logo" :alt="partner.name" class="logo" loading="lazy" decoding="async" />
                     </div>
                     <p class="description">{{ partner.description }}</p>
                 </div>
@@ -24,13 +24,11 @@ const { $asset } = useNuxtApp()
 const partners = [
     {
         name: 'AON',
-        alt: 'Aon logo, NFET testing partner',
         logo: $asset('media/images/image%201.png'),
         description: 'Global professional services firm supporting talent assessment and benchmarking',
     },
     {
         name: 'Meritto',
-        alt: 'Meritto logo, NFET technology partner',
         logo: $asset('media/images/image%202.png'),
         description: 'Technology partner enabling secure and scalable examination delivery',
     },

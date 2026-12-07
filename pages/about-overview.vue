@@ -10,9 +10,8 @@
     <AboutCoreValue />
     <AboutIndustryMentor />
     <CommonSubjectMatterExpert />
-    <CommonTrustecoSystem />
-    <!-- Knowledge / Testing & Technical / Financing Partners: H3s under the 'Trusted Ecosystem' H2 -->
     <AboutTechPartner />
+    <CommonTrustecoSystem />
 
 
 
@@ -29,9 +28,9 @@
 const { $asset } = useNuxtApp()
 
 useHead({
-  title: "About GCC School | Get Hired First, Then Trained",
+  title: "About GCC School",
   meta: [
-    { name: "description", content: "Learn about GCC School's vision, leadership and its Get Hired First, Then Trained model that links finance education with corporate hiring." },
+    { name: "description", content: "Learn about GCC School's vision, leadership and distinctive Get Hired First. Then Trained. model for connecting professional education with corporate opportunities." },
     // Open Graph
     {
       property: "og:type",
@@ -39,12 +38,12 @@ useHead({
     },
     {
       property: "og:title",
-      content: "About GCC School | Get Hired First, Then Trained",
+      content: "About GCC School",
     },
     {
       property: "og:description",
       content:
-        "Learn about GCC School's vision, leadership and its Get Hired First, Then Trained model that links finance education with corporate hiring.",
+        "Learn about GCC School's vision, leadership and distinctive Get Hired First. Then Trained. model for connecting professional education with corporate opportunities.",
     },
     {
       property: "og:url",
@@ -79,12 +78,12 @@ useHead({
     },
     {
       name: "twitter:title",
-      content: "About GCC School | Get Hired First, Then Trained",
+      content: "About GCC School",
     },
     {
       name: "twitter:description",
       content:
-        "Learn about GCC School's vision, leadership and its Get Hired First, Then Trained model that links finance education with corporate hiring.",
+        "Learn about GCC School's vision, leadership and distinctive Get Hired First. Then Trained. model for connecting professional education with corporate opportunities.",
     },
     {
       name: "twitter:image",

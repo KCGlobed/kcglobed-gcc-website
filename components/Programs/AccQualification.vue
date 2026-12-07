@@ -68,13 +68,11 @@
                         ACCA
                     </div>
                     <div class="congrats-section">
-                        <p>Complete all exams, the Ethics and Professional Skills module and the practical experience
-                            requirement to become an ACCA member.</p>
+                        <h4>Congratulations!</h4>
+                        <p>You’re a new member of the world’s most forward-thinking professional accountancy body.</p>
                     </div>
                 </div>
             </div>
-            <p class="exemption-note">* Exemption available for eligible commerce graduates, subject to ACCA's
-                assessment of your degree.</p>
         </div>
     </div>
 </template>

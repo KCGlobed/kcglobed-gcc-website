@@ -9,9 +9,9 @@
       </div>
       <div class="content pt-1">
         <h3 class="fw-bold mb-3">
-          <span class="d-block text-dark title-link">
+          <div class="text-dark title-link">
             {{ blog.title }}
-          </span>
+          </div>
         </h3>
         <div class="meta text-secondary fs-6">
           <div class="text-dark title-link">

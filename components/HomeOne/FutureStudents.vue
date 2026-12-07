@@ -2,7 +2,7 @@
   <div class="ticket-section">
     <div class="container">
       <div class="ticket-header-bar">
-        <h2>Pass the NFET Entrance Exam and Get Your Ticket</h2>
+        <h2>PASS NFET ENTRANCE EXAM AND GET YOUR TICKET</h2>
         <p>TO EXPERIENCE THE CORPORATE WORLD AT DLF CYBER CITY, GURUGRAM</p>
       </div>
 
@@ -84,7 +84,7 @@
 
         <!-- Right Section (White) -->
         <div class="ticket-right">
-          <h3>Ticket to DLF Cyber City, Gurugram</h3>
+          <h3>TICKET TO DLF CYBERCITY , GURUGRAM</h3>
 
           <div class="info-group mt-4">
             <label>INCLUSIVE</label>

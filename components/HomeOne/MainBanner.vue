@@ -33,20 +33,13 @@
                   Get Hired First, Then Trained
                 </h2>
 
-                <p class="hero-description">
-                  GCC School prepares commerce graduates for finance careers in Global Capability Centres.
-                  Our model is Get Hired First, Then Trained. You clear the NFET entrance exam and selection
-                  rounds, receive a Pre-Placement Offer letter, and then begin 12 months of training in ACCA,
-                  US CPA or Enrolled Agent at our DLF Cyber City campus in Gurugram.
-                </p>
-
                 <!-- <p class="hero-description">
                   Don't just prepare for the corporate world — you enter it. Every session, project,
                   and mentor experience mirrors the way top global firms actually operate.
                 </p> -->
 
                 <div class="d-flex gap-3 flex-wrap">
-                  <button class="btn btn-primary px-4 py-3" data-bs-toggle="modal" data-bs-target="#siteApplyNowModal">
+                  <button class="btn btn-primary px-4 py-3" data-bs-toggle="modal" data-bs-target="#applyNowModal">
                     {{ banner.btnText }}
                   </button>
                   <!-- <button class="btn btn-light px-4 py-3" data-bs-toggle="modal" data-bs-target="#enquiryModal">
@@ -351,7 +344,9 @@
 
   <CommonDossierModal />
 
-  <!-- Apply Now: the button above opens the site-wide form (#siteApplyNowModal, layouts/MobileDeviceNavbar.vue) -->
+  <!-- Apply Now Modal -->
+  <CommonDossierModal modal-id="applyNowModal" modal-title="Apply Now"
+    subtitle="Enter your details to complete your application" mode="apply" />
 </template>
 
 <style scoped>

@@ -18,8 +18,6 @@
                         </div>
                     </div>
                 </div>
-                <p class="timeline-nfet-link">New to NFET? <NuxtLink to="/nfet-exam">Check NFET eligibility and
-                        syllabus</NuxtLink>.</p>
             </div>
         </div>
     </div>
@@ -67,11 +65,11 @@ const timeline = [
     {
         label: 'Pre-Placement Offer Letter',
         icon: icon6,
-        date: 'issued on selection',
+        date: 'Realtime',
         color: 'linear-gradient(135deg, #4c1d95 0%, #6d28d9 100%)',
     },
     {
-        label: 'Admission Confirmation',
+        label: 'Admission Confirmatioin',
         icon: icon7,
         date: '31st August 2026',
         color: 'linear-gradient(135deg, #6d28d9 0%, #9333ea 100%)',
@@ -112,23 +110,6 @@ const timeline = [
     margin-bottom: 28px;
     letter-spacing: 0.4px;
     line-height: 1.3;
-}
-
-/* ===== NFET link under the list ===== */
-.timeline-nfet-link {
-    text-align: center;
-    margin: 20px 0 0;
-    font-size: 15px;
-    color: #475569;
-}
-
-.timeline-nfet-link a {
-    color: #6d28d9;
-    font-weight: 600;
-}
-
-.timeline-nfet-link a:hover {
-    text-decoration: underline !important;
 }
 
 /* ===== Row List ===== */

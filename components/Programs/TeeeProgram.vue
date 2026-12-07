@@ -3,7 +3,7 @@
         <div class="container">
             <!-- Section Header -->
             <div class="section-title text-center mb-60">
-                <h2 class="title">How TEEE Adaptive Learning <span class="highlight">Works</span>
+                <h2 class="title">EXPERIENCE EDUCATIONAL <span class="highlight">EXCELLENCE </span>
                 </h2>
                 <p class="text-center">With TEEE – Tailored Education for Enhanced Efficiency</p>
             </div>
@@ -27,7 +27,7 @@
                             <!-- Main Image container -->
                             <div class="image-frame">
                                 <img :src="$asset('media/images/Rectangle%20(8).png')"
-                                    alt="GCC School learning platform dashboard showing progress reports" class="img-fluid rounded-15">
+                                    alt="LMS Dashboard Mockup" class="img-fluid rounded-15">
                             </div>
 
 
