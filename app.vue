@@ -111,17 +111,34 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       tagPosition: 'bodyClose'
     },
     ]),
+    // EducationalOrganization (a more specific kind of Organization; same @id, so the
+    // WebSite block below still points to it). Values from the SEO audit, Tech row 8.
     {
       type: 'application/ld+json',
       innerHTML: JSON.stringify({
         "@context": "https://schema.org",
-        "@type": "Organization",
+        "@type": "EducationalOrganization",
         "@id": "https://gccschool.com/#organization",
         "name": "GCC School",
         "url": "https://gccschool.com/",
         // Permanent address (public/gcc-school-logo.jpeg). The previous value was a
         // build-generated /_nuxt/ file name that changes whenever the logo file does.
         "logo": "https://gccschool.com/gcc-school-logo.jpeg",
+        "email": "info@gccschool.com",
+        "telephone": "+91-8796880189",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Building 9B, 16th Floor, DLF Cyber City, Sector 24",
+          "addressLocality": "Gurugram",
+          "addressRegion": "Haryana",
+          "postalCode": "122002",
+          "addressCountry": "IN"
+        },
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "KC GlobEd",
+          "url": "https://kcglobed.com/"
+        },
         "contactPoint": {
           "@type": "ContactPoint",
           "telephone": "+918796880189",
@@ -129,12 +146,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           "areaServed": "IN",
           "availableLanguage": ["en", "Hindi"]
         },
+        // Facebook is left out until the official Facebook page address is confirmed.
         "sameAs": [
-          "https://www.facebook.com/share/187jgT5gev/", 
-          "https://x.com/gccschool2026",
-          "https://www.instagram.com/gccschool?igsh=MXQxc2JhazAwcG55cQ==",
+          "https://www.linkedin.com/company/gccschool/",
           "https://www.youtube.com/@GCCSchool",
-          "https://www.linkedin.com/company/gccschool/"
+          "https://www.instagram.com/gccschool"
         ]
       })
     },
@@ -206,26 +222,36 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 // (for example Home > About Us). Hidden structured data only - nothing is displayed.
 // The home page needs none. Blog posts add their own in pages/blogs/[slug].vue,
 // because the post title is only known there.
-// "Programs" is not a level yet because /programs is not a real page (it redirects).
+// "Programs" is not a level yet because /programs is not a real page (it redirects),
+// so program pages are Home > [program].
 const breadcrumbLabels: Record<string, string> = {
   '/about-overview': 'About Us',
-  '/programs/acca': 'AEIAP – International Accounting',
-  '/programs/cpa': 'AEUAP – US Accounting',
-  '/programs/ea': 'AEUTP – US Taxation',
+  '/programs/acca': 'ACCA – International Accounting (AEIAP)',
+  '/programs/cpa': 'US CPA – US Accounting (AEUAP)',
+  '/programs/ea': 'Enrolled Agent – US Taxation (AEUTP)',
   '/nfet-exam': 'NFET Exam',
   '/campus-life': 'Campus Life',
   '/career': 'Careers',
   '/blogs': 'Blogs',
+  '/news': 'News',
   '/partner-with-us': 'Corporate Partner',
-  '/campus-ceo/student': 'Student Ambassador',
-  '/campus-ceo/faculty': 'Faculty Ambassador',
+  '/campus-ceo/student': 'Campus CEO (Student)',
+  '/campus-ceo/faculty': 'Campus CEO (Faculty)',
   '/terms-conditions': 'Terms & Conditions',
   '/privacy-policy': 'Privacy Policy',
   '/refund-policy': 'Payment & Refund Policy',
 };
+// Any other inner page: name taken from the address ("/forgot-password" -> "Forgot Password").
+const labelFromPath = (path: string) => {
+  let last = path.split('/').filter(Boolean).pop() || '';
+  try { last = decodeURIComponent(last); } catch { /* keep the raw segment */ }
+  return last.replace(/[-_]+/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()).trim();
+};
 useHead(() => {
   const path = route.path.replace(/\/+$/, '') || '/';
-  const label = breadcrumbLabels[path];
+  // Home has no breadcrumb; blog posts build their own (see above).
+  if (path === '/' || path.startsWith('/blogs/')) return {};
+  const label = breadcrumbLabels[path] || labelFromPath(path);
   if (!label) return {};
   return {
     script: [{

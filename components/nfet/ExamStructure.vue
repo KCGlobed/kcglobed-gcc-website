@@ -3,7 +3,7 @@
         <div class="container">
             <!-- Header -->
             <div class="text-center mb-5">
-                <h2 class="section-title">Exam Structure &amp; Opportunities</h2>
+                <h2 class="section-title">NFET Exam Pattern</h2>
                 <p class="section-subtitle">Get your ticket to DLF Cybercity for interviews in Big Consulting Firms or
                     MNCs</p>
             </div>
@@ -32,7 +32,7 @@
                             <li>
                                 <span class="check-icon">✓</span>
                                 <div>
-                                    <strong>0.75 to 1.25 score per question</strong>
+                                    <strong>Each question carries between 0.75 and 1.25 marks</strong>
                                     <p>Variable scoring</p>
                                 </div>
                             </li>
@@ -84,7 +84,7 @@
                         <div class="benefit-block mt-4">
                             <div class="benefit-header">
                                 <span class="benefit-icon star">★</span>
-                                <strong>Free British Council Kit</strong>
+                                <strong>Free British Council Communication Evaluation Kit (worth ₹600) for meritorious candidates</strong>
                             </div>
                             <p>Meritorious candidates receive Communication Evaluation Kit (worth ₹600) absolutely FREE.
                             </p>

@@ -1,27 +1,27 @@
 <template>
     <div class="news-card">
         <div class="news-image">
-            <NuxtLink :to="displayUrl" :target="displayUrl.startsWith('http') ? '_blank' : '_self'">
+            <a :href="displayUrl" :target="isExternal ? '_blank' : '_self'" :rel="isExternal ? 'noopener' : undefined">
                 <img :src="displayImage" :alt="news.title" loading="lazy" />
-            </NuxtLink>
+            </a>
             <span class="category-badge">{{ displayCategory }}</span>
         </div>
         <div class="news-content">
             <div class="meta">
-                <span class="meta-item">
-                    <i class="ri-calendar-2-line"></i>
-                    {{ displayDate }}
+                <span v-if="displayDate" class="meta-item">
+                    <i class="ti ti-calendar" aria-hidden="true"></i>
+                    <time :datetime="isoDate">{{ displayDate }}</time>
                 </span>
-                <span class="meta-item">
-                    <i class="ri-user-3-line"></i>
-                    Admin
+                <span v-if="sourceName" class="meta-item">
+                    <i class="ti ti-world" aria-hidden="true"></i>
+                    {{ sourceName }}
                 </span>
             </div>
             <h3>
-                <a :href="displayUrl" :target="displayUrl.startsWith('http') ? '_blank' : '_self'" rel="noopener">{{ news.title }}</a>
+                <a :href="displayUrl" :target="isExternal ? '_blank' : '_self'" :rel="isExternal ? 'noopener' : undefined">{{ news.title }}</a>
             </h3>
             <p>{{ displayExcerpt }}</p>
-            <a :href="displayUrl" class="read-more-btn" :target="displayUrl.startsWith('http') ? '_blank' : '_self'" rel="noopener">
+            <a :href="displayUrl" class="read-more-btn" :target="isExternal ? '_blank' : '_self'" :rel="isExternal ? 'noopener' : undefined">
                 Read More<span class="visually-hidden"> about {{ news.title }}</span>
                 <!-- <span class="btn-arrow"><i class="ri-arrow-right-line"></i></span> -->
             </a>
@@ -52,6 +52,22 @@ const displayExcerpt = computed(() => props.news.content || props.news.excerpt |
 const displayImage = computed(() => props.news.thumbnailImage || props.news.image || '');
 const displayCategory = computed(() => props.news.tags || props.news.category || 'News');
 const displayUrl = computed(() => props.news.event_link || props.news.url || '#');
+const isExternal = computed(() => displayUrl.value.startsWith('http'));
+// Source = the publication's web address (e.g. "ptinews.com"); the API has no separate source name.
+const sourceName = computed(() => {
+    if (!isExternal.value) return '';
+    try {
+        return new URL(displayUrl.value).hostname.replace(/^www\./, '');
+    } catch (e) {
+        return '';
+    }
+});
+const isoDate = computed(() => {
+    const d = props.news.created_at || props.news.date;
+    if (!d) return undefined;
+    const date = new Date(d);
+    return isNaN(date.getTime()) ? undefined : date.toISOString().slice(0, 10);
+});
 const displayDate = computed(() => {
     const d = props.news.created_at || props.news.date;
     if (!d) return '';

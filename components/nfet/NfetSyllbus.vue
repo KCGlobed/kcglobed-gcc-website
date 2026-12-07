@@ -2,7 +2,7 @@
 
     <section class="nfet-syllabus">
         <div class="container">
-            <h2> Syllabus and Weightage</h2>
+            <h2>NFET Syllabus and Weightage</h2>
             <p>Comprehensive coverage of essential finance and business topics</p>
             <section class="exam-structure p-4">
 
@@ -12,7 +12,7 @@
                     <div class="col-12 col-md-6">
                         <div class="exam-card d-flex justify-content-between align-items-center">
                             <div>
-                                <h6 class="mb-1 fw-semibold">Accounting & Finance Fundamentals</h6>
+                                <h3 class="h6 mb-1 fw-semibold">Accounting & Finance Fundamentals</h3>
                                 <!-- <p class="mb-0 small text-muted">Core financial concepts</p> -->
                             </div>
                             <div class="percentage">30%</div>
@@ -23,7 +23,7 @@
                     <div class="col-12 col-md-6">
                         <div class="exam-card d-flex justify-content-between align-items-center">
                             <div>
-                                <h6 class="mb-1 fw-semibold">English & Business Communication</h6>
+                                <h3 class="h6 mb-1 fw-semibold">English & Business Communication</h3>
                                 <!-- <p class="mb-0 small text-muted">Professional communication skills</p> -->
                             </div>
                             <div class="percentage">30%</div>
@@ -34,7 +34,7 @@
                     <div class="col-12 col-md-6">
                         <div class="exam-card d-flex justify-content-between align-items-center">
                             <div>
-                                <h6 class="mb-1 fw-semibold">Auditing & Analytical Reasoning</h6>
+                                <h3 class="h6 mb-1 fw-semibold">Auditing & Analytical Reasoning</h3>
                                 <!-- <p class="mb-0 small text-muted">Critical thinking and analysis</p> -->
                             </div>
                             <div class="percentage">20%</div>
@@ -45,7 +45,7 @@
                     <div class="col-12 col-md-6">
                         <div class="exam-card d-flex justify-content-between align-items-center">
                             <div>
-                                <h6 class="mb-1 fw-semibold">Quantitative Aptitude</h6>
+                                <h3 class="h6 mb-1 fw-semibold">Quantitative Aptitude</h3>
                                 <!-- <p class="mb-0 small text-muted">Mathematical problem solving</p> -->
                             </div>
                             <div class="percentage">10%</div>
@@ -56,7 +56,7 @@
                     <div class="col-12">
                         <div class="exam-card d-flex justify-content-between align-items-center">
                             <div>
-                                <h6 class="mb-1 fw-semibold">Business & Economic Awareness</h6>
+                                <h3 class="h6 mb-1 fw-semibold">Business & Economic Awareness</h3>
                                 <!-- <p class="mb-0 small text-muted">Current affairs and market knowledge</p> -->
                             </div>
                             <div class="percentage">10%</div>
@@ -69,7 +69,8 @@
 
 
             </section>
-
+            <p class="syllabus-prep-link mt-4">Preparing for the test? Read our <NuxtLink
+                    to="/blogs/nfet-exam-preparation-tips">NFET exam preparation tips</NuxtLink>.</p>
         </div>
 
     </section>
@@ -131,6 +132,12 @@
     /* Purple */
 }
 
+
+.syllabus-prep-link a {
+    color: #6f42c1;
+    font-weight: 600;
+    text-decoration: underline !important;
+}
 
 @media (max-width: 991px) {
     .nfet-syllabus {

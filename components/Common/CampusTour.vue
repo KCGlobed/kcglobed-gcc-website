@@ -26,6 +26,12 @@
     </h2>
 
     <p class="gcc-campus-video__text">
+      The campus has classrooms and study spaces built for finance and accounting learning. It sits
+      within India's largest cluster of GCCs and multinational employers. Student clubs, roundtables
+      and networking events run on campus every week.
+    </p>
+
+    <p class="gcc-campus-video__text">
       Take a walk through our campus at Building 9B, DLF Cyber City — where your classroom
       sits a few floors away from the Global Capability Centres and Fortune 500 firms you're
       preparing to join.
@@ -212,6 +218,10 @@ const points = ref([
   font-size: 15.5px;
   line-height: 1.75;
   letter-spacing: -0.005em;
+}
+
+.gcc-campus-video__text + .gcc-campus-video__text {
+  margin-top: 14px;
 }
 
 .gcc-campus-video__points {

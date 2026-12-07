@@ -5,7 +5,7 @@
             <!-- Heading -->
             <div class="career-path-heading">
                 <h2 class="title">
-                    CAREER GROWTH - <span class="highlight">PATH</span>
+                    Enrolled Agent Career Growth <span class="highlight">Path</span>
                 </h2>
             </div>
 
@@ -13,7 +13,7 @@
             <div class="career-path-image">
                 <img
                     src="../../assets/img/EA-img/EA-pathway.png"
-                    alt="EA Career Path"
+                    alt="Enrolled Agent career growth path in US taxation"
                     loading="lazy"
                     decoding="async"
                 />

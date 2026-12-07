@@ -22,6 +22,8 @@
     <LazyCommonFunFact hydrate-on-visible />
     <LazyCommonNewsCard hydrate-on-visible />
     <LazyCommonTrustecoSystem hydrate-on-visible />
+    <!-- Latest from the GCC School Blog: three most recent posts, above the FAQ. -->
+    <LazyHomeOneLatestBlogs hydrate-on-visible />
     <LazyCommonFaqSection hydrate-on-visible />
     <LazyCommonCampus hydrate-on-visible />
     <LazyLayoutMainFooter hydrate-on-visible />
@@ -34,13 +36,29 @@
 <script setup lang="ts">
 
 import mobileBanner from "~/assets/img/heros/mobileBanner.svg"
+import { homeFaqs } from "~/utils/homeFaqs"
 
 const { $asset } = useNuxtApp()
+
+// FAQPage structured data: every question and answer shown in the home page FAQ
+// (all categories), from the same list the FAQ section renders.
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": homeFaqs.map((faq) => ({
+    "@type": "Question",
+    "name": faq.question,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": faq.answer.replace(/<[^>]+>/g, ""),
+    },
+  })),
+}
 
 useHead({
   title: "GCC School | Accounting & Finance Careers for Graduates",
   meta: [
-    { name: 'description', content: "GCC School prepares commerce graduates for global accounting and finance careers through AI-enabled programs in International Accounting, US Accounting and US Taxation." },
+    { name: 'description', content: "GCC School trains commerce graduates for Global Capability Centre careers through 12-month ACCA, US CPA and Enrolled Agent programs. Apply via NFET." },
     {
       property: "og:type",
       content: "website",
@@ -52,7 +70,7 @@ useHead({
     {
       property: "og:description",
       content:
-        "GCC School prepares commerce graduates for global accounting and finance careers through AI-enabled programs in International Accounting, US Accounting and US Taxation.",
+        "GCC School trains commerce graduates for Global Capability Centre careers through 12-month ACCA, US CPA and Enrolled Agent programs. Apply via NFET.",
     },
     {
       property: "og:url",
@@ -91,7 +109,7 @@ useHead({
     {
       name: "twitter:description",
       content:
-        "GCC School prepares commerce graduates for global accounting and finance careers through AI-enabled programs in International Accounting, US Accounting and US Taxation.",
+        "GCC School trains commerce graduates for Global Capability Centre careers through 12-month ACCA, US CPA and Enrolled Agent programs. Apply via NFET.",
     },
     {
       name: "twitter:image",
@@ -112,6 +130,12 @@ useHead({
       fetchpriority: "high",
     },
   ],
-  
+  script: [
+    {
+      key: "home-faq-schema",
+      type: "application/ld+json",
+      innerHTML: JSON.stringify(faqSchema),
+    },
+  ],
 })
 </script>

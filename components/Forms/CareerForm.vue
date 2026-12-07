@@ -7,10 +7,13 @@
                         <div class="section-title">
                             <span class="sub-title">Careers</span>
                             <h1 class="heading reveal3">
-                                Grow With Us
+                                Careers at GCC School
                             </h1>
                             <p class="reveal3">
-                                Join our team and help shape the future of education. Apply now!
+                                GCC School is part of a fast-growing education and finance ecosystem, based in DLF
+                                Cyber City, Gurugram. We hire for five areas: academics and training, sales and
+                                marketing, operations, technology and IT, and content and design. If you want to help
+                                shape how commerce graduates enter global finance careers, apply below.
                             </p>
                         </div>
                     </div>

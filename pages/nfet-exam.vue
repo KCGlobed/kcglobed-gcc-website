@@ -8,12 +8,14 @@
     <NfetForGraduate />
     <NfetSyllbus />
     <NfetExamStructure />
+    <NfetAfterClearing />
     <NfetTestingWindow />
     <!-- <NfetDiagonstic /> -->
 
     <NfetGuidline />
     <NfetPartner />
     <NfetFinanceCareer />
+    <NfetFaq />
 
     <LayoutMainFooter />
     <LayoutCopyRight />
@@ -26,12 +28,12 @@ import NfetBanner from '~/components/nfet/NfetBanner.vue';
 const { $asset } = useNuxtApp()
 
 useHead({
-  title: "Admissions & NFET | GCC School",
+  title: "NFET Exam: Eligibility, Syllabus & Dates | GCC School",
   meta: [
     {
       name: "description",
       content:
-        "Find information on GCC School admissions, NFET entrance exam, eligibility criteria, selection stages and the process for applying to its professional programs."
+        "NFET is GCC School's National Finance Entrance Test for commerce graduates. See eligibility, syllabus, exam pattern, test dates and how to register."
     },
     // Open Graph
     {
@@ -41,12 +43,12 @@ useHead({
     {
       property: "og:title",
       content:
-        "Admissions & NFET | GCC School",
+        "NFET Exam: Eligibility, Syllabus & Dates | GCC School",
     },
     {
       property: "og:description",
       content:
-        "Find information on GCC School admissions, NFET entrance exam, eligibility criteria, selection stages and the process for applying to its professional programs.",
+        "NFET is GCC School's National Finance Entrance Test for commerce graduates. See eligibility, syllabus, exam pattern, test dates and how to register.",
     },
     {
       property: "og:url",
@@ -74,12 +76,12 @@ useHead({
     {
       name: "twitter:title",
       content:
-        "Admissions & NFET | GCC School",
+        "NFET Exam: Eligibility, Syllabus & Dates | GCC School",
     },
     {
       name: "twitter:description",
       content:
-        "Find information on GCC School admissions, NFET entrance exam, eligibility criteria, selection stages and the process for applying to its professional programs.",
+        "NFET is GCC School's National Finance Entrance Test for commerce graduates. See eligibility, syllabus, exam pattern, test dates and how to register.",
     },
     {
       name: "twitter:image",

@@ -2,7 +2,7 @@
     <div class="ai-program-main ptb-100">
         <div class="container">
             <div class="section-title text-center mb-50">
-                <h2 class="title">AI-ENABLED <span class="highlight">INTEGRATED PROGRAM</span></h2>
+                <h2 class="title">Nine GCC Career Domains This US CPA Program <span class="highlight">Prepares You For</span></h2>
                 <h3 class="sub-title">100% ALIGNED FOR THE GCC NICHE DOMAINS FOR NEXT-GEN PREMIUM CAREERS</h3>
             </div>
 
@@ -10,7 +10,7 @@
                 <div v-for="(domain, index) in domains" :key="index"
                     :class="['domain-card', domain.color, { 'centered-card': domain.centered }]">
                     <div class="domain-icon">
-                        <img v-if="domain.iconPath" :src="domain.iconPath" class="custom-svg-icon" alt="icon" />
+                        <img v-if="domain.iconPath" :src="domain.iconPath" class="custom-svg-icon" alt="US Taxation domain icon" />
                         <i v-else :class="domain.icon"></i>
                     </div>
                     <div class="card-footer-text">
@@ -32,15 +32,15 @@ export default {
     data() {
         return {
             domains: [
-                { title: 'Audit &<br>Assurance', icon: 'ti ti-shield-check', subtitle: "110K+Jobs Available", color: 'blue' },
-                { title: 'Accounting<br>Advisory', icon: 'ti ti-building-bank', subtitle: "235K+ Jobs Available", color: 'magenta' },
-                { title: 'US<br>Taxation', icon: 'ti ti-shield', iconPath: usTaxationIcon, subtitle: "50K+Jobs Available", color: 'purple' },
-                { title: 'Financial<br>Accounting &<br>Reporting', icon: 'ti ti-file-text', subtitle: "269K+ Jobs Available", color: 'magenta' },
-                { title: 'Management<br>Accounting', icon: 'ti ti-user-cog', subtitle: "224K+ Jobs Available", color: 'purple' },
-                { title: 'Risk<br>Management', icon: 'ti ti-shield', subtitle: "37K+Jobs Available", color: 'blue' },
-                { title: 'CFO<br>Advisory', icon: 'ti ti-user-search', subtitle: "20K + Jobs Available ", color: 'blue' },
-                { title: 'Transaction<br>Advisory', icon: 'ti ti-coins', subtitle: "11K+ Jobs Available", color: 'magenta' },
-                { title: 'Corporate<br>Governance &<br>Compliance', icon: 'ti ti-gavel', subtitle: "165K+ Jobs Available", color: 'purple' },
+                { title: 'Audit &<br>Assurance', icon: 'ti ti-shield-check', subtitle: "110K+ jobs available", color: 'blue' },
+                { title: 'Accounting<br>Advisory', icon: 'ti ti-building-bank', subtitle: "235K+ jobs available", color: 'magenta' },
+                { title: 'US<br>Taxation', icon: 'ti ti-shield', iconPath: usTaxationIcon, subtitle: "50K+ jobs available", color: 'purple' },
+                { title: 'Financial<br>Accounting &<br>Reporting', icon: 'ti ti-file-text', subtitle: "269K+ jobs available", color: 'magenta' },
+                { title: 'Management<br>Accounting', icon: 'ti ti-user-cog', subtitle: "224K+ jobs available", color: 'purple' },
+                { title: 'Risk<br>Management', icon: 'ti ti-shield', subtitle: "37K+ jobs available", color: 'blue' },
+                { title: 'CFO<br>Advisory', icon: 'ti ti-user-search', subtitle: "20K+ jobs available", color: 'blue' },
+                { title: 'Transaction<br>Advisory', icon: 'ti ti-coins', subtitle: "11K+ jobs available", color: 'magenta' },
+                { title: 'Corporate<br>Governance &<br>Compliance', icon: 'ti ti-gavel', subtitle: "165K+ jobs available", color: 'purple' },
                 // { title: 'International<br>Tax Advisory', icon: 'ti ti-calculator', color: 'purple', centered: true },
             ]
         }

@@ -2,7 +2,7 @@
     <div class="ia-program-area ptb-100">
         <div class="container">
             <div class="section-title text-center mb-50">
-                <h2 class="title">I-Gen Pathway for <span class="highlight">New Tomorrow</span></h2>
+                <h2 class="title">The I-Gen Pathway: <span class="highlight">From Graduate to GCC Professional</span></h2>
             </div>
         </div>
         <div class="inner-container">
@@ -14,7 +14,7 @@
                         <source media="(max-width: 767px)" :srcset="Mobile" />
 
                         <!-- Desktop: above 767px -->
-                        <img :src="Desktop" alt="TEEE Tailored Education" class="teee-banner-image" />
+                        <img :src="Desktop" alt="I-Gen Pathway table for the ACCA program" class="teee-banner-image" />
                     </picture>
                 </div>
             </div>

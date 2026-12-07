@@ -2,14 +2,13 @@
     <section class="aeiap-area ptb-100 bg-F8F8F9">
         <div class="container">
             <div class="section-title text-center mb-50">
-                <h2 class="title" style="font-size: 31px;">AI ENABLED INTERNATIONAL ACCOUNTING PROFESSIONAL PROGRAM
-                    (AEIAP)
+                <h2 class="title" style="font-size: 31px;">What the AEIAP ACCA Program Includes
                     <!-- <span class="highlight"> </span> -->
                 </h2>
 
             </div>
 
-            <div class="row g-3 ae-cards-grid">
+            <div class="row g-3 ae-cards-grid justify-content-center">
                 <!-- Card 1: ACCA -->
                 <div class="col-lg-4 col-md-6">
                     <div class="flip-card-wrapper">
@@ -17,16 +16,16 @@
                             <!-- Front Side: Logo -->
                             <div class="flip-card-front">
                                 <img :src="$asset('media/images/image%2062.png')"
-                                    alt="ACCA" class="flip-logo-img">
+                                    alt="ACCA logo" class="flip-logo-img">
                                 <!-- <p class="flip-hint">Hover to explore</p> -->
                             </div>
                             <!-- Back Side: Content -->
                             <div class="flip-card-back">
                                 <h3 class="card-title-back">ACCA Qualification</h3>
                                 <p class="card-desc-back">The Association of Chartered Certified Accountants (ACCA) is
-                                    one of the most prestigious and globally recognized qualifications in accounting,
-                                    finance, and business strategy. Recognized in 180+ countries, it equips
-                                    professionals with expertise in audit, taxation, and financial management.</p>
+                                    one of the most prestigious and globally recognised qualifications in accounting,
+                                    finance, and business strategy. It equips professionals with expertise in audit, taxation, and
+                                    financial management.</p>
                             </div>
                         </div>
                     </div>
@@ -37,7 +36,7 @@
                     <div class="flip-card-wrapper">
                         <div class="flip-card">
                             <div class="flip-card-front">
-                                <img src="https://www.gccschool.com/_nuxt/2.CtVezq0E.png" alt="British Council"
+                                <img src="~/assets/img/companylogo/2.png" alt="British Council"
                                     class="flip-logo-img">
                                 <!-- <p class="flip-hint">Hover to explore</p> -->
                             </div>
@@ -138,7 +137,7 @@
                         <div class="flip-card">
                             <div class="flip-card-front">
                                 <img :src="$asset('static/images/AI%20Logo.svg')"
-                                    alt="AI Logo" class="flip-logo-img">
+                                    alt="AI and analytics training in the AEIAP program" class="flip-logo-img">
                                 <!-- <p class="flip-hint">Hover to explore</p> -->
                             </div>
                             <div class="flip-card-back">
@@ -175,34 +174,6 @@
                                         Power BI &amp; Adv. Excel
                                     </div>
                                 </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Card 4: Analytics -->
-                <div class="col-lg-4 col-md-6">
-                    <div class="flip-card-wrapper">
-                        <div class="flip-card">
-                            <div class="flip-card-front">
-                                <img :src="$asset('static/images/analytics.png')"
-                                    alt="Analytics Logo" class="flip-logo-img">
-                                <!-- <p class="flip-hint">Hover to explore</p> -->
-                            </div>
-                            <div class="flip-card-back">
-                                <h3 class="card-title-back">Analytics</h3>   
-                                <p class="card-desc-back">Learn how to examine tax data, identify inconsistencies, assess tax positions, and support accurate return preparation and review.</p>
-                                <div class="course-badges">
-                                    <p class="course-badges-title">Key Skills</p>
-                                    <ul style="font-size: 11px; color: #4b5563;">
-                                        <li>Tax Analytics Overview</li>
-                                        <li>Tax Data Analysis</li>
-                                        <li>Tax Calculation &amp; Modeling</li>
-                                        <li>Financial Reporting &amp; Disclosure</li>
-                                        <li>Advanced Analytics in Tax</li>
-                                    </ul>
-                                    <!-- <p>This makes the distinction clearer:</p> -->
-                                </div>                             
                             </div>
                         </div>
                     </div>

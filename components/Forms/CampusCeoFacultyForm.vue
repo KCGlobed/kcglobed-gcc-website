@@ -10,9 +10,20 @@
                                 Become a Campus CEO (Faculty)
                             </h1>
                             <p class="reveal3">
-                                Empower your students and lead the change on your campus. Connect your institution with
-                                career opportunities and professional growth. Apply now to become a Campus CEO
-                                (Faculty).
+                                The Campus CEO (Faculty) program invites college and university faculty to mentor
+                                students towards global finance careers and to lead corporate engagement on their
+                                campus.
+                            </p>
+                            <p class="reveal3">
+                                How you contribute: classroom announcements, career guidance sessions, workshops and
+                                seminars, mentorship and institutional tie-ups with GCC School.
+                            </p>
+                            <p class="reveal3">
+                                What you receive: a Campus CEO (Faculty) kit delivered to your address.
+                            </p>
+                            <p class="reveal3">
+                                Who can apply: assistant professors, associate professors, professors and visiting or
+                                adjunct faculty.
                             </p>
                         </div>
                     </div>
@@ -105,10 +116,10 @@
                             <div class="row">
                                 <div class="col-lg-12">
                                     <div class="input-box">
-                                        <label class="form-label">Institution / College / University Name
+                                        <label class="form-label">Institution/University
                                             <span>*</span></label>
                                         <input v-model="form.institutionName" type="text" class="form-control"
-                                            placeholder="Institution Name">
+                                            placeholder="Institution/University">
                                         <small class="text-danger" v-if="errors.institutionName">{{
                                             errors.institutionName }}</small>
                                     </div>
@@ -266,9 +277,9 @@
                                 </div>
                             </div>
 
-                            <!-- Availability & Consent -->
+                            <!-- Consent -->
                             <div class="col-lg-12">
-                                <h5 class="mt-4 mb-2">Availability & Consent</h5>
+                                <h5 class="mt-4 mb-2">Consent</h5>
                                 <div class="form-check mt-2">
                                     <input class="form-check-input" type="checkbox" v-model="form.consent"
                                         id="consentCheck">
@@ -330,9 +341,10 @@ export default defineComponent({
                 "Institutional Tie-ups"
             ],
             studentReachList: [
+                "Fewer than 50",
                 "50–100",
-                "100–300",
-                "300+"
+                "101–300",
+                "More than 300"
             ],
             form: {
                 fullName: "",

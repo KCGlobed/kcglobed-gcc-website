@@ -4,8 +4,9 @@
 
             <!-- Heading -->
             <h2 class="section-title">
-                MEET OUR <span>CLUBS & SOCIETIES</span>
+                Student <span>Clubs and Societies</span>
             </h2>
+            <p class="section-intro">Students run four clubs on campus.</p>
 
             <!-- Cards -->
             <div class="clubs-grid">
@@ -23,10 +24,10 @@
 
                     <!-- ✅ Body OUTSIDE -->
                     <div class="card-body">
-                        <h4>{{ item.title }}</h4>
+                        <h3>{{ item.title }}</h3>
 
                         <div class="members">
-                            <img v-for="(m, idx) in item.members" :key="idx" :src="m" alt="Club Member Avatar" loading="lazy" decoding="async" />
+                            <img v-for="(m, idx) in item.members" :key="idx" :src="m" alt="" loading="lazy" decoding="async" />
 
                             <div class="count-avatar">
                                 +{{ item.count }}
@@ -61,7 +62,7 @@ const clubs = [
     {
         title: "Finance & Accounts Club",
         image: img1,
-        alt: "Market Research",
+        alt: "Finance & Accounts Club members at GCC School",
         members: [avatar1, avatar2],
         count: 42,
         tag: "FEATURED",
@@ -70,7 +71,7 @@ const clubs = [
     {
         title: "Audit & Assurance Club",
         image: img2,
-        alt: "Market Research",
+        alt: "Audit & Assurance Club members at GCC School",
         members: [avatar3, avatar4],
         count: 32,
         tag: "TRENDING",
@@ -79,14 +80,14 @@ const clubs = [
     {
         title: "International Tax Club",
         image: img3,
-        alt: "Global Finance",
+        alt: "International Tax Club members at GCC School",
         members: [avatar5, avatar6],
         count: 28
     },
     {
         title: "GCC Corporate Club",
         image: img4,
-        alt: "Discussion",
+        alt: "GCC Corporate Club members at GCC School",
         members: [avatar7, avatar8],
         count: 35
     }
@@ -106,6 +107,13 @@ const clubs = [
     font-size: 28px;
     font-weight: 700;
     margin-bottom: 50px;
+}
+
+.section-intro {
+    font-size: 16px;
+    color: #475569;
+    margin: -30px auto 40px;
+    max-width: 720px;
 }
 
 .section-title span {
@@ -169,7 +177,7 @@ const clubs = [
 }
 
 
-.card-body h4 {
+.card-body h3 {
     font-size: 17px;
     font-weight: 700;
     color: #0F172A;

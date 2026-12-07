@@ -3,7 +3,7 @@
         <div class="container">
             <div class="row">
                 <div class="col-lg-12">
-                    <h2>Who Can Apply</h2>
+                    <h2>NFET Eligibility: Who Can Apply</h2>
                     <p>Check if you meet the eligibility criteria</p>
                 </div>
             </div>
@@ -32,12 +32,12 @@ import calenderIcon from "~/assets/icon/calender.svg"
 const cards = [
     {
         icon: bookIcon,
-        title: "B.Com (First Division)",
+        title: "B.Com with first division from a UGC-approved university",
         desc: "First division graduates eligible",
     },
     {
         icon: badgeIcon,
-        title: "B.Com + M.Com / MBA / PG",
+        title: "Candidates who also hold an M.Com, MBA or other PG degree can apply",
         desc: "Graduates & postgraduates eligible",
     },
     {

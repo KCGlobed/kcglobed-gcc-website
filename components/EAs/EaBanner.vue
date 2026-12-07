@@ -1,6 +1,6 @@
 <template>
     <div class="hero-warp">
-        <h1 class="visually-hidden">US Taxation Program</h1>
+        <h1 class="visually-hidden">US Enrolled Agent (EA) Taxation Program (AEUTP)</h1>
         <Swiper :loop="banners.length > 1" :effect="'fade'" :speed="2000" :pagination="{
             el: '.swiper-pagination2',
             clickable: true,
@@ -14,7 +14,7 @@
                             <div class="col-lg-6 col-md-12 mb-4 mb-lg-0">
                                 <div class="program-hero-card h-100">
                                     <div class="card-header">
-                                        <h2>Apply Now</h2>
+                                        <p class="form-title">Apply Now</p>
                                         <p>Enter your details to receive the brochure instantly</p>
                                     </div>
 
@@ -98,7 +98,7 @@
                                         </div>
 
                                         <div class="mb-3 position-relative">
-                                            <label class="form-label fw-bold small">University*</label>
+                                            <label class="form-label fw-bold small">Institution/University*</label>
                                             <div class="searchable-select">
                                                 <input type="text" class="form-control custom-input mb-2"
                                                     v-model="searchQuery" placeholder="Search University..."
@@ -151,7 +151,7 @@
                                 </div>
                             </div>
                             <div class="col-lg-6 col-md-12 banner">
-                                <img :src="HeroBanner" alt="hero-image" style="width: 80%;">
+                                <img :src="HeroBanner" alt="Students in GCC School's Enrolled Agent program (AEUTP)" style="width: 80%;">
                             </div>
                         </div>
 
@@ -264,7 +264,8 @@
     margin-bottom: 2rem;
 }
 
-.card-header h2 {
+.card-header h2,
+.card-header .form-title {
     font-size: 1.5rem;
     font-weight: 700;
     color: #511970;
@@ -642,7 +643,8 @@
         border-radius: 15px;
     }
 
-    .card-header h2 {
+    .card-header h2,
+.card-header .form-title {
         font-size: 1.5rem;
     }
 

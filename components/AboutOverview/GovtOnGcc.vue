@@ -67,7 +67,7 @@
                         <p class="mb-4">
                             According to Nasscom, India currently hosts over 1,760 GCCs, with Bengaluru and Hyderabad
                             leading the way.
-                            GCCs generate at least $64.6 billion in export revenue, projected to rise to 2,200 centers
+                            GCCs generate at least $64.6 billion in export revenue, projected to rise to 2,200 centres
                             and a $105 billion market valuation by March 2030.
                         </p>
                         <a href="https://www.hindustantimes.com/india-news/union-budget-2026-27-proposes-15-5-minimum-profit-for-taxing-foreign-tech-units-101769970853444.html"

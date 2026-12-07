@@ -14,7 +14,7 @@
                 <div class="row">
                     <div class="col-12 col-md-4 ">
                         <div class="nfet-img">
-                            <img src="~/assets/img/nfet/1.jpg" alt="Accounting" srcset="" loading="lazy" decoding="async">
+                            <img src="~/assets/img/nfet/1.jpg" alt="Finance domains covered by NFET" srcset="" loading="lazy" decoding="async">
 
                         </div>
                         <div class="nfet-content">
@@ -29,7 +29,7 @@
                     </div>
                     <div class="col-12 col-md-4 ">
                         <div class="nfet-img">
-                            <img src="~/assets/img/nfet/2.jpg" alt="Teaching" srcset="" loading="lazy" decoding="async">
+                            <img src="~/assets/img/nfet/2.jpg" alt="Commerce graduates in a GCC School classroom" srcset="" loading="lazy" decoding="async">
 
                         </div>
                         <div class="nfet-content">
@@ -44,7 +44,7 @@
                     </div>
                     <div class="col-12 col-md-4">
                         <div class="nfet-img">
-                            <img src="~/assets/img/nfet/3.jpg" alt="Dashboard" srcset="" loading="lazy" decoding="async">
+                            <img src="~/assets/img/nfet/3.jpg" alt="NFET candidate dashboard" srcset="" loading="lazy" decoding="async">
 
                         </div>
                         <div class="nfet-content">

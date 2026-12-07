@@ -4,7 +4,8 @@
             <div class="row">
                 <div class="col-lg-12">
                     <div class="campus-content">
-                        <h2>OUR <span class="highlight">CAMPUS</span></h2>
+                        <h2>Our Campus in <span class="highlight">DLF Cyber City, Gurugram</span></h2>
+                        <p><NuxtLink to="/campus-life" class="campus-link">Explore campus life</NuxtLink> at DLF Cyber City.</p>
 
                     </div>
                 </div>
@@ -12,7 +13,7 @@
                 <div class="col-lg-12">
                     <div class="campus-image">
                         <img :src="$asset('media/images/AdobeStock_946334569_Editorial_Use_Only.jpeg')"
-                            alt="Our Campus" loading="lazy" decoding="async" />
+                            alt="GCC School campus at Building 9B, DLF Cyber City, Gurugram" loading="lazy" decoding="async" />
                     </div>
                 </div>
             </div>
@@ -52,6 +53,11 @@
     font-size: 16px;
     line-height: 1.7;
     color: #6b7280;
+}
+
+.campus-link {
+    color: #A13E99;
+    font-weight: 600;
 }
 
 .campus-image {
