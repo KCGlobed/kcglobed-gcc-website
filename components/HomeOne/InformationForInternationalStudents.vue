@@ -1,83 +1,63 @@
 <template>
-  <div class="information-warp pb-50">
-    <div class="container">
-      <div class="row">
-        <div class="col-md-12">
+  <div class="information-warp pb-50 ">
 
-          <div class="panelBox">
-            <div class="title-strip">
-              <h3>CUSTOMIZED FOR GCCs TALENT REQUIREMENTS</h3>
-            </div>
-            <div class="boxes-container">
-              <div class="box">
-                <img src="../../assets/img/heros/panleIcon1.png" alt="" class="icon" loading="lazy" decoding="async" />
-                <p>Hired First</p>
-                <span>Then Trained</span>
-              </div>
-              <div class="box">
-                <!-- <img src="../../assets/img/heros/panleIcon2.png" class="icon" loading="lazy" decoding="async" />
-                <p>Paid Internship</p>
-                <span>6 Months</span> -->
-                <img src="../../assets/img/common/adaptive.svg" alt="Adaptive Industry Learning" loading="lazy"
-                  decoding="async">
-              </div>
-              <div class="box">
-                <img src="/img/acca.svg" alt="acca" class="logo" loading="lazy" decoding="async" />
-                <span class="mt-1">UK ACCA <br> Integrated</span>
-              </div>
-              <div class="box">
-                <img src="../../assets/img/heros/panleIcon4.png" alt="british council" class="logo" loading="lazy"
-                  decoding="async" />
-                <span class="mt-2">Approved Partner</span>
-              </div>
-              <div class="box">
-                <img src="../../assets/img/heros/panleIcon5.png" alt="AIMA" class="logo" loading="lazy"
-                  decoding="async" />
-                <span class="mt-2">AICTE Approved PGCM Certificate from AIMA</span>
-              </div>
-              <div class="box">
-                <img src="../../assets/img/heros/panleIcon6.png" alt="" class="icon" loading="lazy" decoding="async" />
-                <p>AI First</p>
-                <span>Integrated Curriculum</span>
-              </div>
-            </div>
+    <!-- Main Content Block (Introducing the Hire-First Model & Video Card) -->
+    <div class="container-fluid w px-lg-5 px-md-4 px-3 mt-5">
+      <div class="row align-items-center justify-content-between g-5 content-row" style="background: #f8f6ff;">
+        <!-- Left Column: Content -->
+        <div class="col-lg-6 text-start">
+          <span class="hire-badge-title">THE VISION BEHIND GCC SCHOOL</span>
+          <h2 class="hire-main-title mt-3">
+            Why Should Your Career Have to Wait Until Your Education Is Complete?
+          </h2>
+          <!-- <p class="hire-main-desc mt-3"> 
+            Hear from GCC School's Founder & CEO, <span><a href="https://www.linkedin.com/in/kamalchhabra/" target="_blank">Dr. Kamal Chhabra</a></span>, as he shares the vision behind a distinctive
+            education model that integrates corporate selection with industry-led professional training, redefining how
+            students prepare for careers in global finance and accounting.
+          </p> -->
+          <p class="hire-main-desc mt-3"> 
+            Hear from GCC School's Founder & CEO, D<span><a href="https://www.linkedin.com/in/kamalchhabra/" target="_blank">Dr. Kamal Chhabra</a></span>, as he shares the vision behind a distinctive education model that integrates corporate selection with industry-led professional training, redefining how students prepare for careers in global finance and accounting. 
+          </p>
+          <div class="d-flex gap-3 flex-wrap mt-4">
+            <!-- <NuxtLink to="/nfet-exam" style="background-color: #51157C;color: white;" class="title-btn px-4 py-3">
+              Explore the Model &rarr;
+            </NuxtLink> -->
+            <!-- <button style="color:#51157C; outline: #DDD1EA;border: 1px solid #DDD1EA; background-color: white;"
+                class=" title-btn px-4 py-3" @click="toggleEligibilityModal">
+                View Career Paths
+              </button> -->
           </div>
         </div>
-      </div>
-      <div class="row justify-content-center g-4">
-        <div class="col-lg-8">
+
+        <!-- Right Column: Video Box -->
+        <div class="col-lg-6">
           <div class="video-box-wrapper">
             <div class="video-section shadow-lg">
               <div class="video-container">
                 <video ref="infoVideo" controls muted loop preload="none" controlsList="nodownload" oncontextmenu="return false;"
                   class="w-100 h-100" @play="isVideoPlaying = true" @pause="isVideoPlaying = false"
-                  style="object-fit: contain; background: #0b0b1a;">
+                  style="object-fit: cover; background: #0b0b1a;">
                   <source
                     :src="$asset('media/images/Kamal%20Sir%20Video_1.mp4')"
                     type="video/mp4">
                   Your browser does not support the video tag.
                 </video>
+
                 <!-- Custom Play Overlay (visible before play) -->
-                <div v-if="!isVideoPlaying" class="play-overlay" @click="playVideo">
-                  <div class="play-btn-circle">
+                <div v-if="!isVideoPlaying" class="play-overlay d-flex align-items-center px-lg-4 px-3"
+                  @click="playVideo">
+                  <div class="play-btn-circle me-lg-4 me-3">
                     <i class="ti ti-player-play-filled"></i>
                   </div>
-                  <!-- <div class="play-text">Experience Our Platform</div> -->
                 </div>
+
                 <!-- Thumbnail Mask (visible before play) -->
                 <img v-if="!isVideoPlaying"
                   :src="$asset('media/images/kamal%20sir%20thnml%202.jpg')"
                   class="video-poster-img" @click="playVideo" alt="Play the GCC School introduction video" loading="lazy" decoding="async">
               </div>
-              <!-- <div class="video-badge-new">
-                <img src="~/assets/Logo/Logo/GCC-School-Logo-White.png" alt="GCC Logo" loading="lazy" decoding="async" />
-                <div class="badge-content">
-                  <span class="badge-tag">AI-Enabled</span>
-                  <span class="badge-title">LMS Tutorial</span>
-                </div>
-              </div> -->
             </div>
-            <!-- Decorative elements -->
+            <!-- Decorative shapes -->
             <div class="decor-shape shape-1"></div>
             <div class="decor-shape shape-2"></div>
             <div class="decor-shape shape-3"></div>
@@ -124,154 +104,86 @@ export default {
 </script>
 
 <style scoped>
-/* Video Section Styles */
 .information-warp {
   position: relative;
-  padding-top: 180px;
+  padding-top: 0;
+  background-color: #F7F7F8 !important;
 }
-
 
 .pb-50 {
   padding-bottom: 50px;
 }
 
 
-.panelBox {
-  display: flex;
-  flex-direction: column;
-  background-color: white;
-  box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
-  border-radius: 10px;
-  position: absolute;
-  top: -30px;
-  transform: translateX(-50%);
-  left: 50%;
-  z-index: 100;
-  width: 95%;
-  max-width: 1240px;
-  overflow: hidden;
-}
 
-.title-strip {
-  background: linear-gradient(135deg, #38003C 0%, #6B1B75 100%);
-  padding: 15px 30px;
-  text-align: center;
-}
-
-.title-strip h3 {
-  color: white;
-  font-size: 18px;
+/* Content block styles */
+.hire-badge-title {
+  color: #D98E23;
+  font-size: 24px;
   font-weight: 700;
-  margin: 0;
-  /* text-transform: uppercase; */
-  letter-spacing: 0.5px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
 }
 
-.boxes-container {
-  display: flex;
-  padding: 30px;
-  padding-left: 60px;
-  gap: 30px;
-  line-height: 15px;
+.hire-main-title {
+  font-family: 'Inter', sans-serif;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 36px;
+  line-height: 52px;
+  letter-spacing: -0.02em;
+  color: #181225;
 }
 
-@media (max-width: 1200px) {
-  .title-strip h3 {
-    font-size: 16px;
-  }
-
-  .boxes-container {
-    padding-left: 30px;
-    gap: 15px;
-    padding-bottom: 20px;
-  }
-
-  .panelBox .box p {
-    font-size: 18px;
-    line-height: 24px;
-  }
-}
-
-@media (max-width: 991px) {
-  .panelBox {
-    position: relative;
-    top: 0;
-    left: 0;
-    transform: none;
-    margin: -100px auto 40px;
-    width: 100%;
-  }
-
-  .title-strip {
-    padding: 12px 20px;
-  }
-
-  .title-strip h3 {
-    font-size: 14px;
-  }
-
-  .boxes-container {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    padding: 20px;
-  }
-}
-
-@media (max-width: 767px) {
-  .title-strip h3 {
-    font-size: 12px;
-  }
-
-  .boxes-container {
-    grid-template-columns: repeat(2, 1fr);
-    padding: 15px;
-  }
-}
-
-.panelBox .box {
-  flex: 1;
-  width: 150px;
-  display: flex;
-  flex-direction: column;
-
-}
-
-.panelBox .box .logo {
-  width: 100px;
-}
-
-.panelBox .box .icon {
-  width: 25px;
-  height: 25px;
-}
-
-.panelBox .box p {
-  font-size: 22px;
-  font-weight: bold;
-  color: #38003C;
+.hire-main-desc {
+  font-size: 17px;
+  line-height: 1.7;
+  color: #4a4458;
   margin-bottom: 0;
-  line-height: 32px;
 }
 
-
-
-.panelBox .box span {
-  font-size: 11px;
-
+.btn-purple {
+  background-color: #4A154B !important;
+  color: #FFFFFF !important;
+  font-weight: 700;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+  border: none;
+  font-size: 15px;
 }
 
+.btn-purple:hover {
+  background-color: #320d33 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(74, 21, 75, 0.3);
+}
+
+.btn-outline-purple {
+  background-color: #ffffff !important;
+  color: #4A154B !important;
+  border: 1.5px solid #4A154B !important;
+  font-weight: 700;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+  font-size: 15px;
+}
+
+.btn-outline-purple:hover {
+  background-color: rgba(74, 21, 75, 0.05) !important;
+  transform: translateY(-2px);
+}
 
 /* Video Section Styles */
 .video-box-wrapper {
   position: relative;
-  padding: 30px;
+  padding: 20px;
   z-index: 1;
 }
 
 .video-section {
   position: relative;
   width: 100%;
-  border-radius: 30px;
+  border-radius: 20px;
   overflow: hidden;
   background: #000;
   z-index: 2;
@@ -279,17 +191,15 @@ export default {
 }
 
 .video-section:hover {
-  transform: translateY(-5px);
+  transform: translateY(-4px);
 }
 
 .video-container {
   position: relative;
   width: 100%;
   padding-bottom: 56.25%;
-  /* 16:9 Aspect Ratio */
+  /* 16:9 */
   background: #0b0b1a;
-  /* Darker background for contained media */
-  box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.5);
 }
 
 .video-container video {
@@ -298,8 +208,7 @@ export default {
   left: 0;
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  /* Ensure full video is visible */
+  object-fit: cover;
   z-index: 1;
 }
 
@@ -309,46 +218,52 @@ export default {
   left: 0;
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  /* Ensure full thumbnail is visible */
-  background: transparent;
+  object-fit: cover;
   z-index: 3;
   cursor: pointer;
-  transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+  transition: all 0.5s ease;
 }
 
 .video-section:hover .video-poster-img {
-  transform: scale(1.05);
+  transform: scale(1.03);
 }
 
 .play-overlay {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  inset: 0;
   display: flex;
-  flex-direction: column;
-  align-items: center;
   justify-content: center;
-  background: rgba(13, 13, 37, 0.3);
+  align-items: center;
+  background: rgba(0, 0, 0, 0.45);
   z-index: 4;
   cursor: pointer;
 }
 
+.title-btn {
+  padding: 5px 26px;
+  outline: none;
+  border: none;
+  border-radius: 7px;
+}
+
+
+.play-overlay:hover {
+  background: rgba(0, 0, 0, 0.55);
+}
+
 .play-btn-circle {
-  width: 90px;
-  height: 90px;
+  width: 60px;
+  height: 60px;
   background: #A13E99;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   color: white;
-  font-size: 32px;
-  box-shadow: 0 0 0 0 rgba(161, 62, 153, 0.4);
-  animation: pulse-play 2s infinite;
+  font-size: 20px;
+  box-shadow: 0 4px 15px rgba(161, 62, 153, 0.4);
   transition: all 0.3s ease;
+  flex-shrink: 0;
 }
 
 .play-overlay:hover .play-btn-circle {
@@ -356,77 +271,31 @@ export default {
   background: #C436BE;
 }
 
-.play-text {
+.video-overlay-text {
+  flex: 1;
+}
+
+.purple-badge {
+  background: #6B1B75;
   color: white;
-  margin-top: 20px;
+  font-size: 11px;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  font-size: 14px;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+  padding: 4px 12px;
+  border-radius: 4px;
+  display: inline-block;
 }
 
-@keyframes pulse-play {
-  0% {
-    transform: scale(0.95);
-    box-shadow: 0 0 0 0 rgba(161, 62, 153, 0.7);
-  }
-
-  70% {
-    transform: scale(1);
-    box-shadow: 0 0 0 20px rgba(161, 62, 153, 0);
-  }
-
-  100% {
-    transform: scale(0.95);
-    box-shadow: 0 0 0 0 rgba(161, 62, 153, 0);
-  }
-}
-
-/* Video Badge New */
-.video-badge-new {
-  position: absolute;
-  bottom: 30px;
-  left: 30px;
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(15px);
-  padding: 12px 25px;
-  border-radius: 20px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  z-index: 5;
-  transition: all 0.3s ease;
-}
-
-.video-badge-new:hover {
-  background: rgba(255, 255, 255, 0.2);
-  transform: scale(1.05);
-}
-
-.video-badge-new img {
-  width: 50px;
-  height: auto;
-}
-
-.badge-content {
-  display: flex;
-  flex-direction: column;
-}
-
-.badge-tag {
-  font-size: 10px;
-  color: #FFC065;
+.overlay-speaker-name {
+  font-size: 18px;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 1px;
+  color: #FFFFFF;
 }
 
-.badge-title {
-  font-size: 16px;
-  color: white;
-  font-weight: 600;
+.overlay-speaker-title {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 0px;
+  font-weight: 500;
 }
 
 /* Decorative Shapes */
@@ -462,93 +331,59 @@ export default {
 }
 
 /* Responsive Design */
+@media (max-width: 1199px) {
+  .hire-main-title {
+    font-size: 34px;
+  }
+}
+
 @media (max-width: 991px) {
-  .video-section {
-    border-radius: 20px;
-  }
 
-  .play-btn-circle {
-    width: 70px;
-    height: 70px;
-    font-size: 24px;
-  }
-
-  .video-badge-new {
-    bottom: 20px;
-    left: 20px;
-    padding: 10px 15px;
-  }
-
-  .video-badge-new img {
-    width: 40px;
+  .content-row {
+    margin-top: 20px !important;
   }
 }
 
 @media (max-width: 767px) {
-  .video-box-wrapper {
-    padding: 15px;
+  .hire-main-title {
+    font-size: 24px;
+    line-height: 37px;
   }
 
-  .play-text {
-    font-size: 12px;
+
+  .play-btn-circle {
+    width: 50px;
+    height: 50px;
+    font-size: 16px;
   }
 
-  .badge-title {
-    font-size: 14px;
+  .overlay-speaker-name {
+    font-size: 15px;
+  }
+
+  .purple-badge {
+    font-size: 10px;
+    padding: 2px 8px;
+  }
+
+  .title-btn {
+    padding: 10px 22px;
+    font-size: 11px;
+    border-radius: 10px;
+    outline: none;
   }
 }
 
+@media (max-width: 575px) {
 
-@media (max-width: 565px) {
-  .information-warp {
-    padding-top: 20px;
+  .btn-purple,
+  .btn-outline-purple {
+    width: 100%;
+    text-align: center;
   }
 
-  .timeline-container {
-    margin: 30px auto 0;
-  }
-
-  .panelBox {
-    transform: none;
-    position: inherit;
-    margin-bottom: 20px;
-    margin-top: 10px;
-  }
-
-  .title-strip {
-    padding: 10px 15px;
-  }
-
-  .title-strip h3 {
-    font-size: 11px;
-    letter-spacing: 0.3px;
-  }
-
-  .boxes-container {
-    display: grid;
-    padding: 20px;
-    gap: 15px;
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .panelBox .box {
-    padding: 10px;
-  }
-
-  .shape-1 {
+  .decor-shape {
     display: none;
-  }
-
-  .shape-2 {
-    display: none;
-  }
-
-  .shape-3 {
-    display: none;
-  }
-
-  .pb-50 {
-    padding-bottom: 20px;
   }
 }
 </style>

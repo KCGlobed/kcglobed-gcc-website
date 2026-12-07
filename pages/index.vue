@@ -3,37 +3,55 @@
     <LayoutTopHeader />
     <LayoutMainNavbar />
     <HomeOneMainBanner />
-    <!-- Everything below the hero is still server-rendered (same HTML, same SEO), but its
-         JavaScript is loaded and hydrated only when the section scrolls near the viewport.
-         This keeps the main thread free during page load. -->
-    <LazyHomeOneInformationForInternationalStudents hydrate-on-visible />
-    <LazyCommonPathwayYourSuccess hydrate-on-visible />
-    <LazyCommonEligibilityCriteria hydrate-on-visible />
-    <LazyHomeOneFutureStudents hydrate-on-visible />
-    <LazyCommonGccSchool hydrate-on-visible />
-    <LazyCommonDirectorSpeach hydrate-on-visible />
-    <LazyCommonGccCommerse hydrate-on-visible />
-    <LazyCommonGrowthTrend hydrate-on-visible />
-    <LazyCommonPathway hydrate-on-visible />
-    <LazyHomeOneCurrentAcademicStudents hydrate-on-visible />
-    <LazyCommonThinkTank hydrate-on-visible />
-    <LazyCommonSubjectMatterExpert hydrate-on-visible />
-    <LazyCommonIndustryMentor hydrate-on-visible />
-    <LazyCommonFunFact hydrate-on-visible />
-    <LazyCommonNewsCard hydrate-on-visible />
-    <LazyCommonTrustecoSystem hydrate-on-visible />
-    <LazyCommonFaqSection hydrate-on-visible />
-    <LazyCommonCampus hydrate-on-visible />
-    <LazyLayoutMainFooter hydrate-on-visible />
-    <LazyLayoutCopyRight hydrate-on-visible />
+    <HomeOneCompanyBar />
+    <HomeOneInformationForInternationalStudents />
+    <HomeGovtProgram />
+    <CommonGrowthTrend />
+    <CommonPathwayYourSuccess />
+    <CommonEligibilityCriteria />
+    <HomeOneProgramsAndOutcomes />
+    <!-- <HomeOneFutureStudents /> -->
+    <CommonGccSchool />
+    <!-- <CommonDirectorSpeach /> -->
+    <CommonGccCommerse />
+    
+    
+    <CommonPathway />
+    <!-- Faculty & Mentors: Think Tank, Subject Matter Experts and Industry Mentors are tabs inside this section -->
+    <HomeOneCurrentAcademicStudents />
+    <!-- <CommonThinkTank /> -->
+    <CommonIndustryMentor :show-mentors="false" />
+    <!-- <HomeOneNfetAndParents /> -->
+    <CommonFunFact />
+    <!-- <CommonNewsCard /> -->
+    <HomeOneSpotlightSection />
+    <HomeOneStudentParentVideoSection />
+    <HomeOneInstagramReelsSection />
+    <CommonPowerHouse />
+    <CommonTrustecoSystem />
+    <!-- <HomeOneResourcesAndNews /> -->
+    <CommonFaqSection />
+    <!-- <CommonCampus /> -->
+    <LayoutMainFooter
+      cta-eyebrow="YOUR NEXT CHAPTER STARTS HERE"
+      cta-title="The Next Chapter of Your Professional Journey Starts Here."
+      cta-subtitle="Take the next step towards a career shaped by industry expectations, professional expertise and opportunities in the evolving world of global finance." />
+    <LayoutCopyRight />
+
     <!-- Event Popup -->
     <!-- <CommonEventPopup /> -->
   </div>
 </template>
 
 <script setup lang="ts">
-
-import mobileBanner from "~/assets/img/heros/mobileBanner.svg"
+import HomeGovtProgram from '~/components/HomeOne/HomeGovtProgram.vue';
+import HomeOneProgramsAndOutcomes from '~/components/HomeOne/ProgramsAndOutcomes.vue';
+import HomeOneNfetAndParents from '~/components/HomeOne/NfetAndParents.vue';
+import HomeOneSpotlightSection from '~/components/HomeOne/SpotlightSection.vue';
+import HomeOneStudentParentVideoSection from '~/components/HomeOne/StudentParentVideoSection.vue';
+import HomeOneResourcesAndNews from '~/components/HomeOne/ResourcesAndNews.vue';
+import EligibilityCriteria from '~/components/Common/EligibilityCriteria.vue';
+import FloorMap from '~/components/Common/FloorMap.vue';
 
 const { $asset } = useNuxtApp()
 
@@ -102,14 +120,6 @@ useHead({
     {
       rel: "canonical",
       href: "https://gccschool.com/",
-    },
-    // Mobile hero background (the LCP element on phones): start fetching it early.
-    {
-      rel: "preload",
-      as: "image",
-      href: mobileBanner,
-      media: "(max-width: 580px)",
-      fetchpriority: "high",
     },
   ],
   

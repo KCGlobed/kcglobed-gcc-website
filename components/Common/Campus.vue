@@ -11,7 +11,7 @@
 
                 <div class="col-lg-12">
                     <div class="campus-image">
-                        <img :src="$asset('media/images/AdobeStock_946334569_Editorial_Use_Only.jpeg')"
+                        <img src="https://pub-1c3aa4d882c24d66ac8e49a3fe6fbb71.r2.dev/static/images/DLF%20Full%20Image%20Building.jpg"
                             alt="Our Campus" loading="lazy" decoding="async" />
                     </div>
                 </div>
@@ -42,6 +42,16 @@
     color: #0d0d25;
     text-transform: uppercase;
     line-height: 1.3;
+}
+
+.campus-content h2::after {
+    content: "";
+    display: block;
+    width: 70px;
+    height: 4px;
+    background: #F1A63E;
+    margin: 18px auto 0;
+    border-radius: 10px;
 }
 
 .highlight {

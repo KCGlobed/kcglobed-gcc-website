@@ -1,56 +1,59 @@
 <template>
-    <div class="fun-fact-warp ptb-100">
-        <div class="container-fluid p-0">
-            <div class="section-title text-center">
-                <h2 class="reveal2">
-                    <span class="highlight">200+</span> GLOBAL HIRING PARTNERS!
-                </h2>
-                <p class="max-600 mx-auto">Indulge in Career Accelerating Programs and Placement Drives!</p>
-                <div class="sub-highlight">Get hired by leading companies across diverse industries.</div>
-            </div>
-            <div class="marquee-wrapper">
-                <!-- First Row: Moves to Right -->
-                <div class="marquee-row scroll-right">
-                    <!-- Original Set -->
-                    <div class="fun-fact-item" v-for="funfact in rowOne" :key="funfact.id">
-                        <div class="fun-fact-card">
-                            <div class="icon">
-                                <div class="icon style">
-                                    <img :src="funfact.icon" :alt="funfact.alt" loading="lazy" decoding="async" />
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Duplicate Set for Loop -->
-                    <div class="fun-fact-item" v-for="funfact in rowOne" :key="'dup-' + funfact.id">
-                        <div class="fun-fact-card">
-                            <div class="icon">
-                                <div class="icon style">
-                                    <img :src="funfact.icon" :alt="funfact.alt" loading="lazy" decoding="async" />
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+        <div class="fun-fact-warp ptb-100">
+            <div class="container-fluid w">
+                <div class="section-title text-center">
+                    <h2 class="reveal2">
+                        Connecting Global Talent with <span class="highlight">Leading Employers</span>
+                    </h2>
+                    <p class="max-600 mx-auto">Opening doors to corporate career opportunities through industry-aligned
+                        programs, exclusive hiring drives and access to a network of leading employers across the global
+                        business ecosystem.</p>
+                    <div class="sub-highlight">200+ Global Hiring Partners</div>
                 </div>
-
-                <!-- Second Row: Moves to Left -->
-                <div class="marquee-row scroll-left mt-4">
-                    <!-- Original Set -->
-                    <div class="fun-fact-item" v-for="funfact in rowTwo" :key="funfact.id">
-                        <div class="fun-fact-card">
-                            <div class="icon">
-                                <div class="icon style">
-                                    <img :src="funfact.icon" :alt="funfact.alt" loading="lazy" decoding="async" />
+                <div class="marquee-wrapper">
+                    <!-- First Row: Moves to Right -->
+                    <div class="marquee-row scroll-right">
+                        <!-- Original Set -->
+                        <div class="fun-fact-item" v-for="funfact in rowOne" :key="funfact.id">
+                            <div class="fun-fact-card">
+                                <div class="icon">
+                                    <div class="icon style">
+                                        <img :src="funfact.icon" :alt="funfact.alt" loading="lazy" decoding="async" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Duplicate Set for Loop -->
+                        <div class="fun-fact-item" v-for="funfact in rowOne" :key="'dup-' + funfact.id">
+                            <div class="fun-fact-card">
+                                <div class="icon">
+                                    <div class="icon style">
+                                        <img :src="funfact.icon" :alt="funfact.alt" loading="lazy" decoding="async" />
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    <!-- Duplicate Set for Loop -->
-                    <div class="fun-fact-item" v-for="funfact in rowTwo" :key="'dup-' + funfact.id">
-                        <div class="fun-fact-card">
-                            <div class="icon">
-                                <div class="icon style">
-                                    <img :src="funfact.icon" :alt="funfact.alt" loading="lazy" decoding="async" />
+
+                    <!-- Second Row: Moves to Left -->
+                    <div class="marquee-row scroll-left mt-4">
+                        <!-- Original Set -->
+                        <div class="fun-fact-item" v-for="funfact in rowTwo" :key="funfact.id">
+                            <div class="fun-fact-card">
+                                <div class="icon">
+                                    <div class="icon style">
+                                        <img :src="funfact.icon" :alt="funfact.alt" loading="lazy" decoding="async" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Duplicate Set for Loop -->
+                        <div class="fun-fact-item" v-for="funfact in rowTwo" :key="'dup-' + funfact.id">
+                            <div class="fun-fact-card">
+                                <div class="icon">
+                                    <div class="icon style">
+                                        <img :src="funfact.icon" :alt="funfact.alt" loading="lazy" decoding="async" />
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -58,7 +61,7 @@
                 </div>
             </div>
         </div>
-    </div>
+
 </template>
 
 <script lang="ts">
@@ -135,7 +138,7 @@ export default defineComponent({
 
 <style scoped>
 .fun-fact-warp {
-    background-color: #fff;
+    background-color: #f7f5f5;
 
 }
 
@@ -145,6 +148,22 @@ export default defineComponent({
     color: #0f172a;
     margin-bottom: 16px;
     line-height: 1.1;
+}
+
+.section-title h2::after,
+.section-title h2.reveal2.active::after {
+    content: "";
+    position: static;
+    top: auto;
+    left: auto;
+    right: auto;
+    display: block;
+    width: 70px;
+    height: 4px;
+    background: #F1A63E;
+    margin: 18px auto 0;
+    border-radius: 10px;
+    transition: none;
 }
 
 .section-title .highlight {
@@ -260,5 +279,29 @@ export default defineComponent({
 /* Pause on hover optional */
 .marquee-wrapper:hover .marquee-row {
     animation-play-state: paused;
+}
+
+@media (max-width: 746px) {
+    .fun-fact-card {
+        width: 150px;
+        height: 80px;
+        background-color: #fff;
+        padding: 20px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+        border-radius: 20px;
+        border: 1px solid #f1f5f9;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+    }
+
+    .fun-fact-card .icon img {
+        max-width: 80px;
+        max-height: 25px;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+    }
 }
 </style>

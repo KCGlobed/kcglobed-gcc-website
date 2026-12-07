@@ -168,7 +168,7 @@ const timeline = [
     padding: 10px 18px;
     background: #f0eeff;
     font-size: 13.5px;
-    font-weight: 500;
+    font-weight: 700;
     color: #1e1b4b;
     line-height: 1.4;
 }

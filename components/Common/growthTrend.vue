@@ -1,10 +1,10 @@
 <template>
     <div class="growth-trend-section ptb-100">
-        <div class="container">
+        <div class="container-fluid w">
             <!-- Section Header -->
             <div class="section-header text-center  mb-3">
-                <h2 class="title">THE STRATEGIC RISE & GROWTH TRAJECTORY OF <span class="highlight"> GLOBAL CAPABILITY
-                        CENTERS (GCC) </span>
+                <h2 class="title">
+                   GCC Industry Growth &amp; the Evolving Demand for <span class="highlight">Finance Talent</span>
                 </h2>
             </div>
 
@@ -52,7 +52,7 @@
 
 <style scoped>
 .growth-trend-section {
-    background: #ffffff;
+    background: #e3e3e3;
     position: relative;
     overflow: hidden;
 
@@ -84,7 +84,17 @@
     color: #0d0d25;
     margin: 0;
     line-height: 1.2;
-    text-transform: uppercase;
+    /* text-transform: uppercase; */
+}
+
+.title::after {
+    content: "";
+    display: block;
+    width: 70px;
+    height: 4px;
+    background: #F1A63E;
+    margin: 18px auto 0;
+    border-radius: 10px;
 }
 
 .highlight {
@@ -96,12 +106,12 @@
 
 /* Image Box / Glassmorphism */
 .image-box {
-    background: rgba(255, 255, 255, 0.7);
+    /* background: rgba(255, 255, 255, 0.7); */
     backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.3);
+    /* border: 1px solid rgba(255, 255, 255, 0.3); */
     border-radius: 30px;
     padding: 30px;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.05);
+    /* box-shadow: 0 20px 50px rgba(0, 0, 0, 0.05); */
     position: relative;
     transition: transform 0.4s ease, box-shadow 0.4s ease;
     width: 100%;
@@ -212,7 +222,7 @@
     }
 
     .title {
-        font-size: 26px;
+        font-size: 24px;
     }
 
     .image-box {
