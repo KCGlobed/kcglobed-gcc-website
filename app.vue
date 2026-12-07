@@ -188,11 +188,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         "publisher": { "@id": "https://gccschool.com/#organization" }
       })
     },
-    {
-      src: "https://ai.kcglobed.com/widget.js",
-      "data-project-id": "cmumk7spn001do79wlxphylee",
-      "data-api-key": "pk_live_529615bfcf06c0413adb708325c60ee41064fe882daa5fbd"
-    }
+    // {
+    //   src: "https://ai.kcglobed.com/widget.js",
+    //   "data-project-id": "cmumk7spn001do79wlxphylee",
+    //   "data-api-key": "pk_live_529615bfcf06c0413adb708325c60ee41064fe882daa5fbd"
+    // }
 
   ],
   noscript: [
