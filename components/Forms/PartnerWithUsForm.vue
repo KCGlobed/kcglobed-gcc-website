@@ -6,9 +6,9 @@
           <div class="contact-content mb-5 text-center">
             <div class="section-title">
               <span class="sub-title">Partner With Us</span>
-              <h2 class="heading reveal3">
+              <h1 class="heading reveal3">
                 Let’s Start a Conversation
-              </h2>
+              </h1>
               <p class="reveal3">
                 We’re always open to new partnerships and collaborations. If you
                 have a proposal, project, or idea you’d like to discuss, we’d
@@ -397,7 +397,8 @@ export default defineComponent({
 
           description: this.form.description || null,
           value_add: this.form.valueAdd || null,
-          declaration: this.form.declaration === true
+          declaration: this.form.declaration === true,
+          referrer: document.referrer || ""
         };
 
 

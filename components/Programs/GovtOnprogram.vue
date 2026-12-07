@@ -14,7 +14,7 @@
                             <img :src="program.image" :alt="program.title" class="img-fluid" loading="lazy" decoding="async">
                             <div class="image-overlay">
                                 <NuxtLink :to="program.link" target="_blank" class="btn-learn-more">
-                                    Read More <i class="ti ti-arrow-right"></i>
+                                    Read More<span class="visually-hidden"> about {{ program.title }}</span> <i class="ti ti-arrow-right"></i>
                                 </NuxtLink>
                             </div>
                         </div>
@@ -39,7 +39,7 @@ const programs = [
         title: "The Rise of Indian GCC",
         desc: "India has emerged as the global leader in GCCs, hosting over 1,800 centres under visionary leadership.",
         image: PMModi,
-        link: "https://www.narendramodi.in/reader/-india-s-global-capability-centre-from-outsourcing-to-outpacing-#:~:text=Prime%20Minister%20Narendra%20Modi%20has%20led%20India%27s,that%20drive%20global%20innovation%20and%20economic%20growth."
+        link: "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/dec/doc20251211727201.pdf"
     },
     {
         title: "Employment Growth",

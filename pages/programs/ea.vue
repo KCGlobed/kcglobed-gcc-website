@@ -5,7 +5,7 @@
     <EAsEaBanner />
     <ProgramsGovtOnprogram />
     <EAsEAaeiap />
-    <CareerPath />
+    <EaCareerPath />
     <EAIAProgram />
     <EAsEAAccaProgram />
     <EAaccQualification />
@@ -25,15 +25,18 @@ import CareerPath from '~/components/EAs/CareerPath.vue';
 import EABooks from '~/components/EAs/EABooks.vue';
 import EAIAProgram from '~/components/EAs/EAIAProgram.vue';
 import EATimeLine from '~/components/EAs/EATimeLine.vue';
+import EaCareerPath from '~/components/EAs/EaCareerPath.vue';
 
 // import { defineComponent } from "vue";
 
 // export default defineComponent({});
+const { $asset } = useNuxtApp()
+
 useHead({
-  title: "GCC School | Programs",
+  title: "US Taxation Program | GCC School",
   meta: [
-    { name: "description", content: "Advance your career with GCC School's professional programs. Explore specialized courses designed to equip graduates with industry-ready skills and global recognition." },
-    // Open Graph
+    { name: "description", content: "Explore GCC School's AEUTP, an AI-enabled US Taxation Professional Program featuring Enrolled Agent preparation, practical US tax skills and career opportunities." },
+     // Open Graph
     {
       property: "og:type",
       content: "website",
@@ -41,16 +44,16 @@ useHead({
     {
       property: "og:title",
       content:
-        "Programs at GCC School | CA, CPA & Finance Career Courses",
+        "US Taxation Program | GCC School",
     },
     {
       property: "og:description",
       content:
-        "Explore industry-focused finance, accounting and professional certification programs designed for career success.",
+        "Explore GCC School's AEUTP, an AI-enabled US Taxation Professional Program featuring Enrolled Agent preparation, practical US tax skills and career opportunities.",
     },
     {
       property: "og:url",
-      content: "https://www.gccschool.com/programs",
+      content: "https://gccschool.com/programs/ea",
     },
     {
       property: "og:site_name",
@@ -59,7 +62,7 @@ useHead({
     {
       property: "og:image",
       content:
-        "https://storage.googleapis.com/gcc_static_files_backend/static/images/GCC_OG_IMAGE.png",
+        $asset('static/images/GCC_OG_IMAGE.png'),
     },
     {
       property: "og:locale",
@@ -74,24 +77,24 @@ useHead({
     {
       name: "twitter:title",
       content:
-        "Programs at GCC School | CA, CPA & Finance Career Courses",
+        "US Taxation Program | GCC School",
     },
     {
       name: "twitter:description",
       content:
-        "Explore industry-focused finance, accounting and professional certification programs designed for career success.",
+        "Explore GCC School's AEUTP, an AI-enabled US Taxation Professional Program featuring Enrolled Agent preparation, practical US tax skills and career opportunities.",
     },
     {
       name: "twitter:image",
       content:
-        "https://storage.googleapis.com/gcc_static_files_backend/static/images/GCC_OG_IMAGE.png",
+        $asset('static/images/GCC_OG_IMAGE.png'),
     },
   ],
 
   link: [
     {
       rel: "canonical",
-      href: "https://www.gccschool.com/programs",
+      href: "https://gccschool.com/programs/ea",
     },
   ]
 })

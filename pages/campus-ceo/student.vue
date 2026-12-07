@@ -16,8 +16,10 @@
 // import { defineComponent } from "vue";
 
 // export default defineComponent({});
+const { $asset } = useNuxtApp()
+
 useHead({
-    title: "GCC School | Campus CEO - Student",
+    title: "Campus CEO - Student Leadership Program | GCC School",
     meta: [
         { name: "description", content: "Become a student leader with the GCC School Campus CEO program. Develop essential leadership, marketing, and corporate skills while driving growth on campus." },
          // Open Graph
@@ -37,7 +39,7 @@ useHead({
     },
     {
       property: "og:url",
-      content: "https://www.gccschool.com/campus-ceo/student",
+      content: "https://gccschool.com/campus-ceo/student",
     },
     {
       property: "og:site_name",
@@ -46,7 +48,7 @@ useHead({
     {
       property: "og:image",
       content:
-        "https://storage.googleapis.com/gcc_static_files_backend/static/images/GCC_OG_IMAGE.png",
+        $asset('static/images/GCC_OG_IMAGE.png'),
     },
     {
       property: "og:locale",
@@ -71,14 +73,14 @@ useHead({
     {
       name: "twitter:image",
       content:
-        "https://storage.googleapis.com/gcc_static_files_backend/static/images/GCC_OG_IMAGE.png",
+        $asset('static/images/GCC_OG_IMAGE.png'),
     },
   ],
 
   link: [
     {
       rel: "canonical",
-      href: "https://www.gccschool.com/campus-ceo/student",
+      href: "https://gccschool.com/campus-ceo/student",
     },
     ]
 })

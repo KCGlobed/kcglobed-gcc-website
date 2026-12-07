@@ -6,9 +6,9 @@
                     <div class="contact-content mb-5 text-center">
                         <div class="section-title">
                             <span class="sub-title">Careers</span>
-                            <h2 class="heading reveal3">
+                            <h1 class="heading reveal3">
                                 Grow With Us
-                            </h2>
+                            </h1>
                             <p class="reveal3">
                                 Join our team and help shape the future of education. Apply now!
                             </p>
@@ -408,7 +408,8 @@ export default defineComponent({
                     resume_path: this.uploadedResumePath,
                     linkedin_profile: this.form.linkedinProfile,
                     notice_period: this.form.noticePeriod,
-                    consent: this.form.consent
+                    consent: this.form.consent,
+                    referrer: document.referrer || ""
                 };
 
                 try {

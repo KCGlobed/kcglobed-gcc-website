@@ -322,7 +322,8 @@
                                 <div class="searchable-select uni-select">
                                     <input type="text" class="form-control custom-input" v-model="searchQuery"
                                         placeholder="Search University..." autocomplete="off"
-                                        @focus="showUniDropdown = true; loadUniversities()" @input="showUniDropdown = true; loadUniversities()">
+                                        @focus="showUniDropdown = true; loadUniversities()"
+                                        @input="showUniDropdown = true; loadUniversities()">
                                     <div v-if="showUniDropdown && filteredUniversities.length > 0"
                                         class="dropdown-list shadow-sm">
                                         <div v-for="uni in filteredUniversities" :key="uni.id" class="dropdown-item"
@@ -364,7 +365,7 @@
                                     </div>
                                 </div>
                                 <small class="text-danger" v-if="errors.referral_code">{{ errors.referral_code
-                                    }}</small>
+                                }}</small>
                             </div>
                         </div>
 
@@ -387,7 +388,7 @@
                             </div>
 
                             <div class="col-md-6 mb-2">
-                                <label class="form-label fw-bold small">Referred By</label>
+                                <label class="form-label fw-bold small">Referred By (Optional)</label>
                                 <input v-model="form.reffered_by" type="text" class="form-control custom-input"
                                     placeholder="Enter referrer's name">
                                 <small class="text-danger" v-if="errors.reffered_by">
@@ -409,10 +410,15 @@
                                             class="text-purple text-decoration-none fw-bold" @click="handleNavigation">
                                             Terms
                                         </NuxtLink>
-                                        and
+                                        ,
                                         <NuxtLink to="/privacy-policy" class="text-purple text-decoration-none fw-bold"
                                             @click="handleNavigation">
                                             Privacy Policy
+                                        </NuxtLink>
+                                        and
+                                        <NuxtLink to="/refund-policy" class="text-purple text-decoration-none fw-bold"
+                                            @click="handleNavigation">
+                                            Payment & Refund Policy
                                         </NuxtLink>
                                     </label>
                                 </div>
@@ -444,10 +450,15 @@
                                             class="text-purple text-decoration-none fw-bold" @click="handleNavigation">
                                             Terms
                                         </NuxtLink>
-                                        and
+                                        ,
                                         <NuxtLink to="/privacy-policy" class="text-purple text-decoration-none fw-bold"
                                             @click="handleNavigation">
                                             Privacy Policy
+                                        </NuxtLink>
+                                        and
+                                        <NuxtLink to="/refund-policy" class="text-purple text-decoration-none fw-bold"
+                                            @click="handleNavigation">
+                                            Payment & Refund Policy
                                         </NuxtLink>
                                     </p>
                                 </div>
@@ -466,11 +477,17 @@
                                                 @click="handleNavigation">
                                                 Terms
                                             </NuxtLink>
-                                            and
+                                            ,
                                             <NuxtLink to="/privacy-policy"
                                                 class="text-purple text-decoration-none fw-bold"
                                                 @click="handleNavigation">
                                                 Privacy Policy
+                                            </NuxtLink>
+                                            and
+                                            <NuxtLink to="/refund-policy"
+                                                class="text-purple text-decoration-none fw-bold"
+                                                @click="handleNavigation">
+                                                Payment & Refund Policy
                                             </NuxtLink>
                                         </label>
                                     </div>
@@ -774,6 +791,11 @@ export default defineComponent({
         const utm_source = computed(() => (route.query.utm_source as string) || (useCookie('utm_source').value) || '');
         const utm_medium = computed(() => (route.query.utm_medium as string) || (useCookie('utm_medium').value) || '');
         const utm_campaign = computed(() => (route.query.utm_campaign as string) || (useCookie('utm_campaign').value) || '');
+        const utm_term = computed(() => (route.query.utm_term as string) || (useCookie('utm_term').value) || '');
+        const utm_content = computed(() => (route.query.utm_content as string) || (useCookie('utm_content').value) || '');
+
+        // Program always goes out as 1 (AEUAP), 2 (AEUTP) or 3 (anything else)
+        const programCode = computed(() => (form.program === 1 ? 1 : form.program === 2 ? 2 : 3));
 
         const errors = reactive({
             name: '',
@@ -904,6 +926,10 @@ export default defineComponent({
                             utm_source: utm_source.value,
                             utm_medium: utm_medium.value,
                             utm_campaign: utm_campaign.value,
+                            utm_term: utm_term.value,
+                            utm_content: utm_content.value,
+                            landing_page: window.location.href,
+                            referrer: document.referrer || "",
                         }
                     });
                 } catch (err) {
@@ -964,10 +990,10 @@ export default defineComponent({
                 errors.program = 'Program is required';
                 isValid = false;
             }
-            if (!form.reffered_by.trim()) {
-                errors.reffered_by = 'Referred By is required';
-                isValid = false;
-            }
+            // if (!form.reffered_by.trim()) {
+            //     errors.reffered_by = 'Referred By is required';
+            //     isValid = false;
+            // }
             /*
             if (!otpVerified.value) {
                 if (!otpSent.value) {
@@ -1025,14 +1051,19 @@ export default defineComponent({
                     state: form.state,
                     city: form.city,
                     university: form.university,
-                    program: form.program,
+                    program: programCode.value,
                     reffered_by: form.reffered_by,
                     source: 1,
                     source_form: props.mode === 'apply' ? 1 : 2,
                     utm_source: utm_source.value,
                     utm_medium: utm_medium.value,
                     utm_campaign: utm_campaign.value,
-                    referred_code: form.referral_code || ""
+                    utm_term: utm_term.value,
+                    utm_content: utm_content.value,
+                    landing_page: window.location.href,
+                    referred_code: form.referral_code || "",
+                  
+                    referrer: document.referrer || ""
                 };
 
                 if (referralVerified) {
@@ -1088,7 +1119,7 @@ export default defineComponent({
                             mobile: form.phone,
                             state: form.state,
                             city: form.city,
-                            program: form.program,
+                            program: programCode.value,
                             reffered_by: form.reffered_by,
                             form_type: 2,
                             form_id: formId.value,
@@ -1096,7 +1127,7 @@ export default defineComponent({
                             utm_source: utm_source.value,
                             utm_medium: utm_medium.value,
                             utm_campaign: utm_campaign.value,
-                            commingAmount:2950
+                            commingAmount: 2950
                         }
                     }).catch(() => { /* silent — never block user flow */ });
 
@@ -1119,7 +1150,7 @@ export default defineComponent({
                         showNotification('success', 'Details submitted! Opening payment...');
                         isDownloaded.value = true;
                         // Trigger payment automatically
-                        await handlePayment();
+                        await handlePayment({ skipEmailCheck: true });
                     } else {
                         // In dossier mode: trigger download
                         window.location.href = `/api/download?url=${encodeURIComponent(fileUrl)}&filename=${encodeURIComponent(fileName)}`;
@@ -1342,38 +1373,43 @@ export default defineComponent({
             }
         };
 
-        const handlePayment = async () => {
+        const handlePayment = async (opts?: any) => {
             if (!validateForm()) return;
+
+            // submitForm already ran check_email in this same flow, so don't repeat it.
+            const skipEmailCheck = opts?.skipEmailCheck === true;
 
             notification.message = '';
             notification.type = '';
 
             const config = useRuntimeConfig();
 
-            // 1. Pre-Payment Email Validation (Checked BEFORE showing any modal)
-            try {
-                const checkRes: any = await $fetch(
-                    `${config.public.apiBase}/api/users/check_email/`,
-                    {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: { email: form.email },
-                    }
-                );
+            if (!skipEmailCheck) {
+                // 1. Pre-Payment Email Validation (Checked BEFORE showing any modal)
+                try {
+                    const checkRes: any = await $fetch(
+                        `${config.public.apiBase}/api/users/check_email/`,
+                        {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: { email: form.email },
+                        }
+                    );
 
-                if (checkRes.data?.isExist) {
-                    await closeDossierModal(); // Close dossier before showing error
-                    showAlert('', 'An account with this email address already exists. Please <a href="/login" class="text-purple fw-bold">log in</a> or <a href="/forgot-password" class="text-purple fw-bold">reset your password</a> if you <a href="/forgot-password" class="text-purple fw-bold">forgot it</a>.', 'error');
-                    return;
+                    if (checkRes.data?.isExist) {
+                        await closeDossierModal(); // Close dossier before showing error
+                        showAlert('', 'An account with this email address already exists. Please <a href="/login" class="text-purple fw-bold">log in</a> or <a href="/forgot-password" class="text-purple fw-bold">reset your password</a> if you <a href="/forgot-password" class="text-purple fw-bold">forgot it</a>.', 'error');
+                        return;
+                    }
+                } catch (checkErr: any) {
+                    // If status is 404, it means email is NOT registered, so we proceed.
+                    if (checkErr.status !== 404) {
+                        console.error('[CheckEmail] Error:', checkErr);
+                        showAlert('Validation Error', 'Failed to validate email status. Please try again.', 'error');
+                        return;
+                    }
+                    // If 404, email is available, so we continue to payment.
                 }
-            } catch (checkErr: any) {
-                // If status is 404, it means email is NOT registered, so we proceed.
-                if (checkErr.status !== 404) {
-                    console.error('[CheckEmail] Error:', checkErr);
-                    showAlert('Validation Error', 'Failed to validate email status. Please try again.', 'error');
-                    return;
-                }
-                // If 404, email is available, so we continue to payment.
             }
 
             // Open the Status Modal in processing mode only AFTER validation passes
@@ -1392,7 +1428,7 @@ export default defineComponent({
                         state: form.state,
                         form_type: 2,
                         form_id: formId.value,
-                        commingAmount:2950
+                        commingAmount: 2950
                     }
                 });
 
@@ -2041,6 +2077,7 @@ export default defineComponent({
 .custom-checkbox .form-check-label {
     padding-left: 8px;
     padding-top: 3px;
+    font-size: 12px;
     cursor: pointer;
 }
 

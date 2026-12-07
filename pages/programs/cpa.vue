@@ -35,10 +35,12 @@ import CareerPath from '~/components/EAs/CareerPath.vue';
 // import { defineComponent } from "vue";
 
 // export default defineComponent({});
+const { $asset } = useNuxtApp()
+
 useHead({
-  title: "GCC School | Programs",
+  title: "US CPA Accounting Program (AEUAP) | GCC School",
   meta: [
-    { name: "description", content: "Advance your career with GCC School's professional programs. Explore specialized courses designed to equip graduates with industry-ready skills and global recognition." },
+    { name: "description", content: "Explore GCC School's AEUAP, an AI-enabled US Accounting Professional Program featuring US CPA preparation, practical accounting skills and corporate interview opportunities." },
     // Open Graph
     {
       property: "og:type",
@@ -47,16 +49,16 @@ useHead({
     {
       property: "og:title",
       content:
-        "Programs at GCC School | CA, CPA & Finance Career Courses",
+        "US CPA Accounting Program (AEUAP) | GCC School",
     },
     {
       property: "og:description",
       content:
-        "Explore industry-focused finance, accounting and professional certification programs designed for career success.",
+        "Explore GCC School's AEUAP, an AI-enabled US Accounting Professional Program featuring US CPA preparation, practical accounting skills and corporate interview opportunities.",
     },
     {
       property: "og:url",
-      content: "https://www.gccschool.com/programs",
+      content: "https://gccschool.com/programs/cpa",
     },
     {
       property: "og:site_name",
@@ -65,7 +67,7 @@ useHead({
     {
       property: "og:image",
       content:
-        "https://storage.googleapis.com/gcc_static_files_backend/static/images/GCC_OG_IMAGE.png",
+        $asset('static/images/GCC_OG_IMAGE.png'),
     },
     {
       property: "og:locale",
@@ -80,24 +82,24 @@ useHead({
     {
       name: "twitter:title",
       content:
-        "Programs at GCC School | CA, CPA & Finance Career Courses",
+        "US CPA Accounting Program (AEUAP) | GCC School",
     },
     {
       name: "twitter:description",
       content:
-        "Explore industry-focused finance, accounting and professional certification programs designed for career success.",
+        "Explore GCC School's AEUAP, an AI-enabled US Accounting Professional Program featuring US CPA preparation, practical accounting skills and corporate interview opportunities.",
     },
     {
       name: "twitter:image",
       content:
-        "https://storage.googleapis.com/gcc_static_files_backend/static/images/GCC_OG_IMAGE.png",
+        $asset('static/images/GCC_OG_IMAGE.png'),
     },
   ],
 
   link: [
     {
       rel: "canonical",
-      href: "https://www.gccschool.com/programs",
+      href: "https://gccschool.com/programs/cpa",
     },
   ]
 })

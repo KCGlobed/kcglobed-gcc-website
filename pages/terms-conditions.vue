@@ -9,8 +9,10 @@
 </template>
 
 <script setup lang="ts">
+const { $asset } = useNuxtApp()
+
 useHead({
-  title: "GCC School",
+  title: "Terms & Conditions | GCC School Website Use & Services",
   meta: [
     { name: "description", content: "Read the official terms and conditions for using the GCC School website, services, and academic programs. Stay informed about our guidelines and policies." },
     {
@@ -19,7 +21,7 @@ useHead({
     },
     {
       property: "og:title",
-      content: "Terms & Conditions | GCC School",
+      content: "Terms & Conditions | GCC School Website Use & Services",
     },
     {
       property: "og:description",
@@ -28,7 +30,7 @@ useHead({
     },
     {
       property: "og:url",
-      content: "https://www.gccschool.com/terms-conditions",
+      content: "https://gccschool.com/terms-conditions",
     },
     {
       property: "og:site_name",
@@ -37,7 +39,7 @@ useHead({
     {
       property: "og:image",
       content:
-        "https://storage.googleapis.com/gcc_static_files_backend/static/images/GCC_OG_IMAGE.png",
+        $asset('static/images/GCC_OG_IMAGE.png'),
     },
     {
       property: "og:locale",
@@ -51,7 +53,7 @@ useHead({
     },
     {
       name: "twitter:title",
-      content: "Terms & Conditions | GCC School",
+      content: "Terms & Conditions | GCC School Website Use & Services",
     },
     {
       name: "twitter:description",
@@ -61,14 +63,14 @@ useHead({
     {
       name: "twitter:image",
       content:
-        "https://storage.googleapis.com/gcc_static_files_backend/static/images/GCC_OG_IMAGE.png",
+        $asset('static/images/GCC_OG_IMAGE.png'),
     },
   ],
 
   link: [
     {
       rel: "canonical",
-      href: "https://www.gccschool.com/terms-conditions",
+      href: "https://gccschool.com/terms-conditions",
     },
   ]
 })

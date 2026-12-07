@@ -162,7 +162,10 @@
                                             </button>
                                             <p class="form-footer-text text-center mt-3 mb-0">
                                                 By submitting, you agree to our <NuxtLink to="/terms-conditions">Terms
-                                                </NuxtLink> and <NuxtLink to="/privacy-policy">Privacy Policy
+                                                </NuxtLink> , <NuxtLink to="/privacy-policy">Privacy Policy </NuxtLink>
+                                                and
+                                                <NuxtLink to="/refund-policy">
+                                                    Payment & Refund Policy
                                                 </NuxtLink>
                                             </p>
                                         </div>
@@ -240,7 +243,7 @@
                                             <video v-else controls autoplay controlsList="nodownload"
                                                 oncontextmenu="return false;" class="video-element w-100 h-100">
                                                 <source
-                                                    src="https://storage.googleapis.com/gcc_static_files_backend/static/videos/Nitis%20Sir%20Website%20Video._final_gcc.mp4"
+                                                    :src="$asset('static/videos/Nitis%20Sir%20Website%20Video._final_gcc.mp4')"
                                                     type="video/mp4">
                                                 Your browser does not support the video tag.
                                             </video>
@@ -1540,6 +1543,7 @@ export default defineComponent({
                             utm_source: utm_source.value,
                             utm_medium: utm_medium.value,
                             utm_campaign: utm_campaign.value,
+                            referrer: document.referrer || "",
                         }
                     });
                 } catch (err) {
@@ -1681,6 +1685,7 @@ export default defineComponent({
                     utm_source: utm_source.value,
                     utm_medium: utm_medium.value,
                     utm_campaign: utm_campaign.value,
+                    referrer: document.referrer || "",
                     university: form.university,
                     referred_code: form.referral_code
                 };

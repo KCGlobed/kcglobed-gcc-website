@@ -10,8 +10,10 @@
 </template>
 
 <script setup lang="ts">
+const { $asset } = useNuxtApp()
+
 useHead({
-  title: "Student Login | GCC School",
+  title: "Student Login | Access Your GCC School Account",
 
   meta: [
     {
@@ -27,7 +29,7 @@ useHead({
     },
     {
       property: "og:title",
-      content: "Student Login | GCC School",
+      content: "Student Login | Access Your GCC School Account",
     },
     {
       property: "og:description",
@@ -36,7 +38,7 @@ useHead({
     },
     {
       property: "og:url",
-      content: "https://www.gccschool.com/login",
+      content: "https://gccschool.com/login",
     },
     {
       property: "og:site_name",
@@ -45,7 +47,7 @@ useHead({
     {
       property: "og:image",
       content:
-        "https://storage.googleapis.com/gcc_static_files_backend/static/images/GCC_OG_IMAGE.png",
+        $asset('static/images/GCC_OG_IMAGE.png'),
     },
     {
       property: "og:locale",
@@ -59,7 +61,7 @@ useHead({
     },
     {
       name: "twitter:title",
-      content: "Student Login | GCC School",
+      content: "Student Login | Access Your GCC School Account",
     },
     {
       name: "twitter:description",
@@ -69,14 +71,14 @@ useHead({
     {
       name: "twitter:image",
       content:
-        "https://storage.googleapis.com/gcc_static_files_backend/static/images/GCC_OG_IMAGE.png",
+        $asset('static/images/GCC_OG_IMAGE.png'),
     },
   ],
 
   link: [
     {
       rel: "canonical",
-      href: "https://www.gccschool.com/login",
+      href: "https://gccschool.com/login",
     },
   ],
 });

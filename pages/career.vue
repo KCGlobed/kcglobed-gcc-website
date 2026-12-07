@@ -16,8 +16,10 @@
 // import { defineComponent } from "vue";
 
 // export default defineComponent({});
+const { $asset } = useNuxtApp()
+
 useHead({
-    title: "GCC School | Career",
+    title: "Careers at GCC School | Join Our Team",
     meta: [
         { name: "description", content: "Build a rewarding career with GCC School. Explore corporate job openings, faculty positions, and exciting growth opportunities within our educational community." },
           // Open Graph
@@ -36,7 +38,7 @@ useHead({
     },
     {
       property: "og:url",
-      content: "https://www.gccschool.com/career",
+      content: "https://gccschool.com/career",
     },
     {
       property: "og:site_name",
@@ -45,7 +47,7 @@ useHead({
     {
       property: "og:image",
       content:
-        "https://storage.googleapis.com/gcc_static_files_backend/static/images/GCC_OG_IMAGE.png",
+        $asset('static/images/GCC_OG_IMAGE.png'),
     },
     {
       property: "og:locale",
@@ -69,14 +71,14 @@ useHead({
     {
       name: "twitter:image",
       content:
-        "https://storage.googleapis.com/gcc_static_files_backend/static/images/GCC_OG_IMAGE.png",
+        $asset('static/images/GCC_OG_IMAGE.png'),
     },
   ],
 
   link: [
     {
       rel: "canonical",
-      href: "https://www.gccschool.com/career",
+      href: "https://gccschool.com/career",
     },
     ]
 })

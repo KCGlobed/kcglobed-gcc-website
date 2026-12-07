@@ -34,11 +34,11 @@
           <div class="video-box-wrapper">
             <div class="video-section shadow-lg">
               <div class="video-container">
-                <video ref="infoVideo" controls muted loop controlsList="nodownload" oncontextmenu="return false;"
+                <video ref="infoVideo" controls muted loop preload="none" controlsList="nodownload" oncontextmenu="return false;"
                   class="w-100 h-100" @play="isVideoPlaying = true" @pause="isVideoPlaying = false"
                   style="object-fit: cover; background: #0b0b1a;">
                   <source
-                    src="https://pub-9c0647755fb64a018ac13430cf4fc25f.r2.dev/media/images/Kamal%20Sir%20Video_1.mp4"
+                    :src="$asset('media/images/Kamal%20Sir%20Video_1.mp4')"
                     type="video/mp4">
                   Your browser does not support the video tag.
                 </video>
@@ -53,8 +53,8 @@
 
                 <!-- Thumbnail Mask (visible before play) -->
                 <img v-if="!isVideoPlaying"
-                  src="https://pub-9c0647755fb64a018ac13430cf4fc25f.r2.dev/media/images/kamal%20sir%20thnml%202.jpg"
-                  class="video-poster-img" @click="playVideo" alt="Thumbnail">
+                  :src="$asset('media/images/kamal%20sir%20thnml%202.jpg')"
+                  class="video-poster-img" @click="playVideo" alt="Play the GCC School introduction video" loading="lazy" decoding="async">
               </div>
             </div>
             <!-- Decorative shapes -->

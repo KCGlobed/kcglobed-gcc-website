@@ -3,7 +3,10 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "icons:subset": "node scripts/subset-tabler-icons.mjs",
+    "prebuild": "node scripts/subset-tabler-icons.mjs",
     "build": "nuxt build",
+    "predev": "node scripts/subset-tabler-icons.mjs",
     "dev": "nuxt dev",
     "start": "node dist/server/index.mjs",
     "generate": "nuxt generate",
@@ -20,6 +23,7 @@
     "nodemailer": "^8.0.1",
     "nuxt": "^3.11.2",
     "nuxt-swiper": "^1.2.2",
+    "pdf-lib": "^1.17.1",
     "pg": "^8.16.3",
     "preview": "^0.1.3",
     "razorpay": "^2.9.6",

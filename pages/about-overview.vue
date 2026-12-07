@@ -23,13 +23,14 @@
     <LayoutCopyRight />
   </div>
 </template>
-
 <script setup lang="ts">
 
+const { $asset } = useNuxtApp()
+
 useHead({
-  title: "GCC School | About US",
+  title: "About GCC School",
   meta: [
-    { name: "description", content: "Discover the vision, mission, and core values of GCC School. Learn how we are empowering the future workforce through excellence in professional education." },
+    { name: "description", content: "Learn about GCC School's vision, leadership and distinctive Get Hired First. Then Trained. model for connecting professional education with corporate opportunities." },
     // Open Graph
     {
       property: "og:type",
@@ -37,16 +38,16 @@ useHead({
     },
     {
       property: "og:title",
-      content: "About GCC School | Career-Focused Finance Education",
+      content: "About GCC School",
     },
     {
       property: "og:description",
       content:
-        "Learn about GCC School’s mission, industry-focused learning approach, expert faculty and career-driven finance education ecosystem.",
+        "Learn about GCC School's vision, leadership and distinctive Get Hired First. Then Trained. model for connecting professional education with corporate opportunities.",
     },
     {
       property: "og:url",
-      content: "https://www.gccschool.com/about-overview",
+      content: "https://gccschool.com/about-overview",
     },
     {
       property: "og:site_name",
@@ -55,7 +56,7 @@ useHead({
     {
       property: "og:image",
       content:
-        "https://storage.googleapis.com/gcc_static_files_backend/static/images/GCC_OG_IMAGE.png",
+        $asset('static/images/GCC_OG_IMAGE.png'),
     },
     {
       property: "og:image:width",
@@ -77,23 +78,23 @@ useHead({
     },
     {
       name: "twitter:title",
-      content: "About GCC School | Career-Focused Finance Education",
+      content: "About GCC School",
     },
     {
       name: "twitter:description",
       content:
-        "Learn about GCC School’s mission, industry-focused learning approach, expert faculty and career-driven finance education ecosystem.",
+        "Learn about GCC School's vision, leadership and distinctive Get Hired First. Then Trained. model for connecting professional education with corporate opportunities.",
     },
     {
       name: "twitter:image",
       content:
-        "https://storage.googleapis.com/gcc_static_files_backend/static/images/GCC_OG_IMAGE.png",
+        $asset('static/images/GCC_OG_IMAGE.png'),
     },
   ],
   link: [
     {
       rel: "canonical",
-      href: "https://www.gccschool.com/about-overview",
+      href: "https://gccschool.com/about-overview",
     },
   ]
 })

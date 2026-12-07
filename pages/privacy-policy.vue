@@ -9,8 +9,10 @@
 </template>
 
 <script setup lang="ts">
+const { $asset } = useNuxtApp()
+
 useHead({
-  title: "GCC School",
+  title: "Privacy Policy | How GCC School Protects Your Data",
   meta: [
     { name: "description", content: "Your privacy matters to us. Read the GCC School privacy policy to understand how we collect, protect, and securely manage your personal data and information." },
     // Open Graph
@@ -20,7 +22,7 @@ useHead({
     },
     {
       property: "og:title",
-      content: "Privacy Policy | GCC School",
+      content: "Privacy Policy | How GCC School Protects Your Data",
     },
     {
       property: "og:description",
@@ -29,7 +31,7 @@ useHead({
     },
     {
       property: "og:url",
-      content: "https://www.gccschool.com/privacy-policy",
+      content: "https://gccschool.com/privacy-policy",
     },
     {
       property: "og:site_name",
@@ -38,7 +40,7 @@ useHead({
     {
       property: "og:image",
       content:
-        "https://storage.googleapis.com/gcc_static_files_backend/static/images/GCC_OG_IMAGE.png",
+        $asset('static/images/GCC_OG_IMAGE.png'),
     },
     {
       property: "og:locale",
@@ -52,7 +54,7 @@ useHead({
     },
     {
       name: "twitter:title",
-      content: "Privacy Policy | GCC School",
+      content: "Privacy Policy | How GCC School Protects Your Data",
     },
     {
       name: "twitter:description",
@@ -62,14 +64,14 @@ useHead({
     {
       name: "twitter:image",
       content:
-        "https://storage.googleapis.com/gcc_static_files_backend/static/images/GCC_OG_IMAGE.png",
+        $asset('static/images/GCC_OG_IMAGE.png'),
     },
   ],
 
   link: [
     {
       rel: "canonical",
-      href: "https://www.gccschool.com/privacy-policy",
+      href: "https://gccschool.com/privacy-policy",
     },
   ]
 })

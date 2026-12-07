@@ -53,26 +53,28 @@ import HomeOneResourcesAndNews from '~/components/HomeOne/ResourcesAndNews.vue';
 import EligibilityCriteria from '~/components/Common/EligibilityCriteria.vue';
 import FloorMap from '~/components/Common/FloorMap.vue';
 
+const { $asset } = useNuxtApp()
+
 useHead({
-  title: "GCC School: Get Hired First, Then Trained",
+  title: "GCC School | Accounting & Finance Careers for Graduates",
   meta: [
-    { name: 'description', content: 'GCC school redefines career education with a hire-first model, industry immersion, and credentials designed to shape learners into accounting professionals.' },
+    { name: 'description', content: "GCC School prepares commerce graduates for global accounting and finance careers through AI-enabled programs in International Accounting, US Accounting and US Taxation." },
     {
       property: "og:type",
       content: "website",
     },
     {
       property: "og:title",
-      content: "GCC School: Get Hired First, Then Trained",
+      content: "GCC School | Accounting & Finance Careers for Graduates",
     },
     {
       property: "og:description",
       content:
-        "Industry-focused finance and accounting education programs designed to build successful global careers in CA, CPA and finance.",
+        "GCC School prepares commerce graduates for global accounting and finance careers through AI-enabled programs in International Accounting, US Accounting and US Taxation.",
     },
     {
       property: "og:url",
-      content: "https://www.gccschool.com/",
+      content: "https://gccschool.com/",
     },
     {
       property: "og:site_name",
@@ -80,7 +82,7 @@ useHead({
     },
     {
       property: "og:image",
-      content: "https://storage.googleapis.com/gcc_static_files_backend/static/images/GCC_OG_IMAGE.png",
+      content: $asset('static/images/GCC_OG_IMAGE.png'),
     },
     {
       property: "og:image:width",
@@ -102,24 +104,24 @@ useHead({
     },
     {
       name: "twitter:title",
-      content: "GCC School: Get Hired First, Then Trained",
+      content: "GCC School | Accounting & Finance Careers for Graduates",
     },
     {
       name: "twitter:description",
       content:
-        "Industry-focused finance and accounting education programs designed to build successful global careers in CA, CPA and finance.",
+        "GCC School prepares commerce graduates for global accounting and finance careers through AI-enabled programs in International Accounting, US Accounting and US Taxation.",
     },
     {
       name: "twitter:image",
-      content: "https://storage.googleapis.com/gcc_static_files_backend/static/images/GCC_OG_IMAGE.png",
+      content: $asset('static/images/GCC_OG_IMAGE.png'),
     },
   ],
   link: [
     {
       rel: "canonical",
-      href: "https://www.gccschool.com/",
+      href: "https://gccschool.com/",
     },
   ],
+  
 })
-
 </script>

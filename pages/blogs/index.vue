@@ -123,8 +123,10 @@ import { ref, computed, watch } from "vue";
 import BlogSearchBanner from "~/components/Blog/BlogSearchBanner.vue";
 import BlogCard from "~/components/Blog/BlogCard.vue";
 
+const { $asset } = useNuxtApp()
+
 useHead({
-  title: "GCC School",
+  title: "Finance & Career Blogs | GCC School",
   meta: [
     { name: "description", content: "Stay updated with the GCC School blog. Read expert insights, career guidance, educational trends, and professional tips for accounting and finance students." },
 
@@ -144,7 +146,7 @@ useHead({
     },
     {
       property: "og:url",
-      content: "https://www.gccschool.com/blogs",
+      content: "https://gccschool.com/blogs",
     },
     {
       property: "og:site_name",
@@ -153,7 +155,7 @@ useHead({
     {
       property: "og:image",
       content:
-        "https://storage.googleapis.com/gcc_static_files_backend/static/images/GCC_OG_IMAGE.png",
+        $asset('static/images/GCC_OG_IMAGE.png'),
     },
     {
       property: "og:locale",
@@ -177,14 +179,14 @@ useHead({
     {
       name: "twitter:image",
       content:
-        "https://storage.googleapis.com/gcc_static_files_backend/static/images/GCC_OG_IMAGE.png",
+        $asset('static/images/GCC_OG_IMAGE.png'),
     },
   ],
 
   link: [
     {
       rel: "canonical",
-      href: "https://www.gccschool.com/blogs",
+      href: "https://gccschool.com/blogs",
     },
   ]
 })
@@ -243,8 +245,13 @@ const { data: blogsData, pending, error, refresh } = useFetch(`${apiBase}/api/bl
       console.log(data.length,'-----data')
     // Extract total results from the pagination object provided by the backend
     const total = res.pagination?.total_results || res.count || res.total || data.length;
-    
-    return { data, total };
+
+    // Keep only what BlogCard renders; full blog content was ~318 KB of page payload
+    const cards = data.map(({ id, slug, title, featuredImage, categories, published_at }) => ({
+      id, slug, title, featuredImage, categories, published_at,
+    }));
+
+    return { data: cards, total };
   }
 });
 

@@ -6,9 +6,9 @@
                     <div class="contact-content mb-5 text-center">
                         <div class="section-title">
                             <span class="sub-title">Join Us</span>
-                            <h2 class="heading reveal3">
+                            <h1 class="heading reveal3">
                                 Become a Campus CEO
-                            </h2>
+                            </h1>
                             <p class="reveal3">
                                 Lead the change on your campus. Connect your peers with career opportunities and build
                                 your leadership skills. Apply now to become a Campus CEO (Student).
@@ -490,7 +490,8 @@ export default defineComponent({
                     inspiration: this.form.inspiration,
                     promotion_channels: this.form.promotionChannels,
                     student_reach: "",
-                    consent: this.form.consent
+                    consent: this.form.consent,
+                    referrer: document.referrer || ""
                 };
 
                 try {

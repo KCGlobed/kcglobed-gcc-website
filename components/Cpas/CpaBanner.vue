@@ -1,5 +1,6 @@
 <template>
     <div class="hero-warp">
+        <h1 class="visually-hidden">US CPA Accounting Program (AEUAP)</h1>
         <Swiper :loop="banners.length > 1" :effect="'fade'" :speed="2000" :pagination="{
             el: '.swiper-pagination2',
             clickable: true,
@@ -13,7 +14,7 @@
                             <div class="col-lg-6 col-md-12 mb-4 mb-lg-0">
                                 <div class="program-hero-card h-100">
                                     <div class="card-header">
-                                        <h2>Apply Now</h2>
+                                        <h2>Download Dossier</h2>
                                         <!-- <p>Enter your details to receive the brochure instantly</p> -->
                                     </div>
 
@@ -125,11 +126,14 @@
                                                 :disabled="isSubmitting">
                                                 <span v-if="isSubmitting"
                                                     class="spinner-border spinner-border-sm me-2"></span>
-                                                {{ isSubmitting ? 'Processing...' : 'Register' }}
+                                                {{ isSubmitting ? 'Processing...' : 'Download Dossier' }}
                                             </button>
                                             <p class="form-footer-text text-center mt-3 mb-0">
                                                 By submitting, you agree to our <NuxtLink to="/terms-conditions">Terms
-                                                </NuxtLink> and <NuxtLink to="/privacy-policy">Privacy Policy
+                                                </NuxtLink> , <NuxtLink to="/privacy-policy">Privacy Policy</NuxtLink>
+                                                and
+                                                <NuxtLink to="/refund-policy">
+                                                    Payment & Refund Policy
                                                 </NuxtLink>
                                             </p>
                                         </div>
@@ -142,13 +146,12 @@
                                             {{ notification.message }}
                                         </div>
 
-
                                     </form>
                                 </div>
                             </div>
-                            <a href="https://pub-1c3aa4d882c24d66ac8e49a3fe6fbb71.r2.dev/static/files/CPA-STUDENT-DOSSIER.pdf" target="_blank" rel="noopener noreferrer" class="col-lg-6 col-md-12 banner">
+                            <div class="col-lg-6 col-md-12 banner">
                                 <img :src="HeroBanner" alt="hero-image" style="width: 80%;">
-                            </a>
+                            </div>
                         </div>
 
                     </div>
@@ -217,6 +220,7 @@
         </Transition>
     </Teleport> -->
 </template>
+
 
 <style scoped>
 /* Hero Section Styling */
@@ -1069,6 +1073,7 @@ export default defineComponent({
         OtpVerification
     },
     setup() {
+        const { $asset } = useNuxtApp();
         const isSubmitting = ref(false);
         const formId = ref<number | null>(null);
         const notification = reactive({ type: '', message: '' });
@@ -1087,28 +1092,28 @@ export default defineComponent({
 
         const nameInput = ref<HTMLInputElement | null>(null);
 
-        const focusInput = (event?: Event) => {
-            if (event?.currentTarget) {
-                const container = (event.currentTarget as HTMLElement).closest('.hero-slider-warp');
-                const input = container?.querySelector('#fullName') as HTMLInputElement | null;
-                if (input) {
-                    input.focus();
-                    return;
-                }
-            }
-            if (Array.isArray(nameInput.value)) {
-                (nameInput.value[0] as HTMLInputElement | null)?.focus();
-            } else {
-                nameInput.value?.focus();
-            }
-        };
+        // const focusInput = (event?: Event) => {
+        //     if (event?.currentTarget) {
+        //         const container = (event.currentTarget as HTMLElement).closest('.hero-slider-warp');
+        //         const input = container?.querySelector('#fullName') as HTMLInputElement | null;
+        //         if (input) {
+        //             input.focus();
+        //             return;
+        //         }
+        //     }
+        //     if (Array.isArray(nameInput.value)) {
+        //         (nameInput.value[0] as HTMLInputElement | null)?.focus();
+        //     } else {
+        //         nameInput.value?.focus();
+        //     }
+        // };
 
-        const showAlert = (title: string, message: string, type: 'error' | 'success' = 'error') => {
-            alertPopup.title = title;
-            alertPopup.message = message;
-            alertPopup.type = type;
-            alertPopup.show = true;
-        };
+        // const showAlert = (title: string, message: string, type: 'error' | 'success' = 'error') => {
+        //     alertPopup.title = title;
+        //     alertPopup.message = message;
+        //     alertPopup.type = type;
+        //     alertPopup.show = true;
+        // };
 
         const showCelebrationPopup = ref(false);
 
@@ -1187,9 +1192,9 @@ export default defineComponent({
                 image: image1,
                 heading: "World's 1st School Backed  by Industry, Built on Execution",
                 description: "At GCC School, students don't wait for placements. They start with them. Learning is structured around real roles, real work, and real responsibility because capability is built on execution.",
-                btnText: "Apply Now",
+                btnText: "Download Dossier",
                 btnLink: "/about-overview",
-                btnTextTwo: "Apply Now",
+                btnTextTwo: "Download Dossier",
                 btnLinkTwo: gccPdf,
                 updateTitle: "View all latest news updates of Tuva",
                 updateLink: "/blog",
@@ -1231,7 +1236,34 @@ export default defineComponent({
             }
         };
 
+        const downloadFile = async (fileUrl: string, fileName: string = 'CPA-STUDENT-DOSSIER.pdf') => {
+            try {
+                const downloadUrl = `/api/download?url=${encodeURIComponent(fileUrl)}&filename=${encodeURIComponent(fileName)}`;
+                const response = await fetch(downloadUrl);
+                if (!response.ok) throw new Error('Download failed');
+                const blob = await response.blob();
+                const blobUrl = window.URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = blobUrl;
+                link.setAttribute('download', fileName);
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                setTimeout(() => window.URL.revokeObjectURL(blobUrl), 1500);
+            } catch (err) {
+                console.error('Direct download error, fallback to anchor:', err);
+                const link = document.createElement('a');
+                link.href = `/api/download?url=${encodeURIComponent(fileUrl)}&filename=${encodeURIComponent(fileName)}`;
+                link.setAttribute('download', fileName);
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            }
+        };
 
+        const handleDownload = () => {
+            downloadFile($asset('static/files/CPA-STUDENT-DOSSIER.pdf'), "CPA-STUDENT-DOSSIER.pdf");
+        };
 
         const onStateChange = () => {
             form.city = "";
@@ -1321,16 +1353,6 @@ export default defineComponent({
                 errors.university = 'University is required';
                 isValid = false;
             }
-            /*
-            if (!otpVerified.value) {
-                if (!otpSent.value) {
-                    errors.mobile = 'Please click "Verify" to receive an OTP';
-                }
-                isValid = false;
-            }
-            */
-
-
             return isValid && Object.values(errors).every(error => error === "");
         };
 
@@ -1356,6 +1378,7 @@ export default defineComponent({
                     utm_source: utm_source.value,
                     utm_medium: utm_medium.value,
                     utm_campaign: utm_campaign.value,
+                    referrer: document.referrer || "",
                     university: form.university
                 };
 
@@ -1365,6 +1388,12 @@ export default defineComponent({
                 });
 
                 if (response.success) {
+                    const fileUrl = response.data?.url || $asset('static/files/CPA-STUDENT-DOSSIER.pdf');
+                    formId.value = response.data?.id;
+                    const rawFileName = fileUrl.split('/').pop() || 'CPA-STUDENT-DOSSIER.pdf';
+                    const fileName = rawFileName.split('?')[0] || 'CPA-STUDENT-DOSSIER.pdf';
+
+                    await downloadFile(fileUrl, fileName);
                     showNotification('success', 'Registered successfully!');
                 } else {
                     showNotification('error', response.message || "Something went wrong. Please try again.");
@@ -1382,7 +1411,7 @@ export default defineComponent({
         return {
             HeroBanner,
             nameInput,
-            focusInput,
+            handleDownload,
             form,
             formId,
             errors,
