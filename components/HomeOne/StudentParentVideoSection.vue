@@ -62,7 +62,7 @@
         <div class="section-head">
           <!-- <span class="tag tag-accent">Student Success Stories</span> -->
           <h2 class="section-title" id="students-video-h2">Hear It Directly <span class="primary">from Our Students</span></h2>
-          <p class="section-lead">From facing corporate interviews to receiving their conditional pre-placement offers, GCC School students share their personal experiences, defining moments and what this opportunity means for their future.</p>
+          <p class="section-lead">From facing corporate interviews to receiving their pre-placement offers, GCC School students share their personal experiences, defining moments and what this opportunity means for their future.</p>
         </div>
 
         <div class="video-carousel-container">
