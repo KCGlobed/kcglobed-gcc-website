@@ -3,6 +3,8 @@
     <LayoutTopHeader />
     <LayoutMainNavbar />
     <HomeOneMainBanner />
+    <!-- Christmas theme on the hero, 10-26 Dec (dates in utils/constants.ts) -->
+    <HomeOneChristmasTheme />
     <HomeOneCompanyBar />
     <HomeOneInformationForInternationalStudents />
     <HomeGovtProgram />

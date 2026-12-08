@@ -7,7 +7,7 @@
           <span class="section-tag">THREE PROGRAMS. CHOOSE YOUR DIRECTION.</span>
           <h2 class="section-title mt-2">Explore Programs Designed for Global Finance Careers</h2>
           <p class="section-desc mt-2">
-            Our specialised programs reflect the breadth of opportunities within global finance, offering focused pathways for aspiring professionals to pursue careers in international accounting and taxation.
+Our specialised programs reflect the breadth of opportunities within global finance, offering focused pathways for aspiring professionals to pursue careers in international accounting and taxation.
           </p>
         </div>
 
