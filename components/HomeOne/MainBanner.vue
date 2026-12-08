@@ -26,7 +26,7 @@
                   GCC School is shaping the future of global finance talent through its unique “Get Hired First. Then Trained.” model, making corporate careers more accessible through global qualifications and industry-led training.
                 </p>
 
-                <div class="d-flex gap-3 flex-wrap mt-4 justify-content-lg-start justify-content-center">
+                <div class="hero-cta d-flex gap-3 flex-wrap mt-4 justify-content-lg-start justify-content-center">
                   <button class="btn btn-apply px-4 py-3" data-bs-toggle="modal" data-bs-target="#applyNowModal">
                     Apply Now
                   </button>
@@ -316,6 +316,11 @@
 
   .main-hero-row {
     margin-top: 0 !important;
+  }
+
+  /* more space above the Apply Now button on phones (mt-4 is 24px) */
+  .hero-cta {
+    margin-top: 44px !important;
   }
 
   .heading {
