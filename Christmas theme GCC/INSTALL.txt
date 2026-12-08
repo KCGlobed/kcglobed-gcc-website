@@ -1,0 +1,47 @@
+CHRISTMAS THEME - INSTALL AND REMOVE
+====================================
+Adds falling snow, a snowy lit Christmas tree, Santa's sleigh flying across the top of your
+homepage hero, and swaps in your Santa-hat logo. It does not change your site's layout, design,
+content or links: every layer lets clicks pass through, and your normal logo stays in the page
+(just hidden under the Christmas one). No other files, images or libraries are needed:
+the Christmas logo is built into the code.
+
+Pick ONE of the two ways below.
+
+OPTION A - one paste (easiest)
+  1. Open christmas-snippet.html in a text editor and copy all of it.
+  2. Paste it just before </body> on your homepage (or in a site-wide footer box if you
+     want the Christmas logo on every page; snow, tree and sleigh only fill the first screen).
+  Remove after the season: delete that block (from CHRISTMAS OVERLAY START to END).
+
+OPTION B - two files
+  1. Upload christmas-theme.css and christmas-theme.js to your site, e.g. into /assets/.
+  2. In your homepage <head> add:
+       <link rel="stylesheet" href="/assets/christmas-theme.css">
+  3. Just before </body> add:
+       <script src="/assets/christmas-theme.js"></script>
+  Remove after the season: delete those two lines (and the two files).
+
+WordPress / Elementor / site builders: use Option A in a "Custom HTML" / footer-code box.
+
+If you added the older version (the one that loaded files from a /xmas/ folder with Lottie),
+remove it first. The /xmas/ folder is no longer needed.
+
+CHRISTMAS LOGO
+  The code finds your header logo on its own (it looks for common logo classes and any
+  image with "logo" in its file name). If the Santa-hat logo does not appear:
+    - find your logo's selector (right-click the logo > Inspect, e.g. ".navbar-brand img")
+    - in the script, set  var LOGO_SELECTOR = '.navbar-brand img';
+  christmas-logo.png is included in case you also want it elsewhere (social posts, emails).
+  You do not need to upload it for the theme to work.
+
+WHERE THINGS SHOW
+  Desktop and tablet (768px wide and up): snow, tree, sleigh and Christmas logo.
+  Phones: snow and Christmas logo, so nothing covers your text.
+  Visitors with "reduce motion" on: Christmas logo and a still tree only.
+
+ADJUSTING (in christmas-theme.css, or in the <style> part of the snippet)
+  Tree position/size:  #xmas-tree{left:39.7%; top:calc(100vh - 470px); width:200px}
+  Sleigh height:       #xmas-sleigh{top:100px}   (distance from top of page)
+  Sleigh speed:        animation:xs-fly 26s      (smaller = more frequent)
+  Snow amount:         in the script, W * H / 4500 (bigger number = fewer flakes)
