@@ -5,8 +5,7 @@
 
 <script setup lang="ts">
 // Christmas theme for the home page hero. Runs only between christmasThemeStart and
-// christmasThemeEnd (utils/constants.ts), or when the page is opened with ?christmas=preview
-// (except on gccschool.com).
+// christmasThemeEnd (utils/constants.ts), both days included.
 // The theme files live in public/christmas/ and are downloaded only while the theme is on.
 import { christmasThemeStart, christmasThemeEnd } from "~/utils/constants";
 
@@ -19,12 +18,7 @@ function todayInIndia() {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(new Date());
 }
 
-// ?christmas=preview is for checking the theme before its dates. It is ignored on the live site.
-const PRODUCTION_HOSTS = ["gccschool.com", "www.gccschool.com"];
-
 function isThemeOn() {
-  const previewAllowed = !PRODUCTION_HOSTS.includes(window.location.hostname);
-  if (previewAllowed && new URLSearchParams(window.location.search).get("christmas") === "preview") return true;
   const today = todayInIndia();
   return today >= christmasThemeStart && today <= christmasThemeEnd;
 }
