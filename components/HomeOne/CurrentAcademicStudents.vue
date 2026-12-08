@@ -628,7 +628,7 @@ tr:last-child .gcc-cell {
   font-size: 36px;
   font-weight: 700;
   color: #130922;
-  text-transform: uppercase;
+  /* text-transform: uppercase; */
   letter-spacing: 0.02em;
   margin-bottom: 0;
 }
