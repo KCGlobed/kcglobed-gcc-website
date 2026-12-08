@@ -248,3 +248,9 @@ export const blockedDates = [
     "2026-03-14",
     "2026-03-15"
 ]
+
+// Christmas theme on the home page hero (snow, tree, Santa's sleigh, Santa-hat logo).
+// Shown from the start date to the end date, both days included, by India time (IST).
+// To preview it outside these dates, open the home page with ?christmas=preview
+export const christmasThemeStart = "2026-12-10";
+export const christmasThemeEnd = "2026-12-26";

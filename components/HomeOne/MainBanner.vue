@@ -79,7 +79,7 @@
               <div class="col stats-col">
                 <div class="stat-box">
                   <div class="stat-number">$105B</div>
-                  <div class="stat-label">sector expected by 2030</div>
+                  <div class="stat-label">Sector expected by 2030</div>
                 </div>
               </div>
               <div class="col stats-col">
