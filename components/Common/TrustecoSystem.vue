@@ -4,7 +4,7 @@
             <div class="row">
                 <div class="header-v2 mb-3">
                     <div>
-                        <h2 class="title">Trusted Eco System</h2>
+                        <h2 class="title">Trusted Ecosystem</h2>
                     </div>
                 </div>
                 <div class="organistion-grid">
