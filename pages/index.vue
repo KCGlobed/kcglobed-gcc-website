@@ -35,7 +35,7 @@
     <CommonFaqSection />
     <!-- <CommonCampus /> -->
     <LayoutMainFooter
-      cta-eyebrow="YOUR NEXT CHAPTER STARTS HERE"
+      cta-eyebrow="Your Next Chapter Starts Here"
       cta-title="The Next Chapter of Your Professional Journey Starts Here."
       cta-subtitle="Take the next step towards a career shaped by industry expectations, professional expertise and opportunities in the evolving world of global finance." />
     <LayoutCopyRight />
