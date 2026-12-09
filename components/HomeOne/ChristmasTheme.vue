@@ -24,12 +24,11 @@ function isThemeOn() {
 }
 
 // The theme puts the tree at a fixed spot (left: 39.7%), which lands on the hero's stats cards.
-// Instead it stands at the right edge of the "120 Seats Only" card (the last stats card), its left
-// half over the card, with its base TREE_BASE_BELOW_CARD px below the card (near the top of the
-// next section). (The theme's CSS hides the tree below 768px wide.)
-// The tree's width follows the card's (170px on a 229px desktop card) and it is centred on the
-// card's right edge. Its snow base rests on the top edge of the purple "Customized for GCCs"
-// card below the hero (.company-card, HomeOne/CompanyBar.vue).
+// Desktop and tablet: it stands at the right edge of the "120 Seats Only" card (the last stats
+// card), centred on that edge, its width following the card's (170px on a 229px desktop card).
+// Its snow base rests on the top edge of the purple "Customized for GCCs" card below the hero
+// (.company-card, HomeOne/CompanyBar.vue).
+// Phones: no tree (hidden in public/christmas/christmas-theme.css).
 const TREE_WIDTH_MAX = 170; // px; the tree artwork is 200 x 420
 const TREE_BASE_BELOW_CARD = 70; // px; used only if .company-card is not on the page
 // In the artwork the snow base is an ellipse centred at y 404 (bottom at 417) of 420.
@@ -37,18 +36,29 @@ const TREE_BASE_BELOW_CARD = 70; // px; used only if .company-card is not on the
 const TREE_GROUND_Y = 410 / 420;
 let statsObserver: ResizeObserver | null = null;
 
-function placeTree() {
-  const tree = document.getElementById("xmas-tree");
-  const cards = document.querySelectorAll<HTMLElement>(".stats-row .stat-box");
-  const seatsCard = cards[cards.length - 1]?.getBoundingClientRect();
-  if (!tree || !seatsCard) return;
-  const width = Math.min(TREE_WIDTH_MAX, seatsCard.width * 0.74);
+function standTree(tree: HTMLElement, width: number, centerX: number, groundY: number) {
   const height = (width * 420) / 200;
   tree.style.width = `${width}px`;
-  tree.style.left = `${seatsCard.right + window.scrollX - width / 2}px`;
-  const ground = document.querySelector(".company-card")?.getBoundingClientRect();
-  const groundY = ground ? ground.top : seatsCard.bottom + TREE_BASE_BELOW_CARD;
+  tree.style.left = `${centerX + window.scrollX - width / 2}px`;
   tree.style.top = `${groundY + window.scrollY - height * TREE_GROUND_Y}px`;
+}
+
+function placeTree() {
+  const tree = document.getElementById("xmas-tree");
+  if (!tree) return;
+
+  if (window.innerWidth < 768) return; // no tree on phones
+
+  const cards = document.querySelectorAll<HTMLElement>(".stats-row .stat-box");
+  const seatsCard = cards[cards.length - 1]?.getBoundingClientRect();
+  if (!seatsCard) return;
+  const ground = document.querySelector(".company-card")?.getBoundingClientRect();
+  standTree(
+    tree,
+    Math.min(TREE_WIDTH_MAX, seatsCard.width * 0.74),
+    seatsCard.right,
+    ground ? ground.top : seatsCard.bottom + TREE_BASE_BELOW_CARD,
+  );
 }
 
 onMounted(() => {
