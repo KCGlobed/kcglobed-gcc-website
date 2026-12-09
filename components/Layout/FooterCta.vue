@@ -2,25 +2,24 @@
   <!-- Lead CTA banner shown at the top of the footer ("Your next chapter starts here") -->
   <div class="footer-cta-banner ptb-80 text-center">
     <div class="container">
-      <span class="eyebrow gold-text">{{ ctaEyebrow || '60 SEATS · ONE EXAM · SEP 2026' }}</span>
       <h2 class="cta-heading text-white mt-2 mb-3">
-        <template v-if="ctaTitle">{{ ctaTitle }}</template>
-        <template v-else>Your US Taxation Career<br class="d-none d-md-block" /> Starts With One Step.</template>
+        <template v-if="ctaTitle">{{ ctaEyebrow }}</template>
+        <!-- <template v-else>Your US Taxation Career<br class="d-none d-md-block" /> Starts With One Step.</template> -->
       </h2>
       <p class="cta-subtitle mb-4">{{ ctaSubtitle || 'Whether you are ready to apply or still weighing your options, the next move is simple.' }}</p>
 
       <div class="d-flex justify-content-center align-items-center gap-3 flex-wrap">
         <NuxtLink to="/nfet-exam" class="btn btn-nfet-apply">
-          Apply For NFET <i class="ti ti-arrow-right ms-1"></i>
+          Apply Now <i class="ti ti-arrow-right ms-1"></i>
         </NuxtLink>
         <!-- <button class="btn btn-parent-consult">
           Talk To A Counsellor
         </button> -->
       </div>
 
-      <div class="mt-4">
+      <!-- <div class="mt-4">
         <a href="#" class="prospectus-link">Download the Prospectus</a>
-      </div>
+      </div> -->
     </div>
   </div>
 </template>
@@ -38,7 +37,7 @@ defineProps({
 .footer-cta-banner {
   background-color: #2A133F;
   color: rgba(255, 255, 255, 0.65);
-  padding: 80px 0 60px 0;
+  padding: 40px 0 60px 0;
 }
 
 .eyebrow {
