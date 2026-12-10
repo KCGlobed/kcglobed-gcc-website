@@ -2123,6 +2123,10 @@ export default defineComponent({
     color: #4a4a68;
 }
 
+:deep(.otp-container .form-label) {
+    color: #4a4a68;
+}
+
 @media (max-width: 576px) {
     .modal-content {
         border-radius: 20px;

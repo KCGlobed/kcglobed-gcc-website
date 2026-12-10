@@ -48,7 +48,6 @@
                                                     v-model:sent="otpSent"
                                                     :show-otp="false"
                                                     label="Mobile Number*"
-                                                    placeholder="Enter mobile number"
                                                     :error="errors.mobile"
                                                     @error-clear="errors.mobile = ''"
                                                 />
