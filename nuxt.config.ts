@@ -162,11 +162,13 @@ export default defineNuxtConfig({
     // cpaPdfUrl: process.env.NUXT_PUBLIC_CPA_PDF_URL || process.env.CPA_PDF_URL || 'https://pub-036d749647594301a3092e501d1d3b5f.r2.dev/static/files/CPA-STUDENT-BROCHURE.pdf',
     // eaPdfUrl: process.env.NUXT_PUBLIC_EA_PDF_URL || process.env.EA_PDF_URL || 'https://pub-036d749647594301a3092e501d1d3b5f.r2.dev/static/files/GCC%20SCHOOL%20Dossier.pdf',
 
-    // ── SMS (WebInfosys) ──────────────────────────────────────────────────────
-    smsApiKey: '',
+    // ── SMS (BhashSMS, server/utils/sms.ts) ──────────────────────────────────
+    // Set by NUXT_SMS_USER, NUXT_SMS_PASS, NUXT_SMS_SENDER_ID, NUXT_SMS_PRIORITY, NUXT_SMS_TYPE
+    smsUser: '',
+    smsPass: '',
     smsSenderId: '',
-    smsEntityId: '',
-    smsTemplateId: '',
+    smsPriority: 'ndnd',
+    smsType: 'normal',
 
     public: {
       paymentGateway: process.env.PAYMENT_GATEWAY || 'CASHFREE',
