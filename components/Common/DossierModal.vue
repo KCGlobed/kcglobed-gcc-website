@@ -23,16 +23,25 @@
                 </div>
 
                 <div class="col-md-6 mb-2">
-                    <label class="form-label fw-bold small">Phone Number*</label>
-                    <input v-model="form.phone" type="tel" class="form-control custom-input"
-                        placeholder="Enter your phone number">
-                    <small class="text-danger" v-if="errors.phone">{{ errors.phone }}</small>
+                    <OtpVerification v-if="mode === 'apply'"
+                        v-model="form.phone"
+                        v-model:verified="otpVerified"
+                        v-model:sent="otpSent"
+                        :show-otp="false"
+                        :error="errors.phone"
+                        @error-clear="errors.phone = ''"
+                    />
+                    <template v-else>
+                        <label class="form-label fw-bold small">Phone Number*</label>
+                        <input v-model="form.phone" type="tel" class="form-control custom-input"
+                            placeholder="Enter your phone number">
+                        <small class="text-danger" v-if="errors.phone">{{ errors.phone }}</small>
+                    </template>
                 </div>
             </div>
 
-            <!-- OTP verification input commented out -->
-            <!--
-            <div v-if="otpSent && !otpVerified" class="mb-2">
+            <!-- OTP input (Apply Now only) -->
+            <div v-if="mode === 'apply' && otpSent && !otpVerified" class="mb-2">
                 <OtpVerification 
                     v-model="form.phone"
                     v-model:verified="otpVerified"
@@ -41,7 +50,6 @@
                     @error-clear="errors.phone = ''"
                 />
             </div>
-            -->
 
             <div class="row">
                 <div class="col-md-6 mb-2">
@@ -276,16 +284,25 @@
                             </div>
 
                             <div class="col-md-6 mb-2">
-                                <label class="form-label fw-bold small">Phone Number*</label>
-                                <input v-model="form.phone" type="tel" class="form-control custom-input"
-                                    placeholder="Enter your phone number">
-                                <small class="text-danger" v-if="errors.phone">{{ errors.phone }}</small>
+                                <OtpVerification v-if="mode === 'apply'"
+                                    v-model="form.phone"
+                                    v-model:verified="otpVerified"
+                                    v-model:sent="otpSent"
+                                    :show-otp="false"
+                                    :error="errors.phone"
+                                    @error-clear="errors.phone = ''"
+                                />
+                                <template v-else>
+                                    <label class="form-label fw-bold small">Phone Number*</label>
+                                    <input v-model="form.phone" type="tel" class="form-control custom-input"
+                                        placeholder="Enter your phone number">
+                                    <small class="text-danger" v-if="errors.phone">{{ errors.phone }}</small>
+                                </template>
                             </div>
                         </div>
 
-                        <!-- OTP verification input commented out -->
-                        <!--
-                        <div v-if="otpSent && !otpVerified" class="mb-2">
+                        <!-- OTP input (Apply Now only) -->
+                        <div v-if="mode === 'apply' && otpSent && !otpVerified" class="mb-2">
                             <OtpVerification 
                                 v-model="form.phone"
                                 v-model:verified="otpVerified"
@@ -294,7 +311,6 @@
                                 @error-clear="errors.phone = ''"
                             />
                         </div>
-                        -->
 
                         <div class="row">
                             <div class="col-md-6 mb-2">
@@ -994,14 +1010,12 @@ export default defineComponent({
             //     errors.reffered_by = 'Referred By is required';
             //     isValid = false;
             // }
-            /*
-            if (!otpVerified.value) {
-                if (!otpSent.value) {
-                    errors.phone = 'Please click "Verify" to receive an OTP';
-                }
+            if (props.mode === 'apply' && !errors.phone && !otpVerified.value) {
+                errors.phone = otpSent.value
+                    ? 'Please enter the OTP sent to your phone'
+                    : 'Please click "Send OTP" to receive an OTP';
                 isValid = false;
             }
-            */
             if ((props.mode === 'apply' || isDownloaded.value) && !form.isCommerceGraduate) {
                 errors.isCommerceGraduate = 'You must agree to the Terms and Privacy Policy';
                 isValid = false;

@@ -22,10 +22,10 @@
           @click="handleSend"
         >
           <span v-if="isSending" class="spinner-border spinner-border-sm"></span>
-          <span v-else>{{ otpSent ? (timer > 0 ? `Resend in ${timer}s` : 'Resend') : 'Verify' }}</span>
+          <span v-else>{{ otpSent ? (timer > 0 ? `Resend in ${timer}s` : 'Resend') : 'Send OTP' }}</span>
         </button>
       </div>
-      <small class="text-danger" v-if="error">{{ error }}</small>
+      <small class="text-danger" v-if="error || sendError">{{ error || sendError }}</small>
     </div>
 
     <!-- OTP Input Field -->
@@ -76,6 +76,7 @@ const isSending = ref(false);
 const isVerifying = ref(false);
 const userOtp = ref('');
 const otpError = ref('');
+const sendError = ref('');
 const timer = ref(0);
 let timerInterval: any = null;
 
@@ -93,11 +94,14 @@ const isValidMobile = (phone: string) => /^[6-9]\d{9}$/.test(phone);
 const handleSend = async () => {
   if (!props.modelValue || !isValidMobile(props.modelValue)) {
     emit('update:verified', false);
-    return; // Parent should handle validation error message
+    sendError.value = 'Please enter a valid 10-digit mobile number';
+    return;
   }
   
   isSending.value = true;
   otpError.value = '';
+  sendError.value = '';
+  emit('error-clear');
   try {
     const res: any = await $fetch('/api/otp/send', {
       method: 'POST',
@@ -110,7 +114,7 @@ const handleSend = async () => {
       emit('otp-sent');
     }
   } catch (err: any) {
-    otpError.value = err.data?.statusMessage || 'Failed to send OTP';
+    sendError.value = err.data?.statusMessage || 'Failed to send OTP';
   } finally {
     isSending.value = false;
   }
@@ -142,7 +146,10 @@ const handleVerify = async () => {
 
 watch(() => props.sent, (newVal) => {
   otpSent.value = newVal;
+  if (!newVal) { userOtp.value = ''; otpError.value = ''; sendError.value = ''; }
 });
+
+watch(() => props.modelValue, () => { sendError.value = ''; });
 
 onUnmounted(() => {
   if (timerInterval) clearInterval(timerInterval);
