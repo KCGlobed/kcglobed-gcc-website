@@ -1,6 +1,7 @@
 <template>
   <div class="comparison-and-faculty-wrapper">
-    <div class="comparison-warp ptb-100">
+    <!-- Comparison table and Think Tank are skipped on program pages (expertsAndMentorsOnly) -->
+    <div v-if="!expertsAndMentorsOnly" class="comparison-warp ptb-100">
       <div class="container-fluid w">
         <div class="section-title text-center">
           <!-- Kept the section title as per previous premium design -->
@@ -56,7 +57,7 @@
     </div>
 
     <!-- Strategic Think Tank -->
-    <div class="people-section people-section-light ptb-100">
+    <div v-if="!expertsAndMentorsOnly" class="people-section people-section-light ptb-100">
       <div class="container">
         <div class="people-title-wrap text-center">
           <h2 class="people-title">GCC School Strategic <span class="people-highlight">Think Tank</span></h2>
@@ -132,6 +133,14 @@
 <script>
 export default {
   name: "CurrentAcademicStudents",
+  props: {
+    // Program pages pass this to show only the Subject Matter Experts and Industry Mentors sections.
+    // Defaults to false, so the home page keeps all four sections.
+    expertsAndMentorsOnly: {
+      type: Boolean,
+      default: false,
+    },
+  },
   data() {
     return {
       thinkTankMembers: [
@@ -293,7 +302,8 @@ export default {
         { file: "vikrant-rana", name: "Adv. Vikrant Rana" },
         { file: "nimisha-chiripal", name: "CPA Nimisha Chiripal" },
         { file: "murli-mohan", name: "Dr. Murli Mohan" },
-        { file: "nayan-bheda", name: "Dr. Nayan Bheda" },
+        // { file: "nayan-bheda", name: "Dr. Nayan Bheda" },
+        { file: "yash-gandhi", name: "CA Yash Gandhi"},
       ].map((m) => ({ image: `/img/mentors/${m.file}.webp`, alt: `${m.name}, GCC School Industry Mentor` })),
       comparisonData: [
         { feature: "<strong>Globally Recognised</strong> Academic Credentials", traditional: true, gcc: true },
