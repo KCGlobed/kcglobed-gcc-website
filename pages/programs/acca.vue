@@ -24,6 +24,9 @@
     <NationalExecusive /> -->
     <ProgramsProgramTimlineTwo />
 
+    <!-- Subject Matter Experts + Industry Mentors (same sections as the home page) -->
+    <HomeOneCurrentAcademicStudents experts-and-mentors-only />
+
     <!-- <ProgramsProgramTimeLine /> -->
     <ProgramsTeeeProgram />
     <ProgramsLmsProgram />
