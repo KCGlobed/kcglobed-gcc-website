@@ -82,24 +82,13 @@
             <div class="video-box-wrapper">
               <div class="video-section shadow-lg">
                 <div class="video-container">
-                  <video ref="campusVideo" controls muted loop preload="none" controlsList="nodownload" oncontextmenu="return false;"
-                    class="w-100 h-100" @play="isCampusVideoPlaying = true" @pause="isCampusVideoPlaying = false"
-                    style="object-fit: cover; background: #0b0b1a;">
-                    <source :src="campusVideoUrl" type="video/mp4">
-                    Your browser does not support the video tag.
-                  </video>
-
-                  <!-- Custom Play Overlay (visible before play) -->
-                  <div v-if="!isCampusVideoPlaying" class="play-overlay d-flex align-items-center px-lg-4 px-3"
-                    @click="playCampusVideo">
-                    <div class="play-btn-circle me-lg-4 me-3">
-                      <i class="ti ti-player-play-filled"></i>
-                    </div>
-                  </div>
-
-                  <!-- Thumbnail Mask (visible before play) -->
-                  <img v-if="!isCampusVideoPlaying" :src="campusImg" class="video-poster-img" @click="playCampusVideo"
-                    alt="Play the A Day at GCC School campus video" loading="lazy" decoding="async">
+                  <!-- YouTube player shown directly (same as the Campus Life page), so the YouTube-style
+                       thumbnail with title, channel logo and play button appears before play -->
+                  <iframe :src="campusVideoUrl"
+                    title="GCC School campus tour — Building 9B, DLF Cyber City, Gurugram"
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                 </div>
               </div>
               <!-- Decorative shapes -->
@@ -116,25 +105,9 @@
 
 <script setup lang="ts">
 import { ref, onMounted } from 'vue';
-// Campus classroom photo, used as the video thumbnail
-import campusImg from '@/assets/newimages/campus-1.png';
 
-// Campus video (replaces the old image slider); plays the same way as the "Vision Behind GCC School" video
-const campusVideoUrl = 'https://pub-1c3aa4d882c24d66ac8e49a3fe6fbb71.r2.dev/static/videos/29%20sep_Day%20at%20GCC_re%20edit.mp4';
-const campusVideo = ref<HTMLVideoElement | null>(null);
-const isCampusVideoPlaying = ref(false);
-
-function playCampusVideo() {
-  const video = campusVideo.value;
-  if (!video) return;
-  if (video.paused) {
-    video.play();
-    isCampusVideoPlaying.value = true;
-  } else {
-    video.pause();
-    isCampusVideoPlaying.value = false;
-  }
-}
+// Campus tour YouTube video (same video and URL as the Campus Tour section on the Campus Life page)
+const campusVideoUrl = 'https://www.youtube.com/embed/9RD8abW2_Jg?si=xj_pvxHLJG6V9arP&start=1&rel=0';
 
 const images = [
     {
@@ -323,9 +296,6 @@ onMounted(() => {
 .video-section {
   position: relative;
   width: 100%;
-  /* Portrait card: capped width keeps the 9:16 video at a sensible height, centred in the column */
-  max-width: 320px;
-  margin: 0 auto;
   border-radius: 20px;
   overflow: hidden;
   background: #000;
@@ -340,70 +310,19 @@ onMounted(() => {
 .video-container {
   position: relative;
   width: 100%;
-  padding-bottom: 177.78%;
-  /* 9:16, matching the campus video (1080 x 1920 portrait) so nothing is cropped */
+  padding-bottom: 56.25%;
+  /* 16:9, matching the campus tour YouTube video */
   background: #0b0b1a;
 }
 
-.video-container video {
+.video-container iframe {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  border: 0;
   z-index: 1;
-}
-
-.video-poster-img {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: 3;
-  cursor: pointer;
-  transition: all 0.5s ease;
-}
-
-.video-section:hover .video-poster-img {
-  transform: scale(1.03);
-}
-
-.play-overlay {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background: rgba(0, 0, 0, 0.45);
-  z-index: 4;
-  cursor: pointer;
-}
-
-.play-overlay:hover {
-  background: rgba(0, 0, 0, 0.55);
-}
-
-.play-btn-circle {
-  width: 60px;
-  height: 60px;
-  background: #A13E99;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: white;
-  font-size: 20px;
-  box-shadow: 0 4px 15px rgba(161, 62, 153, 0.4);
-  transition: all 0.3s ease;
-  flex-shrink: 0;
-}
-
-.play-overlay:hover .play-btn-circle {
-  transform: scale(1.1);
-  background: #C436BE;
 }
 
 /* Decorative Shapes */
@@ -436,14 +355,6 @@ onMounted(() => {
   background: rgba(107, 27, 117, 0.1);
   bottom: 20%;
   right: -30px;
-}
-
-@media (max-width: 767px) {
-  .play-btn-circle {
-    width: 50px;
-    height: 50px;
-    font-size: 16px;
-  }
 }
 
 @media (max-width: 575px) {
