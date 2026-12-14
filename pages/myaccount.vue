@@ -496,7 +496,9 @@
                                     :mockTestStatus="formData.mock_test_status" @onStatusUpdate="fetchStudentDetail" />
                             </div>
 
-                            <!-- NFET Slot Booking Sidebar -->
+                            <!-- NFET Slot Booking Sidebar: commented out (hidden) for now.
+                                 Set SHOW_NFET_SLOT_BOOKING = true in the script to bring it back. -->
+                            <template v-if="SHOW_NFET_SLOT_BOOKING">
                             <div class="nfet-slot-sidebar bg-white rounded-4 shadow-sm border mb-4 overflow-hidden">
                                 <div class="d-flex justify-content-between align-items-center p-4"
                                     @click="isOpenNfet = !isOpenNfet"
@@ -682,6 +684,7 @@
                                     </div> <!-- End Position-Relative -->
                                 </div> <!-- End v-show -->
                             </div> <!-- End NFET Slot Sidebar -->
+                            </template> <!-- End NFET Slot Booking (hidden) -->
                         </div> <!-- End Col-LG-4 -->
                     </div> <!-- End Row -->
                 </div> <!-- End Container -->
@@ -1678,6 +1681,8 @@ onMounted(async () => {
 const openSections = ref<Set<number>>(new Set([1]));
 // helper for template checks
 const isSectionOpen = (idx: number) => openSections.value.has(idx);
+// NFET Slot Booking sidebar is commented out (hidden) on the profile page for now.
+const SHOW_NFET_SLOT_BOOKING = false;
 const isOpenNfet = ref(true);
 
 const isEditingSection = reactive<Record<number, boolean>>({
