@@ -13,26 +13,26 @@
     <CommonEligibilityCriteria />
     <HomeOneProgramsAndOutcomes />
     <!-- <HomeOneFutureStudents /> -->
-    <CommonGccSchool />
+    <LazyCommonGccSchool hydrate-on-visible />
     <!-- <CommonDirectorSpeach /> -->
-    <CommonGccCommerse />
+    <LazyCommonGccCommerse hydrate-on-visible />
     
     
-    <CommonPathway />
+    <LazyCommonPathway hydrate-on-visible />
     <!-- Faculty & Mentors: Think Tank, Subject Matter Experts and Industry Mentors are tabs inside this section -->
-    <HomeOneCurrentAcademicStudents />
+    <LazyHomeOneCurrentAcademicStudents hydrate-on-visible />
     <!-- <CommonThinkTank /> -->
     <CommonIndustryMentor :show-mentors="false" />
     <!-- <HomeOneNfetAndParents /> -->
-    <CommonFunFact />
+    <LazyCommonFunFact hydrate-on-visible />
     <!-- <CommonNewsCard /> -->
-    <HomeOneSpotlightSection />
-    <HomeOneStudentParentVideoSection />
-    <HomeOneInstagramReelsSection />
-    <CommonPowerHouse />
-    <CommonTrustecoSystem />
+    <LazyHomeOneSpotlightSection hydrate-on-visible />
+    <LazyHomeOneStudentParentVideoSection hydrate-on-visible />
+    <LazyHomeOneInstagramReelsSection hydrate-on-visible />
+    <LazyCommonPowerHouse hydrate-on-visible />
+    <LazyCommonTrustecoSystem hydrate-on-visible />
     <!-- <HomeOneResourcesAndNews /> -->
-    <CommonFaqSection />
+    <LazyCommonFaqSection hydrate-on-visible />
     <!-- <CommonCampus /> -->
     <LayoutMainFooter
       cta-eyebrow="Your Next Chapter Starts Here"

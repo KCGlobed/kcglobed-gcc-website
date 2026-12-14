@@ -10,12 +10,13 @@
 
             <div class="experts-card">
                 <div v-for="(item, index) in images" :key="index">
-                    <a :href="item.link" target="_blank">
+                    <component :is="item.link ? 'a' : 'div'" :href="item.link || undefined" :target="item.link ? '_blank' : undefined" :rel="item.link ? 'noopener' : undefined" :aria-label="item.link ? linkedinLinkText(item.link, 'Subject Matter Expert') : undefined">
                         <div class="image-box">
-                            <img :src="item.img" alt="Subject Matter Expert" class="img-fluid" loading="lazy"
+                            <img :src="item.img" :alt="`${linkedinName(item.link) || 'Subject Matter Expert'} - Subject Matter Expert`" class="img-fluid" loading="lazy"
                                 decoding="async">
                         </div>
-                    </a>
+                        <span v-if="item.link" class="visually-hidden">{{ linkedinLinkText(item.link, 'Subject Matter Expert') }}</span>
+                    </component>
                 </div>
             </div>
         </div>

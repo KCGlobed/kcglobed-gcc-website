@@ -11,10 +11,11 @@
         <div class="mentor-carousel-container">
           <div class="mentor-scroll-wrapper" ref="mentorGridRef" @scroll="checkScroll">
             <div v-for="(img, index) in images" :key="index" class="mentor-card-item">
-              <a :href="img.link" target="_blank">
+              <a :href="img.link" target="_blank" rel="noopener" :aria-label="linkedinLinkText(img.link, 'Industry Mentor')">
                 <div class="image-box">
-                  <img :src="img.img" alt="Industry Mentor" class="img-fluid" loading="lazy" decoding="async" @load="checkScroll">
+                  <img :src="img.img" :alt="`${linkedinName(img.link) || 'Industry Mentor'} - Industry Mentor`" class="img-fluid" loading="lazy" decoding="async" @load="checkScroll">
                 </div>
+                <span class="visually-hidden">{{ linkedinLinkText(img.link, 'Industry Mentor') }}</span>
               </a>
             </div>
           </div>

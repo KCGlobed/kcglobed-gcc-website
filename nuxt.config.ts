@@ -243,6 +243,13 @@ export default defineNuxtConfig({
       asyncContext: true,
     },
   },
+  features: {
+    // Nuxt inlines every component's CSS into a <style> tag in each page's HTML
+    // (~600 KB of the ~790 KB home page). That buried the real text (Semrush
+    // "low text-to-HTML ratio") and re-downloaded the same CSS on every page.
+    // Ship CSS as cached <link> files instead.
+    inlineStyles: false,
+  },
   vite: {
     build: {
       cssCodeSplit: true,

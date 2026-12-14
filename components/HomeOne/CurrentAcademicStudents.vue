@@ -81,7 +81,9 @@
         <div class="sme-grid" role="list">
           <article v-for="(expert, index) in subjectMatterExperts" :key="expert.name" class="sme-card" role="listitem">
             <a v-if="expert.link" class="sme-card-overlay" :href="expert.link" target="_blank" rel="noopener noreferrer"
-              :aria-label="'Open ' + expert.name + ' LinkedIn profile'"></a>
+              :aria-label="'Open ' + expert.name + ' LinkedIn profile'">
+              <span class="visually-hidden">{{ expert.name }} on LinkedIn</span>
+            </a>
             <div class="sme-visual">
               <div class="sme-experience">
                 <span class="sme-experience-value">{{ expert.experience }}</span>

@@ -13,18 +13,23 @@
           <NuxtLink to="/terms-conditions" class="policy-link">Terms & Conditions</NuxtLink>
           <span class="policy-divider">·</span>
           <NuxtLink to="/refund-policy" class="policy-link">Refund Policy</NuxtLink>
-          <span class="policy-divider">·</span>
-          <NuxtLink to="/disclaimer" class="policy-link">Disclaimer</NuxtLink>
+          <!-- /disclaimer page does not exist yet (404) -->
+          <!-- <span class="policy-divider">·</span>
+          <NuxtLink to="/disclaimer" class="policy-link">Disclaimer</NuxtLink> -->
         </div>
 
         <!-- Menu Links -->
         <div class="copyright-right d-flex flex-wrap gap-3">
-          <NuxtLink to="/admission-process" class="menu-link">APPLY</NuxtLink>
+          <!-- /admission-process page does not exist yet (404) -->
+          <!-- <NuxtLink to="/admission-process" class="menu-link">APPLY</NuxtLink> -->
           <NuxtLink to="/nfet-exam" class="menu-link">NFET</NuxtLink>
           <NuxtLink to="/programs/acca" class="menu-link">PROGRAMS</NuxtLink>
-          <NuxtLink to="/fees" class="menu-link">FEES</NuxtLink>
+          <!-- /fees page does not exist yet (404) -->
+          <!-- <NuxtLink to="/fees" class="menu-link">FEES</NuxtLink> -->
           <NuxtLink to="/campus-life" class="menu-link">BOOK A VISIT</NuxtLink>
-          <NuxtLink to="/contact" class="menu-link">CONTACT</NuxtLink>
+          <NuxtLink to="/news" class="menu-link">NEWS</NuxtLink>
+          <!-- /contact page does not exist yet (404) -->
+          <!-- <NuxtLink to="/contact" class="menu-link">CONTACT</NuxtLink> -->
         </div>
       </div>
 

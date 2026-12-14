@@ -16,9 +16,10 @@
             </div>
           </div>
 
-          <NuxtLink to="/resources" class="arrow-link mt-4">
+          <!-- /resources page does not exist yet (404) -->
+          <!-- <NuxtLink to="/resources" class="arrow-link mt-4">
             Visit The Resource Hub <i class="ti ti-arrow-right ms-1"></i>
-          </NuxtLink>
+          </NuxtLink> -->
         </div>
 
         <!-- Right Column: Media & Announcements -->
