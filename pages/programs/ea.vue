@@ -10,6 +10,8 @@
     <EAsEAAccaProgram />
     <EAaccQualification />
     <EATimeLine />
+    <!-- Subject Matter Experts + Industry Mentors (same sections as the home page) -->
+    <HomeOneCurrentAcademicStudents experts-and-mentors-only />
     <EABooks />
     <ProgramsLmsProgram />
 

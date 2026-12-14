@@ -18,6 +18,9 @@
 
     <CpasCpaTimelIne/>
 
+    <!-- Subject Matter Experts + Industry Mentors (same sections as the home page) -->
+    <HomeOneCurrentAcademicStudents experts-and-mentors-only />
+
     <CpasTeeCpa />
     <ProgramsLmsProgram />
 

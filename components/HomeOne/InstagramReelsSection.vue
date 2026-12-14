@@ -14,8 +14,10 @@
               <iframe :src="`https://www.instagram.com/reel/${reelId}/embed/?hidecaption=true`" width="100%"
                 height="100%" frameborder="0" scrolling="no" allowtransparency="true"></iframe>
               <!-- Overlay to absorb touch events for smooth swiping on mobile, opens the reel in a new tab when tapped -->
-              <a :href="`https://www.instagram.com/reel/${reelId}/`" target="_blank" class="video-overlay"
-                aria-label="Watch Reel on Instagram"></a>
+              <a :href="`https://www.instagram.com/reel/${reelId}/`" target="_blank" rel="noopener" class="video-overlay"
+                :aria-label="`Watch GCC School reel ${index + 1} on Instagram`">
+                <span class="visually-hidden">Watch GCC School reel {{ index + 1 }} on Instagram</span>
+              </a>
             </div>
           </div>
         </div>

@@ -16,9 +16,6 @@ const bootScript = `(function(w,d){
   function start(){
     if(started)return;started=true;
     events.forEach(function(e){w.removeEventListener(e,start,opts);});
-    // Switch on the deferred chunk stylesheets (see 1. below) before the app runs.
-    var links=d.querySelectorAll('link[data-deferred-css]');
-    for(var i=0;i<links.length;i++)links[i].media='all';
     import(__ENTRY__).then(waitUntilHydrated);
   }
   // A tap that lands before the app is interactive is remembered and repeated once
@@ -61,7 +58,6 @@ const bootScript = `(function(w,d){
 
 export default defineNitroPlugin((nitroApp) => {
   const entryTag = /<script type="module" src="([^"]+)" crossorigin><\/script>/
-  const chunkCssTag = /<link rel="stylesheet" href="(\/_nuxt\/[^"]+\.css)" crossorigin>/g
 
   nitroApp.hooks.hook('render:html', (html, { event }) => {
     const path = (event.path || '').split('?')[0]
@@ -69,16 +65,11 @@ export default defineNitroPlugin((nitroApp) => {
 
     html.head = html.head.map((chunk) =>
       chunk
-        // 1. Chunk stylesheets no longer block the first paint.
-        //    Nuxt already inlines the CSS of every server-rendered component into the
-        //    page (features.inlineStyles, on by default), so these files only repeat
-        //    it, plus a few rules for content inside the closed modals. Each one cost
-        //    an extra connection before anything could be drawn. They are still
-        //    downloaded, and are switched on (same position in the cascade) by the
-        //    boot script, right before the app starts.
-        //    (If inlineStyles is ever turned off, remove this replace.)
-        .replace(chunkCssTag, `<link rel="stylesheet" href="$1" crossorigin media="print" data-deferred-css>`)
-        // 2. The Nuxt app starts on the visitor's first interaction (touch, scroll,
+        // Chunk stylesheets are NOT deferred: features.inlineStyles is off (see
+        // nuxt.config.ts), so these <link> files are the page's only CSS and must
+        // block the first paint, or the page shows unstyled until the app starts.
+        //
+        // The Nuxt app starts on the visitor's first interaction (touch, scroll,
         //    key press, mouse move) or IDLE_START_DELAY after the page has loaded,
         //    whichever comes first - instead of during page load.
         //    The page is fully server-rendered, so it looks complete without it;
