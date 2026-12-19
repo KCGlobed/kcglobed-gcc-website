@@ -1651,8 +1651,17 @@ onMounted(async () => {
     }
 
     // ✅ Only reach here with a valid token
-    isAuthChecked.value = true
     initAuth()
+
+    // This profile is for students only. Other roles (consultant, teacher, ...)
+    // have their own profile page.
+    const role = (localStorage.getItem('gcc_user_role') || '').toLowerCase()
+    if (role && role !== 'student') {
+        await navigateTo('/partner-profile', { replace: true })
+        return
+    }
+
+    isAuthChecked.value = true
 
     if (userId.value) {
         await fetchStudentDetail()
