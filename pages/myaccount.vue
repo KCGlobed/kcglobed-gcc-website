@@ -1655,8 +1655,7 @@ onMounted(async () => {
 
     // This profile is for students only. Other roles (consultant, teacher, ...)
     // have their own profile page.
-    const role = (localStorage.getItem('gcc_user_role') || '').toLowerCase()
-    if (role && role !== 'student') {
+    if (isPartnerRole(localStorage.getItem('gcc_user_role'))) {
         await navigateTo('/partner-profile', { replace: true })
         return
     }

@@ -328,7 +328,8 @@ const errors = reactive({ person: '', docs: '' })
 // Role names come from the login API (user_role). Show a readable label.
 const roleLabel = computed(() => {
     const r = (userRole.value || '').toLowerCase().replace(/[_-]+/g, ' ').trim()
-    if (!r) return 'Partner'
+    // Preview mode shows students the consultant UI, so label them as consultants.
+    if (!r || r === 'student') return PREVIEW_PARTNER_PROFILE ? 'Admission Consultant' : 'Partner'
     if (r.includes('consult')) return 'Admission Consultant'
     if (r.includes('teach')) return 'Teacher'
     return r.replace(/\b\w/g, (c) => c.toUpperCase())
@@ -447,7 +448,7 @@ watch(docTypes, saveDraft)
 onMounted(async () => {
     initAuth()
     // Students have their own profile page.
-    if (!userRole.value || userRole.value.toLowerCase() === 'student') {
+    if (!isPartnerRole(userRole.value)) {
         await navigateTo('/myaccount', { replace: true })
         return
     }
