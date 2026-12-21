@@ -1,6 +1,6 @@
 <template>
   <!-- Lead CTA banner above the footer (components/Layout/FooterCta.vue) -->
-  <FooterCta :cta-eyebrow="ctaEyebrow" :cta-title="ctaTitle" :cta-subtitle="ctaSubtitle" />
+  <FooterCta v-if="!hideCta" :cta-eyebrow="ctaEyebrow" :cta-title="ctaTitle" :cta-subtitle="ctaSubtitle" />
 
   <div class="footer-warp ptb-80">
     <div class="container">
@@ -164,6 +164,8 @@ defineProps({
   ctaEyebrow: { type: String, default: '' },
   ctaTitle: { type: String, default: '' },
   ctaSubtitle: { type: String, default: '' },
+  // Pages such as the consultant profile hide the "Apply Now" banner
+  hideCta: { type: Boolean, default: false },
 })
 
 const { isAuthenticated, logout, init } = useAuth()

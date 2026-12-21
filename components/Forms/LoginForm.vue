@@ -220,9 +220,11 @@ async function handleSubmit() {
         // Save to localStorage + mark authenticated
         login({ access, refresh, user_role, user_id })
 
-        // Hard redirect to profile (full page reload for clean mount)
-        console.log('[Login] Auth successful. Navigating to /myaccount...')
-        window.location.href = '/myaccount'
+        // Hard redirect to profile (full page reload for clean mount).
+        // Consultants have their own profile page; everyone else goes to /myaccount.
+        const target = user_role === 'Consultant' ? '/consultant/profile' : '/myaccount'
+        console.log(`[Login] Auth successful. Navigating to ${target}...`)
+        window.location.href = target
 
     } catch (err: any) {
         console.error('[Login] API Error:', err)

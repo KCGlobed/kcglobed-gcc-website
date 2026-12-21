@@ -55,7 +55,7 @@ export default defineComponent({
 
     const showContactSlide = computed(() => {
       // adjust the check to match your profile route name/path
-      return !isMyAccount.value;
+      return !isMyAccount.value && route.path !== "/consultant/profile";
     });
 
     const showFeedback = ref(false);

@@ -1653,10 +1653,9 @@ onMounted(async () => {
     // ✅ Only reach here with a valid token
     initAuth()
 
-    // This profile is for students only. Other roles (consultant, teacher, ...)
-    // have their own profile page.
-    if (isPartnerRole(localStorage.getItem('gcc_user_role'))) {
-        await navigateTo('/partner-profile', { replace: true })
+    // Consultants have their own profile page; this page is for students only.
+    if (localStorage.getItem('gcc_user_role') === 'Consultant') {
+        await navigateTo('/consultant/profile', { replace: true })
         return
     }
 
