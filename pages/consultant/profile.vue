@@ -87,11 +87,12 @@
                                 <button type="button" class="cons-chevron" :class="{ closed: !open.org }" aria-label="Toggle section" @click="open.org = !open.org"><i class="ti ti-chevron-up"></i></button>
                             </header>
                             <div v-show="open.org" class="cons-card-body">
+                                <!-- Type tabs stay clickable outside edit mode: they switch the documents list below -->
+                                <span class="cons-label">Type of Organization</span>
+                                <div class="cons-segment" role="tablist">
+                                    <button v-for="t in orgTypes" :key="t" type="button" role="tab" :aria-selected="org.type === t" :class="{ active: org.type === t }" @click="org.type = t">{{ t }}</button>
+                                </div>
                                 <fieldset :disabled="!editing.org" class="cons-fields">
-                                    <span class="cons-label">Type of Organization</span>
-                                    <div class="cons-segment">
-                                        <button v-for="t in orgTypes" :key="t" type="button" :class="{ active: org.type === t }" @click="org.type = t">{{ t }}</button>
-                                    </div>
                                     <div class="cons-row cons-row-3">
                                         <label class="cons-field"><span>Legal Name of Organization</span><input v-model.trim="org.legalName" type="text" /></label>
                                         <label class="cons-field"><span>Trade Name/Brand Name</span><input v-model.trim="org.tradeName" type="text" /></label>
@@ -103,31 +104,47 @@
                                             <div class="cons-phone"><input v-model.trim="org.countryCode" type="text" class="cons-cc" /><input v-model.trim="org.phone" type="tel" /></div>
                                         </label>
                                     </div>
+                                </fieldset>
 
-                                    <hr class="cons-divider" />
-                                    <h3 class="cons-subhead">Statutory details and documents</h3>
-                                    <div class="cons-row cons-row-2">
-                                        <div v-for="s in statutory" :key="s.key" class="cons-field">
-                                            <span>{{ s.label }}</span>
-                                            <input v-model.trim="org[s.key]" type="text" />
+                                <hr class="cons-divider" />
+                                <h3 class="cons-subhead">Statutory details and documents</h3>
+                                <!-- Which documents show depends on the Type of Organization (see statutoryByType) -->
+                                <div class="cons-row cons-row-2">
+                                    <div v-for="s in statutory" :key="s.key" class="cons-field">
+                                        <span>{{ s.label }}</span>
+
+                                        <!-- Not applicable for this organization type -->
+                                        <div v-if="s.kind === 'na'" class="cons-na-box">NA for {{ org.type }}</div>
+
+                                        <!-- Document only, no number -->
+                                        <div v-else-if="s.kind === 'file'" class="cons-file-box">
+                                            <span class="cons-logo-name">{{ files[s.key]?.name || 'No file uploaded' }}</span>
+                                            <button type="button" class="cons-btn cons-btn--sm" @click="pickFile(s.key)">{{ files[s.key] ? 'View' : 'Upload' }}</button>
+                                        </div>
+
+                                        <!-- Number + document -->
+                                        <template v-else>
+                                            <input v-model.trim="org[s.key]" type="text" :readonly="!editing.org" />
                                             <div class="cons-file-line">
                                                 <span v-if="files[s.key]" class="cons-file-ok"><i class="ti ti-check"></i>{{ files[s.key]?.name }}</span>
                                                 <span v-else class="cons-file-missing"><i class="ti ti-alert-circle"></i>No file uploaded</span>
                                                 <button type="button" class="cons-btn cons-btn--sm" @click="pickFile(s.key)">{{ files[s.key] ? 'View' : 'Upload' }}</button>
                                             </div>
+                                        </template>
+                                    </div>
+                                </div>
+                                <div class="cons-row cons-row-2">
+                                    <div class="cons-field">
+                                        <span>Upload Logo</span>
+                                        <div class="cons-logo-box">
+                                            <span class="cons-logo-mark">{{ logoInitials }}</span>
+                                            <span class="cons-logo-name">{{ files.logo?.name || 'No logo uploaded' }}</span>
+                                            <button type="button" class="cons-btn cons-btn--sm" @click="pickFile('logo')">{{ files.logo ? 'View' : 'Upload' }}</button>
                                         </div>
                                     </div>
-                                    <div class="cons-row cons-row-2">
-                                        <div class="cons-field">
-                                            <span>Upload Logo</span>
-                                            <div class="cons-logo-box">
-                                                <span class="cons-logo-mark">{{ logoInitials }}</span>
-                                                <span class="cons-logo-name">{{ files.logo?.name || 'No logo uploaded' }}</span>
-                                                <button type="button" class="cons-btn cons-btn--sm" @click="pickFile('logo')">{{ files.logo ? 'View' : 'Upload' }}</button>
-                                            </div>
-                                        </div>
-                                    </div>
+                                </div>
 
+                                <fieldset :disabled="!editing.org" class="cons-fields">
                                     <hr class="cons-divider" />
                                     <h3 class="cons-subhead">Registered Address</h3>
                                     <div class="cons-row cons-row-addr">
@@ -293,12 +310,32 @@ const org = reactive<Record<string, string>>({
     address: '', landmark: '', city: '', state: '', pincode: '', country: '',
 })
 
-const statutory = [
-    { key: 'gst', label: 'GST/Sales Tax Number and upload certificate' },
-    { key: 'pan', label: 'PAN Number & upload' },
-    { key: 'tan', label: 'TAN Number & Upload' },
-    { key: 'cin', label: 'CIN Number and Upload Certificate of Incorporation' },
-]
+// Statutory documents per Type of Organization, as in the design.
+// kind: 'number' = number + upload, 'file' = upload only, 'na' = not applicable.
+type StatutoryItem = { key: string; label: string; kind: 'number' | 'file' | 'na' }
+const GST: StatutoryItem = { key: 'gst', label: 'GST/Sales Tax Number and upload certificate', kind: 'number' }
+const TAN: StatutoryItem = { key: 'tan', label: 'TAN Number & Upload', kind: 'number' }
+const statutoryByType: Record<string, StatutoryItem[]> = {
+    'Company': [
+        GST,
+        { key: 'pan', label: 'PAN Number & upload', kind: 'number' },
+        TAN,
+        { key: 'cin', label: 'CIN Number and Upload Certificate of Incorporation', kind: 'number' },
+    ],
+    'Partnership': [
+        GST,
+        { key: 'pan', label: 'PAN Number & upload', kind: 'number' },
+        TAN,
+        { key: 'deed', label: 'Partnership Registration Certificate/Deed', kind: 'file' },
+    ],
+    'Sole Proprietor': [
+        GST,
+        { key: 'pan', label: 'PAN Number & upload', kind: 'na' },
+        TAN,
+        { key: 'cin', label: 'CIN Number / Partnership Deed', kind: 'na' },
+    ],
+}
+const statutory = computed(() => statutoryByType[org.type] ?? statutoryByType['Company'])
 
 const idProofs = ['Driving License', 'Passport', 'Aadhar Card', 'Voter Card', 'National ID Card']
 const documents = [
@@ -657,6 +694,17 @@ fieldset:disabled .cons-segment button { cursor: default; }
 .cons-file-ok { color: #374151; i { color: #16a34a; margin-right: 6px; } }
 .cons-file-missing { color: #b45309; i { margin-right: 6px; } }
 
+.cons-na-box, .cons-file-box {
+    display: flex; align-items: center;
+    min-height: 82px;
+    padding: 10px 12px;
+    border: 1px dashed #d4d4dc;
+    border-radius: 8px;
+    background: #fafafc;
+}
+.cons-na-box { justify-content: center; font-size: 12.5px; color: #4b5563; }
+.cons-file-box { gap: 12px; }
+.cons-field input[readonly] { cursor: default; }
 .cons-logo-box {
     display: flex; align-items: center; gap: 12px;
     padding: 10px;
