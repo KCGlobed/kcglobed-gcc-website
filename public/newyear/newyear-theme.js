@@ -3,10 +3,10 @@
   /* Show the theme only between these dates (visitor's local time). Leave SHOW_FROM empty to show it
      straight away. After SHOW_UNTIL the theme switches itself off and your normal site comes back,
      even if you forget to remove the code. */
-  // GCC website: components/HomeOne/NewYearTheme.vue loads this file only from 26 Dec 2026 to 3 Jan 2027
-  // (India time, dates in utils/constants.ts). These two lines are a safety net in the visitor's local time.
-  var SHOW_FROM = '2026-12-26';
-  var SHOW_UNTIL = '2027-01-04';  // first day it is NOT shown
+  // GCC website: left empty on purpose. components/HomeOne/NewYearTheme.vue loads this file only
+  // between newYearThemeStart and newYearThemeEnd in utils/constants.ts, so the dates live there only.
+  var SHOW_FROM = '';
+  var SHOW_UNTIL = '';
   var now = new Date();
   if (SHOW_FROM && now < new Date(SHOW_FROM + 'T00:00:00')) return;
   if (SHOW_UNTIL && now >= new Date(SHOW_UNTIL + 'T00:00:00')) return;
