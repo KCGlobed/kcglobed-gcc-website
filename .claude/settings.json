@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__claude-artifacts__read_artifact",
+      "Bash(curl -sS -o canvas.json -w '%{http_code} %{size_download}\\\\n' __TRACKED_VAR__/project/canvas.json)",
+      "ClaudeInChromeDomain(claude.ai)",
+      "Bash(git checkout *)",
+      "Bash(git pull *)"
+    ]
+  }
+}

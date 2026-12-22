@@ -111,31 +111,22 @@
                                 <!-- Which documents show depends on the Type of Organization (see statutoryByType) -->
                                 <div class="cons-row cons-row-2">
                                     <div v-for="s in statutory" :key="s.key" class="cons-field">
-                                        <span>{{ s.label }}</span>
+                                        <!-- Statutory detail (number) -->
+                                        <span>{{ s.number }}</span>
+                                        <input v-model.trim="org[s.key]" type="text" :readonly="!editing.org" />
 
-                                        <!-- Not applicable for this organization type -->
-                                        <div v-if="s.kind === 'na'" class="cons-na-box">NA for {{ org.type }}</div>
-
-                                        <!-- Document only, no number -->
-                                        <div v-else-if="s.kind === 'file'" class="cons-file-box">
-                                            <span class="cons-logo-name">{{ files[s.key]?.name || 'No file uploaded' }}</span>
+                                        <!-- Statutory document for that number -->
+                                        <div class="cons-file-line">
+                                            <span class="cons-file-doc">{{ s.doc }}</span>
+                                            <span v-if="files[s.key]" class="cons-file-ok"><i class="ti ti-check"></i>{{ files[s.key]?.name }}</span>
+                                            <span v-else class="cons-file-missing"><i class="ti ti-alert-circle"></i>Not uploaded</span>
                                             <button type="button" class="cons-btn cons-btn--sm" @click="pickFile(s.key)">{{ files[s.key] ? 'View' : 'Upload' }}</button>
                                         </div>
-
-                                        <!-- Number + document -->
-                                        <template v-else>
-                                            <input v-model.trim="org[s.key]" type="text" :readonly="!editing.org" />
-                                            <div class="cons-file-line">
-                                                <span v-if="files[s.key]" class="cons-file-ok"><i class="ti ti-check"></i>{{ files[s.key]?.name }}</span>
-                                                <span v-else class="cons-file-missing"><i class="ti ti-alert-circle"></i>No file uploaded</span>
-                                                <button type="button" class="cons-btn cons-btn--sm" @click="pickFile(s.key)">{{ files[s.key] ? 'View' : 'Upload' }}</button>
-                                            </div>
-                                        </template>
                                     </div>
                                 </div>
                                 <div class="cons-row cons-row-2">
                                     <div class="cons-field">
-                                        <span>Upload Logo</span>
+                                        <span>Organization Logo</span>
                                         <div class="cons-logo-box">
                                             <span class="cons-logo-mark">{{ logoInitials }}</span>
                                             <span class="cons-logo-name">{{ files.logo?.name || 'No logo uploaded' }}</span>
@@ -303,37 +294,30 @@ const person = reactive({
     city: '', state: '', pincode: '', country: '', image: null as string | null,
 })
 
-const orgTypes = ['Company', 'Partnership', 'Sole Proprietor']
+const orgTypes = ['Company', 'Partnership', 'Sole Proprietorship']
 const org = reactive<Record<string, string>>({
     type: 'Company', legalName: '', tradeName: '', email: '', website: '',
-    countryCode: '+91', phone: '', gst: '', pan: '', tan: '', cin: '',
+    countryCode: '+91', phone: '', gst: '', pan: '', tan: '', cin: '', partnershipReg: '',
     address: '', landmark: '', city: '', state: '', pincode: '', country: '',
 })
 
-// Statutory documents per Type of Organization, as in the design.
-// kind: 'number' = number + upload, 'file' = upload only, 'na' = not applicable.
-type StatutoryItem = { key: string; label: string; kind: 'number' | 'file' | 'na' }
-const GST: StatutoryItem = { key: 'gst', label: 'GST/ Sales Tax Number and upload certificate', kind: 'number' }
-const TAN: StatutoryItem = { key: 'tan', label: 'TAN Number & Upload', kind: 'number' }
+// Statutory details and documents per Type of Organization (spec sheet).
+// Each item is a number field plus the document uploaded for it.
+// Registered Address and Organization Logo are shown for every type below this list.
+type StatutoryItem = { key: string; number: string; doc: string }
+const GST: StatutoryItem = { key: 'gst', number: 'GST / Sales Tax Number', doc: 'GST Registration Certificate' }
+const PAN: StatutoryItem = { key: 'pan', number: 'PAN Number', doc: 'PAN Card / PAN Document' }
+const TAN: StatutoryItem = { key: 'tan', number: 'TAN Number', doc: 'TAN Certificate' }
 const statutoryByType: Record<string, StatutoryItem[]> = {
     'Company': [
-        GST,
-        { key: 'pan', label: 'PAN Number & upload', kind: 'number' },
-        TAN,
-        { key: 'cin', label: 'CIN Number and Upload Certificate of Incorporation', kind: 'number' },
+        GST, PAN, TAN,
+        { key: 'cin', number: 'CIN Number', doc: 'Certificate of Incorporation' },
     ],
     'Partnership': [
-        { ...GST, label: 'GST/ Sales Tax Number and upload' },
-        { key: 'pan', label: 'PAN Number & upload', kind: 'number' },
-        TAN,
-        { key: 'deed', label: 'Partnership Registration', kind: 'file' },
+        GST, PAN, TAN,
+        { key: 'partnershipReg', number: 'Partnership Registration Number', doc: 'Partnership Registration Certificate' },
     ],
-    'Sole Proprietor': [
-        GST,
-        { key: 'pan', label: 'PAN Number & upload', kind: 'na' },
-        TAN,
-        { key: 'cin', label: 'CIN Number / Partnership Deed', kind: 'na' },
-    ],
+    'Sole Proprietorship': [GST, TAN],
 }
 const statutory = computed(() => statutoryByType[org.type] ?? statutoryByType['Company'])
 
@@ -693,17 +677,8 @@ fieldset:disabled .cons-segment button { cursor: default; }
 }
 .cons-file-ok { color: #374151; i { color: #16a34a; margin-right: 6px; } }
 .cons-file-missing { color: #b45309; i { margin-right: 6px; } }
-
-.cons-na-box, .cons-file-box {
-    display: flex; align-items: center;
-    min-height: 82px;
-    padding: 10px 12px;
-    border: 1px dashed #d4d4dc;
-    border-radius: 8px;
-    background: #fafafc;
-}
-.cons-na-box { justify-content: center; font-size: 12.5px; color: #4b5563; }
-.cons-file-box { gap: 12px; }
+.cons-file-line { gap: 8px; }
+.cons-file-doc { flex: 1; font-weight: 600; color: #374151; }
 .cons-field input[readonly] { cursor: default; }
 .cons-logo-box {
     display: flex; align-items: center; gap: 12px;
