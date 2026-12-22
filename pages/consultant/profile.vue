@@ -313,7 +313,7 @@ const org = reactive<Record<string, string>>({
 // Statutory documents per Type of Organization, as in the design.
 // kind: 'number' = number + upload, 'file' = upload only, 'na' = not applicable.
 type StatutoryItem = { key: string; label: string; kind: 'number' | 'file' | 'na' }
-const GST: StatutoryItem = { key: 'gst', label: 'GST/Sales Tax Number and upload certificate', kind: 'number' }
+const GST: StatutoryItem = { key: 'gst', label: 'GST/ Sales Tax Number and upload certificate', kind: 'number' }
 const TAN: StatutoryItem = { key: 'tan', label: 'TAN Number & Upload', kind: 'number' }
 const statutoryByType: Record<string, StatutoryItem[]> = {
     'Company': [
@@ -323,10 +323,10 @@ const statutoryByType: Record<string, StatutoryItem[]> = {
         { key: 'cin', label: 'CIN Number and Upload Certificate of Incorporation', kind: 'number' },
     ],
     'Partnership': [
-        GST,
+        { ...GST, label: 'GST/ Sales Tax Number and upload' },
         { key: 'pan', label: 'PAN Number & upload', kind: 'number' },
         TAN,
-        { key: 'deed', label: 'Partnership Registration Certificate/Deed', kind: 'file' },
+        { key: 'deed', label: 'Partnership Registration', kind: 'file' },
     ],
     'Sole Proprietor': [
         GST,
