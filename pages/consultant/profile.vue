@@ -7,6 +7,8 @@
             <div v-if="loading" class="cons-loading">Loading your profile…</div>
 
             <template v-else>
+                <div v-if="notice" class="cons-notice"><i class="ti ti-alert-circle"></i>{{ notice }}</div>
+
                 <!-- Hero -->
                 <section class="cons-hero">
                     <div class="cons-avatar" :style="{ '--pct': completeness + '%' }">
@@ -43,11 +45,10 @@
                                 <span class="cons-step" :class="{ done: personDone }"><i class="ti ti-check"></i></span>
                                 <h2>Authorised Person Details</h2>
                                 <span class="cons-badge cons-badge--red">Required</span>
-                                <button type="button" class="cons-square-btn" aria-label="Edit" @click="toggleEdit('person')"><i class="ti ti-pencil"></i></button>
                                 <button type="button" class="cons-chevron" :class="{ closed: !open.person }" aria-label="Toggle section" @click="open.person = !open.person"><i class="ti ti-chevron-up"></i></button>
                             </header>
                             <div v-show="open.person" class="cons-card-body">
-                                <fieldset :disabled="!editing.person" class="cons-fields">
+                                <fieldset :disabled="submitting" class="cons-fields">
                                     <div class="cons-row cons-row-3">
                                         <label class="cons-field"><span>First Name <b>*</b></span><input v-model.trim="person.firstName" type="text" /></label>
                                         <label class="cons-field"><span>Last Name <b>*</b></span><input v-model.trim="person.lastName" type="text" /></label>
@@ -56,7 +57,7 @@
                                         </label>
                                     </div>
                                     <div class="cons-row cons-row-3">
-                                        <label class="cons-field"><span>Email ID <b>*</b></span><input v-model.trim="person.email" type="email" /></label>
+                                        <label class="cons-field"><span>Email ID <b>*</b></span><input v-model.trim="person.email" type="email" readonly title="Email cannot be changed here" /></label>
                                         <label class="cons-field"><span>Alternate Email ID <b>*</b></span><input v-model.trim="person.altEmail" type="email" /></label>
                                     </div>
                                     <div class="cons-row cons-row-addr">
@@ -66,14 +67,10 @@
                                     <div class="cons-row cons-row-4">
                                         <label class="cons-field"><span>City <b>*</b></span><input v-model.trim="person.city" type="text" /></label>
                                         <label class="cons-field"><span>State <b>*</b></span><input v-model.trim="person.state" type="text" /></label>
-                                        <label class="cons-field"><span>PIN Code <b>*</b></span><input v-model.trim="person.pincode" type="text" inputmode="numeric" /></label>
+                                        <label class="cons-field"><span>PIN Code <b>*</b></span><input v-model.trim="person.pinCode" type="text" inputmode="numeric" /></label>
                                         <label class="cons-field"><span>Country <b>*</b></span><input v-model.trim="person.country" type="text" /></label>
                                     </div>
                                 </fieldset>
-                                <div v-if="editing.person" class="cons-actions">
-                                    <button type="button" class="cons-btn cons-btn--ghost" @click="toggleEdit('person')">Cancel</button>
-                                    <button type="button" class="cons-btn cons-btn--primary" @click="saveSection('person')">Save</button>
-                                </div>
                             </div>
                         </section>
 
@@ -83,25 +80,24 @@
                                 <span class="cons-step" :class="{ done: orgDone }"><i class="ti ti-check"></i></span>
                                 <h2>Organization Details</h2>
                                 <span class="cons-badge cons-badge--grey">Optional</span>
-                                <button type="button" class="cons-square-btn" aria-label="Edit" @click="toggleEdit('org')"><i class="ti ti-pencil"></i></button>
                                 <button type="button" class="cons-chevron" :class="{ closed: !open.org }" aria-label="Toggle section" @click="open.org = !open.org"><i class="ti ti-chevron-up"></i></button>
                             </header>
                             <div v-show="open.org" class="cons-card-body">
-                                <!-- Type tabs stay clickable outside edit mode: they switch the documents list below -->
+                                <!-- Type tabs switch the statutory list below -->
                                 <span class="cons-label">Type of Organization</span>
                                 <div class="cons-segment" role="tablist">
                                     <button v-for="t in orgTypes" :key="t" type="button" role="tab" :aria-selected="org.type === t" :class="{ active: org.type === t }" @click="org.type = t">{{ t }}</button>
                                 </div>
-                                <fieldset :disabled="!editing.org" class="cons-fields">
+                                <fieldset :disabled="submitting" class="cons-fields">
                                     <div class="cons-row cons-row-3">
                                         <label class="cons-field"><span>Legal Name of Organization</span><input v-model.trim="org.legalName" type="text" /></label>
                                         <label class="cons-field"><span>Trade Name/Brand Name</span><input v-model.trim="org.tradeName" type="text" /></label>
-                                        <label class="cons-field"><span>Official Email ID</span><input v-model.trim="org.email" type="email" /></label>
+                                        <label class="cons-field"><span>Official Email ID</span><input v-model.trim="org.officialEmail" type="email" /></label>
                                     </div>
                                     <div class="cons-row cons-row-3">
                                         <label class="cons-field"><span>Website Link</span><input v-model.trim="org.website" type="text" /></label>
                                         <label class="cons-field"><span>Office Number with Country Code</span>
-                                            <div class="cons-phone"><input v-model.trim="org.countryCode" type="text" class="cons-cc" /><input v-model.trim="org.phone" type="tel" /></div>
+                                            <div class="cons-phone"><input v-model.trim="org.officeCC" type="text" class="cons-cc" /><input v-model.trim="org.officePhone" type="tel" /></div>
                                         </label>
                                     </div>
                                 </fieldset>
@@ -113,14 +109,15 @@
                                     <div v-for="s in statutory" :key="s.key" class="cons-field">
                                         <!-- Statutory detail (number) -->
                                         <span>{{ s.number }}</span>
-                                        <input v-model.trim="org[s.key]" type="text" :readonly="!editing.org" />
+                                        <input v-if="s.field" v-model.trim="org[s.field]" type="text" :disabled="submitting" />
 
                                         <!-- Statutory document for that number -->
                                         <div class="cons-file-line">
                                             <span class="cons-file-doc">{{ s.doc }}</span>
-                                            <span v-if="files[s.key]" class="cons-file-ok"><i class="ti ti-check"></i>{{ files[s.key]?.name }}</span>
+                                            <span v-if="hasFile(s.docKey)" class="cons-file-ok"><i class="ti ti-check"></i>{{ fileName(s.docKey) }}</span>
                                             <span v-else class="cons-file-missing"><i class="ti ti-alert-circle"></i>Not uploaded</span>
-                                            <button type="button" class="cons-btn cons-btn--sm" @click="pickFile(s.key)">{{ files[s.key] ? 'View' : 'Upload' }}</button>
+                                            <button v-if="hasFile(s.docKey)" type="button" class="cons-btn cons-btn--sm" @click="viewDoc(s.docKey)">View</button>
+                                            <button type="button" class="cons-btn cons-btn--sm" :disabled="submitting" @click="pickFile(s.docKey)">{{ hasFile(s.docKey) ? 'Replace' : 'Upload' }}</button>
                                         </div>
                                     </div>
                                 </div>
@@ -129,30 +126,27 @@
                                         <span>Organization Logo</span>
                                         <div class="cons-logo-box">
                                             <span class="cons-logo-mark">{{ logoInitials }}</span>
-                                            <span class="cons-logo-name">{{ files.logo?.name || 'No logo uploaded' }}</span>
-                                            <button type="button" class="cons-btn cons-btn--sm" @click="pickFile('logo')">{{ files.logo ? 'View' : 'Upload' }}</button>
+                                            <span class="cons-logo-name">{{ fileName('logo') || 'No logo uploaded' }}</span>
+                                            <button v-if="hasFile('logo')" type="button" class="cons-btn cons-btn--sm" @click="viewDoc('logo')">View</button>
+                                            <button type="button" class="cons-btn cons-btn--sm" :disabled="submitting" @click="pickFile('logo')">{{ hasFile('logo') ? 'Replace' : 'Upload' }}</button>
                                         </div>
                                     </div>
                                 </div>
 
-                                <fieldset :disabled="!editing.org" class="cons-fields">
+                                <fieldset :disabled="submitting" class="cons-fields">
                                     <hr class="cons-divider" />
                                     <h3 class="cons-subhead">Registered Address</h3>
                                     <div class="cons-row cons-row-addr">
-                                        <label class="cons-field"><span>Registered Address</span><input v-model.trim="org.address" type="text" /></label>
-                                        <label class="cons-field"><span>Landmark</span><input v-model.trim="org.landmark" type="text" /></label>
+                                        <label class="cons-field"><span>Registered Address</span><input v-model.trim="org.regAddress" type="text" /></label>
+                                        <label class="cons-field"><span>Landmark</span><input v-model.trim="org.regLandmark" type="text" /></label>
                                     </div>
                                     <div class="cons-row cons-row-4">
-                                        <label class="cons-field"><span>City</span><input v-model.trim="org.city" type="text" /></label>
-                                        <label class="cons-field"><span>State</span><input v-model.trim="org.state" type="text" /></label>
-                                        <label class="cons-field"><span>PIN Code</span><input v-model.trim="org.pincode" type="text" inputmode="numeric" /></label>
-                                        <label class="cons-field"><span>Country</span><input v-model.trim="org.country" type="text" /></label>
+                                        <label class="cons-field"><span>City</span><input v-model.trim="org.regCity" type="text" /></label>
+                                        <label class="cons-field"><span>State</span><input v-model.trim="org.regState" type="text" /></label>
+                                        <label class="cons-field"><span>PIN Code</span><input v-model.trim="org.regPinCode" type="text" inputmode="numeric" /></label>
+                                        <label class="cons-field"><span>Country</span><input v-model.trim="org.regCountry" type="text" /></label>
                                     </div>
                                 </fieldset>
-                                <div v-if="editing.org" class="cons-actions">
-                                    <button type="button" class="cons-btn cons-btn--ghost" @click="toggleEdit('org')">Cancel</button>
-                                    <button type="button" class="cons-btn cons-btn--primary" @click="saveSection('org')">Save</button>
-                                </div>
                             </div>
                         </section>
 
@@ -168,16 +162,15 @@
                                 <div v-for="d in documents" :key="d.key" class="cons-doc-row">
                                     <div class="cons-doc-info">
                                         <strong>{{ d.label }} <b>*</b></strong>
-                                        <small>{{ files[d.key]?.name || d.hint }}</small>
+                                        <small>{{ fileName(d.key) || d.hint }}</small>
                                     </div>
-                                    <select v-if="d.options" v-model="docTypes[d.key]" class="cons-select">
-                                        <option value="">Select document</option>
-                                        <option v-for="o in d.options" :key="o" :value="o">{{ o }}</option>
-                                    </select>
-                                    <span class="cons-badge" :class="files[d.key] ? 'cons-badge--green' : 'cons-badge--amber'">{{ files[d.key] ? 'Uploaded' : 'Pending' }}</span>
-                                    <button type="button" class="cons-btn" :class="files[d.key] ? 'cons-btn--outline' : 'cons-btn--primary'" @click="pickFile(d.key)">
-                                        {{ files[d.key] ? 'View' : 'Upload' }}
-                                    </button>
+                                    <span class="cons-badge" :class="docs[d.key] ? 'cons-badge--green' : files[d.key] ? 'cons-badge--purple' : 'cons-badge--amber'">{{ docs[d.key] && !files[d.key] ? 'Uploaded' : files[d.key] ? 'Ready to submit' : 'Pending' }}</span>
+                                    <div class="cons-doc-btns">
+                                        <button v-if="hasFile(d.key)" type="button" class="cons-btn cons-btn--outline" @click="viewDoc(d.key)">View</button>
+                                        <button type="button" class="cons-btn" :class="hasFile(d.key) ? 'cons-btn--outline' : 'cons-btn--primary'" :disabled="submitting" @click="pickFile(d.key)">
+                                            {{ hasFile(d.key) ? 'Replace' : 'Upload' }}
+                                        </button>
+                                    </div>
                                 </div>
                             </div>
                         </section>
@@ -214,6 +207,14 @@
                                 </div>
                             </div>
                         </section>
+
+                        <!-- One submit for the whole profile: all fields and all chosen files in one request -->
+                        <div class="cons-submit-bar">
+                            <p>{{ pendingCount ? `${pendingCount} file(s) ready to upload. ` : '' }}Review your details, then submit the whole profile.</p>
+                            <button type="button" class="cons-btn cons-btn--primary" :disabled="submitting" @click="submitProfile">
+                                {{ submitting ? 'Submitting…' : 'Submit Profile' }}
+                            </button>
+                        </div>
                     </div>
 
                     <!-- Right column -->
@@ -265,7 +266,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, reactive, computed, onMounted } from 'vue'
+import { ref, reactive, computed, onMounted, onBeforeUnmount } from 'vue'
 import heroBg from '@/assets/img/heros/hero_bg.svg'
 
 // Default layout, like /myaccount: it provides the help modal that LayoutProfileHeader opens.
@@ -281,58 +282,70 @@ useHead({
 const config = useRuntimeConfig()
 const { userId, userRole, init: initAuth, getAccessToken } = useAuth()
 
+// Partner Profile API (PARTNER_PROFILE_API.pdf). The partner is the logged-in user; email is sent too (the backend uses the login email).
+const PROFILE_URL = `${config.public.apiBase}/api/students/consultant/profile/`
+
 const loading = ref(true)
 const toast = ref('')
+const notice = ref('')
 
-type Section = 'person' | 'org'
 const open = reactive({ person: true, org: true, docs: true, kit: true })
-const editing = reactive<Record<Section, boolean>>({ person: false, org: false })
 
 const person = reactive({
     firstName: '', lastName: '', countryCode: '+91', mobile: '',
     email: '', altEmail: '', address: '', landmark: '',
-    city: '', state: '', pincode: '', country: '', image: null as string | null,
+    city: '', state: '', pinCode: '', country: '', image: null as string | null,
 })
 
-const orgTypes = ['Company', 'Partnership', 'Sole Proprietorship']
+// Tab label <-> API orgType value
+const orgTypeValues: Record<string, string> = { 'Company': 'company', 'Partnership': 'partnership', 'Sole Proprietorship': 'sole_proprietor' }
+const orgTypes = Object.keys(orgTypeValues)
+// Keys match the API field names, except type (tab label) and officeCC (country code part of officePhone).
 const org = reactive<Record<string, string>>({
-    type: 'Company', legalName: '', tradeName: '', email: '', website: '',
-    countryCode: '+91', phone: '', gst: '', pan: '', tan: '', cin: '', partnershipReg: '',
-    address: '', landmark: '', city: '', state: '', pincode: '', country: '',
+    type: 'Company', legalName: '', tradeName: '', officialEmail: '', website: '',
+    officeCC: '+91', officePhone: '', gstNumber: '', panNumber: '', tanNumber: '', cinNumber: '',
+    regAddress: '', regLandmark: '', regCity: '', regState: '', regPinCode: '', regCountry: '',
 })
 
 // Statutory details and documents per Type of Organization (spec sheet).
-// Each item is a number field plus the document uploaded for it.
+// field = API number field (null: the API has none yet), docKey = API document type.
 // Registered Address and Organization Logo are shown for every type below this list.
-type StatutoryItem = { key: string; number: string; doc: string }
-const GST: StatutoryItem = { key: 'gst', number: 'GST / Sales Tax Number', doc: 'GST Registration Certificate' }
-const PAN: StatutoryItem = { key: 'pan', number: 'PAN Number', doc: 'PAN Card / PAN Document' }
-const TAN: StatutoryItem = { key: 'tan', number: 'TAN Number', doc: 'TAN Certificate' }
+type StatutoryItem = { key: string; number: string; doc: string; field: string | null; docKey: string }
+const GST: StatutoryItem = { key: 'gst', number: 'GST / Sales Tax Number', doc: 'GST Registration Certificate', field: 'gstNumber', docKey: 'gst' }
+const PAN: StatutoryItem = { key: 'pan', number: 'PAN Number', doc: 'PAN Card / PAN Document', field: 'panNumber', docKey: 'pan' }
+const TAN: StatutoryItem = { key: 'tan', number: 'TAN Number', doc: 'TAN Certificate', field: 'tanNumber', docKey: 'tan' }
 const statutoryByType: Record<string, StatutoryItem[]> = {
     'Company': [
         GST, PAN, TAN,
-        { key: 'cin', number: 'CIN Number', doc: 'Certificate of Incorporation' },
+        { key: 'cin', number: 'CIN Number', doc: 'Certificate of Incorporation', field: 'cinNumber', docKey: 'incorporation' },
     ],
     'Partnership': [
         GST, PAN, TAN,
-        { key: 'partnershipReg', number: 'Partnership Registration Number', doc: 'Partnership Registration Certificate' },
+        // TODO: the API has no partnership registration number field yet; only the certificate is saved.
+        { key: 'partnershipReg', number: 'Partnership Registration Number', doc: 'Partnership Registration Certificate', field: null, docKey: 'partnership_deed' },
     ],
     'Sole Proprietorship': [GST, TAN],
 }
 const statutory = computed(() => statutoryByType[org.type] ?? statutoryByType['Company'])
 
-const idProofs = ['Driving License', 'Passport', 'Aadhar Card', 'Voter Card', 'National ID Card']
+// Authorised Person documents; keys are the API document types.
 const documents = [
-    { key: 'profileDoc', label: 'Profile Upload', hint: 'PDF or Word.' },
+    { key: 'partner_profile', label: 'Profile Upload', hint: 'PDF or Word.' },
     { key: 'photo', label: 'Passport Size Photo Upload', hint: 'JPG or PNG.' },
-    { key: 'idProof', label: 'Identity Proof Upload', hint: 'Driving License, Passport, Aadhar Card, Voter Card or National ID Card', options: idProofs },
-    { key: 'addressProof', label: 'Address Proof Upload', hint: 'Driving License, Passport, Aadhar Card, Voter Card, National ID Card, Utility Bill or Rent Agreement', options: [...idProofs, 'Utility Bill', 'Rent Agreement'] },
-    { key: 'taxId', label: 'Tax Identification Upload', hint: 'PAN Card, SSN Card or Other Tax Identification Card', options: ['PAN Card', 'SSN Card', 'Other Tax Identification Card'] },
+    { key: 'id_proof', label: 'Identity Proof Upload', hint: 'Driving License, Passport, Aadhar Card, Voter Card or National ID Card' },
+    { key: 'address_proof', label: 'Address Proof Upload', hint: 'Driving License, Passport, Aadhar Card, Voter Card, National ID Card, Utility Bill or Rent Agreement' },
+    { key: 'tax_id', label: 'Tax Identification Upload', hint: 'PAN Card, SSN Card or Other Tax Identification Card' },
 ]
-const docTypes = reactive<Record<string, string>>({ idProof: '', addressProof: '', taxId: '' })
 
-// Files chosen in this session. Not sent anywhere yet: see saveSection().
+// Latest uploaded file per document type, as the API returns it (null = none).
+type DocMeta = { id: string; type: string; label: string; fileName: string; contentType: string; size: number; uploadedAt: string; url: string }
+const docs = reactive<Record<string, DocMeta | null>>({})
+// Files chosen on this page, sent with Submit Profile. Keys are the API document types.
 const files = reactive<Record<string, File | null>>({})
+const pendingCount = computed(() => Object.values(files).filter(Boolean).length)
+const hasFile = (key: string) => !!(files[key] || docs[key])
+const fileName = (key: string) => files[key]?.name || docs[key]?.fileName || ''
+const leadNo = ref('')
 
 // Pricing is defined by GCC School and is read-only for the consultant.
 const pricing = [
@@ -352,16 +365,16 @@ const pricingTerms = [
 // --- Derived state ---
 const fullName = computed(() => [person.firstName, person.lastName].filter(Boolean).join(' '))
 const locationText = computed(() => [person.city, person.state].filter(Boolean).join(', '))
-const partnerId = computed(() => `GCC-AC-${new Date().getFullYear()}-${String(userId.value ?? 0).padStart(5, '0')}`)
+const partnerId = computed(() => leadNo.value || `GCC-AC-${new Date().getFullYear()}-${String(userId.value ?? 0).padStart(5, '0')}`)
 const logoInitials = computed(() => {
     const name = org.tradeName || org.legalName || fullName.value
     return name.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]?.toUpperCase()).join('') || 'GC'
 })
 
-const personRequired = ['firstName', 'lastName', 'mobile', 'email', 'altEmail', 'address', 'landmark', 'city', 'state', 'pincode', 'country'] as const
+const personRequired = ['firstName', 'lastName', 'mobile', 'email', 'altEmail', 'address', 'landmark', 'city', 'state', 'pinCode', 'country'] as const
 const personDone = computed(() => personRequired.every(k => !!person[k]))
 const orgDone = computed(() => !!org.legalName)
-const docsUploaded = computed(() => documents.filter(d => files[d.key]).length)
+const docsUploaded = computed(() => documents.filter(d => hasFile(d.key)).length)
 const docsDone = computed(() => docsUploaded.value === documents.length)
 
 const checklist = computed(() => [
@@ -376,45 +389,164 @@ const completeness = computed(() => {
     return Math.round((items.filter(i => i.done).length / items.length) * 100)
 })
 
-// --- Actions ---
-let snapshot: Record<string, unknown> | null = null
-function toggleEdit(section: Section) {
-    const target = section === 'person' ? person : org
-    if (editing[section]) {
-        if (snapshot) Object.assign(target, snapshot)
-        snapshot = null
-        editing[section] = false
-    } else {
-        snapshot = { ...target }
-        editing[section] = true
-        open[section] = true
+// --- API helpers ---
+function authHeaders() {
+    return { Authorization: `Bearer ${getAccessToken()}` }
+}
+
+// "+91 98111 00022" -> ['+91', '98111 00022']
+function splitPhone(value: string | null | undefined, fallbackCC: string): [string, string] {
+    const v = (value || '').trim()
+    const m = v.match(/^(\+\d{1,4})[\s-]*(.*)$/)
+    return m ? [m[1], m[2]] : [fallbackCC, v]
+}
+function joinPhone(cc: string, number: string) {
+    return number ? `${cc} ${number}`.trim() : ''
+}
+
+// Show a message from an API error: per-field errors, or the message/detail text.
+function errorText(err: any): string {
+    const body = err?.data
+    const fieldErrors = body?.data?.errors
+    if (fieldErrors && typeof fieldErrors === 'object') {
+        return Object.entries(fieldErrors).map(([k, v]) => `${k}: ${v}`).join(' · ')
+    }
+    if (err?.status === 401) return 'Your session has expired. Please log in again.'
+    return body?.message || body?.detail || 'Something went wrong. Please try again.'
+}
+
+function applyProfile(d: any) {
+    leadNo.value = d.leadNo || ''
+    const p = d.authorisedPerson ?? {}
+    const [cc, mobile] = splitPhone(p.mobile, person.countryCode)
+    Object.assign(person, {
+        firstName: p.firstName || '', lastName: p.lastName || '',
+        countryCode: cc, mobile,
+        email: p.email || '', altEmail: p.altEmail || '',
+        address: p.address || '', landmark: p.landmark || '',
+        city: p.city || '', state: p.state || '', pinCode: p.pinCode || '', country: p.country || '',
+    })
+
+    const o = d.organization ?? {}
+    const [officeCC, officePhone] = splitPhone(o.officePhone, org.officeCC)
+    const typeLabel = orgTypes.find(t => orgTypeValues[t] === o.orgType) ?? org.type
+    Object.assign(org, {
+        type: typeLabel,
+        legalName: o.legalName || '', tradeName: o.tradeName || '', officialEmail: o.officialEmail || '', website: o.website || '',
+        officeCC, officePhone,
+        gstNumber: o.gstNumber || '', panNumber: o.panNumber || '', tanNumber: o.tanNumber || '', cinNumber: o.cinNumber || '',
+        regAddress: o.regAddress || '', regLandmark: o.regLandmark || '', regCity: o.regCity || '',
+        regState: o.regState || '', regPinCode: o.regPinCode || '', regCountry: o.regCountry || '',
+    })
+
+    for (const k of Object.keys(docs)) delete docs[k]
+    Object.assign(docs, p.documents ?? {}, o.documents ?? {})
+    loadPhoto()
+}
+
+// Document links need the login token, so the photo is fetched and shown as a blob.
+async function fetchDocBlob(doc: DocMeta): Promise<Blob | null> {
+    const res = await fetch(doc.url, { headers: authHeaders() })
+    return res.ok ? await res.blob() : null
+}
+async function loadPhoto() {
+    if (person.image) URL.revokeObjectURL(person.image)
+    person.image = null
+    const photo = docs.photo
+    if (!photo || !photo.contentType?.startsWith('image/')) return
+    try {
+        const blob = await fetchDocBlob(photo)
+        if (blob) person.image = URL.createObjectURL(blob)
+    } catch (err) {
+        console.error('[ConsultantProfile] Failed to load photo:', err)
     }
 }
 
-function saveSection(section: Section) {
-    // TODO: send to the consultant profile API once the backend endpoint exists.
-    snapshot = null
-    editing[section] = false
-    showToast('Saved on this page. Server save is not connected yet.')
+async function viewDoc(key: string) {
+    const local = files[key]
+    if (local) {
+        window.open(URL.createObjectURL(local), '_blank')
+        return
+    }
+    const doc = docs[key]
+    if (!doc) return
+    // Open the tab now (inside the click) so pop-up blockers allow it, then load the file into it.
+    const win = window.open('', '_blank')
+    try {
+        const blob = await fetchDocBlob(doc)
+        if (!blob) throw new Error('not ok')
+        const url = URL.createObjectURL(blob)
+        if (win) win.location.href = url
+        else window.open(url, '_blank')
+    } catch {
+        win?.close()
+        showToast('Could not open the document. Please try again.')
+    }
 }
 
+// --- Actions ---
 const fileInput = ref<HTMLInputElement | null>(null)
 let pendingKey = ''
 function pickFile(key: string) {
-    const existing = files[key]
-    if (existing) {
-        window.open(URL.createObjectURL(existing), '_blank')
-        return
-    }
     pendingKey = key
     fileInput.value?.click()
 }
 function onFileChosen(e: Event) {
     const input = e.target as HTMLInputElement
     const file = input.files?.[0]
-    if (file && pendingKey) files[pendingKey] = file
+    const key = pendingKey
     input.value = ''
     pendingKey = ''
+    if (!file || !key) return
+    if (file.size > 50 * 1024 * 1024) {
+        showToast('Files can be up to 50 MB.')
+        return
+    }
+    // Kept on the page until Submit Profile; choosing again replaces it.
+    files[key] = file
+}
+
+// Submit the whole profile in one request: every filled field and every chosen file.
+// The API keeps stored values for missing or empty fields, so empty fields are left out.
+const submitting = ref(false)
+async function submitProfile() {
+    const fields: Record<string, string> = {
+        // Authorised Person
+        firstName: person.firstName, lastName: person.lastName,
+        mobile: joinPhone(person.countryCode, person.mobile),
+        email: person.email,
+        altEmail: person.altEmail, address: person.address, landmark: person.landmark,
+        city: person.city, state: person.state, pinCode: person.pinCode, country: person.country,
+        // Organization
+        orgType: orgTypeValues[org.type] ?? '',
+        legalName: org.legalName, tradeName: org.tradeName, officialEmail: org.officialEmail, website: org.website,
+        officePhone: joinPhone(org.officeCC, org.officePhone),
+        gstNumber: org.gstNumber, tanNumber: org.tanNumber,
+        // PAN is kept only for Company and Partnership, CIN only for Company.
+        ...(org.type !== 'Sole Proprietorship' ? { panNumber: org.panNumber } : {}),
+        ...(org.type === 'Company' ? { cinNumber: org.cinNumber } : {}),
+        regAddress: org.regAddress, regLandmark: org.regLandmark, regCity: org.regCity,
+        regState: org.regState, regPinCode: org.regPinCode, regCountry: org.regCountry,
+    }
+
+    // Only send documents that belong to the selected organization type.
+    const allowedDocs = new Set([...documents.map(d => d.key), ...statutory.value.map(s => s.docKey), 'logo'])
+
+    const form = new FormData()
+    for (const [k, v] of Object.entries(fields)) if (v) form.append(k, v)
+    for (const [k, f] of Object.entries(files)) if (f && allowedDocs.has(k)) form.append(k, f)
+
+    submitting.value = true
+    try {
+        const res: any = await $fetch(PROFILE_URL, { method: 'POST', headers: authHeaders(), body: form })
+        for (const k of Object.keys(files)) delete files[k]
+        if (res?.data) applyProfile(res.data)
+        showToast('Profile submitted.')
+    } catch (err) {
+        showToast(errorText(err))
+    } finally {
+        submitting.value = false
+    }
 }
 
 function goToFirstPending() {
@@ -424,33 +556,33 @@ function goToFirstPending() {
 
 function showToast(msg: string) {
     toast.value = msg
-    setTimeout(() => { toast.value = '' }, 3000)
+    setTimeout(() => { toast.value = '' }, 4000)
+}
+
+// Fallback when the partner has no CRM record yet: show the login account details.
+async function loadAccountDetails() {
+    if (userId.value == null) return
+    try {
+        const res: any = await $fetch(`${config.public.apiBase}/api/users/view-admin-detail/${userId.value}`, { headers: authHeaders() })
+        const d = res?.data ?? {}
+        Object.assign(person, { firstName: d.first_name || '', lastName: d.last_name || '', email: d.email || '', mobile: d.phone1 || '' })
+    } catch (err) {
+        console.error('[ConsultantProfile] Failed to load account details:', err)
+    }
 }
 
 async function loadProfile() {
-    const token = getAccessToken()
-    if (!token || userId.value == null) return
+    if (!getAccessToken()) return
     try {
-        // Consultant accounts are returned by view-admin-detail
-        // ({ id, first_name, last_name, email, phone1, role }); view-student-detail is empty for them.
-        const res: any = await $fetch(`${config.public.apiBase}/api/users/view-admin-detail/${userId.value}`, {
-            headers: { Authorization: `Bearer ${token}` },
-        })
-        const d = res?.data ?? {}
-        Object.assign(person, {
-            firstName: d.first_name || '',
-            lastName: d.last_name || '',
-            email: d.email || '',
-            mobile: d.phone1 || '',
-            address: d.address || '',
-            city: d.city || '',
-            state: d.state || '',
-            country: d.country || '',
-            pincode: d.pincode || '',
-            image: d.image || null,
-        })
-    } catch (err) {
-        console.error('[ConsultantProfile] Failed to load profile:', err)
+        const res: any = await $fetch(PROFILE_URL, { headers: authHeaders() })
+        applyProfile(res?.data ?? {})
+    } catch (err: any) {
+        if (err?.status === 404) {
+            notice.value = 'Your partner record is not set up yet, so changes cannot be saved. Please contact GCC School.'
+        } else {
+            notice.value = errorText(err)
+        }
+        await loadAccountDetails()
     }
 }
 
@@ -462,6 +594,10 @@ onMounted(async () => {
     }
     await loadProfile()
     loading.value = false
+})
+
+onBeforeUnmount(() => {
+    if (person.image) URL.revokeObjectURL(person.image)
 })
 </script>
 
@@ -630,7 +766,7 @@ $red-soft: #fdecec;
 }
 .cons-label { display: block; font-size: 12px; font-weight: 600; color: #374151; margin-bottom: 6px; }
 
-.cons-field input, .cons-select {
+.cons-field input {
     width: 100%;
     height: 40px;
     border: 1px solid $line;
@@ -716,15 +852,35 @@ fieldset:disabled .cons-segment button { cursor: default; }
 .cons-docs { padding-top: 6px; padding-bottom: 6px; }
 .cons-doc-row {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 146px auto 72px;
+    grid-template-columns: minmax(0, 1fr) auto auto;
     align-items: center;
     gap: 12px;
     padding: 14px 0;
     border-bottom: 1px solid $line;
     &:last-child { border-bottom: 0; }
-    .cons-select { grid-column: 2; }
-    .cons-badge { grid-column: 3; justify-self: end; }
-    .cons-btn { grid-column: 4; }
+    .cons-badge { justify-self: end; }
+}
+.cons-doc-btns { display: flex; gap: 8px; justify-content: flex-end; }
+.cons-submit-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 16px 20px;
+    border: 1px solid $line;
+    border-radius: 16px;
+    background: #fff;
+    p { margin: 0; font-size: 13px; color: $muted; }
+    .cons-btn { flex: none; padding-left: 24px; padding-right: 24px; }
+    @media (max-width: 575px) { flex-direction: column; align-items: stretch; }
+}
+.cons-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.cons-notice {
+    display: flex; align-items: center; gap: 8px;
+    margin-bottom: 16px;
+    padding: 12px 16px;
+    border: 1px solid #f5d48a;
+    border-radius: 12px;
+    background: $amber-soft;
+    color: $amber;
+    font-size: 13.5px;
 }
 .cons-doc-info {
     strong { display: block; font-size: 13px; font-weight: 700; b { color: #dc2626; } }
@@ -839,9 +995,8 @@ fieldset:disabled .cons-segment button { cursor: default; }
     .cons-doc-row {
         grid-template-columns: 1fr auto;
         .cons-doc-info { grid-column: 1 / -1; }
-        .cons-select { grid-column: 1 / -1; }
         .cons-badge { grid-column: 1; justify-self: start; }
-        .cons-btn { grid-column: 2; }
+        .cons-doc-btns { grid-column: 2; }
     }
     .cons-segment { display: flex; button { min-width: 0; flex: 1; } }
 }
