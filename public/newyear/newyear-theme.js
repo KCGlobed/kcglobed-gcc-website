@@ -49,10 +49,13 @@
         img.insertAdjacentElement('afterend', x);
         function place() {
           var h = img.offsetHeight; if (!h) return;
-          // the original logo's height = the purple square; scale and offset the hat version to match
-          x.style.height = (h * SQ.h) + 'px'; x.style.width = 'auto';
-          x.style.left = (img.offsetLeft - h * SQ.left) + 'px';
-          x.style.top = (img.offsetTop - h * SQ.top) + 'px';
+          // GCC website: the navbar logo (GCC-School-Logo-White.jpeg, 487 x 161) has padding around it.
+          // Its purple square is 97px tall, from x 17 and y 32, so use the square itself, not the whole image.
+          var sq = h * 97 / 161, sqLeft = img.offsetLeft + h * 17 / 161, sqTop = img.offsetTop + h * 32 / 161;
+          // scale and offset the hat version so its purple square lands on the real one
+          x.style.height = (sq * SQ.h) + 'px'; x.style.width = 'auto';
+          x.style.left = (sqLeft - sq * SQ.left) + 'px';
+          x.style.top = (sqTop - sq * SQ.top) + 'px';
         }
         place();
         img.style.visibility = 'hidden';

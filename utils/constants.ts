@@ -253,9 +253,9 @@ export const blockedDates = [
 // Shown from the start date to the end date, both days included, by India time (IST).
 export const christmasThemeStart = "2026-12-10";
 // Ends on the 25th: the New Year theme starts on the 26th, and both at once would stack two logos.
-export const christmasThemeEnd = "2026-12-21";
+export const christmasThemeEnd = "2026-12-25";
 
 // New Year 2027 theme on the home page hero (fireworks, confetti, "2027" balloons, plane banner,
 // party-hat logo). Shown from the start date to the end date, both days included, by India time (IST).
-export const newYearThemeStart = "2026-12-22";
+export const newYearThemeStart = "2026-12-26";
 export const newYearThemeEnd = "2027-01-03";
