@@ -48,7 +48,7 @@
                                 <button type="button" class="cons-chevron" :class="{ closed: !open.person }" aria-label="Toggle section" @click="open.person = !open.person"><i class="ti ti-chevron-up"></i></button>
                             </header>
                             <div v-show="open.person" class="cons-card-body">
-                                <fieldset :disabled="submitting" class="cons-fields">
+                                <fieldset :disabled="busy" class="cons-fields">
                                     <div class="cons-row cons-row-3">
                                         <label class="cons-field"><span>First Name <b>*</b></span><input v-model.trim="person.firstName" type="text" /></label>
                                         <label class="cons-field"><span>Last Name <b>*</b></span><input v-model.trim="person.lastName" type="text" /></label>
@@ -71,6 +71,9 @@
                                         <label class="cons-field"><span>Country <b>*</b></span><input v-model.trim="person.country" type="text" /></label>
                                     </div>
                                 </fieldset>
+                                <div class="cons-actions">
+                                    <button type="button" class="cons-btn cons-btn--primary" :disabled="busy" @click="saveSection('person')">{{ savingSection === 'person' ? 'Saving…' : 'Save Details' }}</button>
+                                </div>
                             </div>
                         </section>
 
@@ -88,7 +91,7 @@
                                 <div class="cons-segment" role="tablist">
                                     <button v-for="t in orgTypes" :key="t" type="button" role="tab" :aria-selected="org.type === t" :class="{ active: org.type === t }" @click="org.type = t">{{ t }}</button>
                                 </div>
-                                <fieldset :disabled="submitting" class="cons-fields">
+                                <fieldset :disabled="busy" class="cons-fields">
                                     <div class="cons-row cons-row-3">
                                         <label class="cons-field"><span>Legal Name of Organization</span><input v-model.trim="org.legalName" type="text" /></label>
                                         <label class="cons-field"><span>Trade Name/Brand Name</span><input v-model.trim="org.tradeName" type="text" /></label>
@@ -105,35 +108,46 @@
                                 <hr class="cons-divider" />
                                 <h3 class="cons-subhead">Statutory details and documents</h3>
                                 <!-- Which documents show depends on the Type of Organization (see statutoryByType) -->
-                                <div class="cons-row cons-row-2">
-                                    <div v-for="s in statutory" :key="s.key" class="cons-field">
+                                <div class="cons-stat-grid">
+                                    <div v-for="s in statutory" :key="s.key" class="cons-stat">
                                         <!-- Statutory detail (number) -->
-                                        <span>{{ s.number }}</span>
-                                        <input v-if="s.field" v-model.trim="org[s.field]" type="text" :disabled="submitting" />
-
+                                        <label class="cons-field">
+                                            <span>{{ s.number }}</span>
+                                            <input v-if="s.field" v-model.trim="org[s.field]" type="text" :disabled="busy" />
+                                            <input v-else type="text" disabled placeholder="Not available yet" />
+                                        </label>
                                         <!-- Statutory document for that number -->
-                                        <div class="cons-file-line">
-                                            <span class="cons-file-doc">{{ s.doc }}</span>
-                                            <span v-if="hasFile(s.docKey)" class="cons-file-ok"><i class="ti ti-check"></i>{{ fileName(s.docKey) }}</span>
-                                            <span v-else class="cons-file-missing"><i class="ti ti-alert-circle"></i>Not uploaded</span>
-                                            <button v-if="hasFile(s.docKey)" type="button" class="cons-btn cons-btn--sm" @click="viewDoc(s.docKey)">View</button>
-                                            <button type="button" class="cons-btn cons-btn--sm" :disabled="submitting" @click="pickFile(s.docKey)">{{ hasFile(s.docKey) ? 'Replace' : 'Upload' }}</button>
+                                        <div class="cons-upload" :class="{ 'is-set': hasFile(s.docKey) }">
+                                            <span class="cons-upload-icon"><i class="ti" :class="hasFile(s.docKey) ? 'ti-check' : 'ti-file'"></i></span>
+                                            <div class="cons-upload-text">
+                                                <strong>{{ s.doc }}</strong>
+                                                <small :title="fileName(s.docKey)">{{ fileStatus(s.docKey) }}</small>
+                                            </div>
+                                            <div class="cons-upload-btns">
+                                                <button v-if="hasFile(s.docKey)" type="button" class="cons-btn cons-btn--sm cons-btn--ghost" @click="viewDoc(s.docKey)">View</button>
+                                                <button type="button" class="cons-btn cons-btn--sm" :disabled="busy" @click="pickFile(s.docKey)">{{ hasFile(s.docKey) ? 'Replace' : 'Upload' }}</button>
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
-                                <div class="cons-row cons-row-2">
-                                    <div class="cons-field">
-                                        <span>Organization Logo</span>
-                                        <div class="cons-logo-box">
-                                            <span class="cons-logo-mark">{{ logoInitials }}</span>
-                                            <span class="cons-logo-name">{{ fileName('logo') || 'No logo uploaded' }}</span>
-                                            <button v-if="hasFile('logo')" type="button" class="cons-btn cons-btn--sm" @click="viewDoc('logo')">View</button>
-                                            <button type="button" class="cons-btn cons-btn--sm" :disabled="submitting" @click="pickFile('logo')">{{ hasFile('logo') ? 'Replace' : 'Upload' }}</button>
+
+                                    <!-- Organization Logo: every type -->
+                                    <div class="cons-stat">
+                                        <span class="cons-label">Organization Logo</span>
+                                        <div class="cons-upload" :class="{ 'is-set': hasFile('logo') }">
+                                            <span class="cons-upload-icon cons-upload-icon--logo">{{ logoInitials }}</span>
+                                            <div class="cons-upload-text">
+                                                <strong>Logo</strong>
+                                                <small :title="fileName('logo')">{{ fileStatus('logo') }}</small>
+                                            </div>
+                                            <div class="cons-upload-btns">
+                                                <button v-if="hasFile('logo')" type="button" class="cons-btn cons-btn--sm cons-btn--ghost" @click="viewDoc('logo')">View</button>
+                                                <button type="button" class="cons-btn cons-btn--sm" :disabled="busy" @click="pickFile('logo')">{{ hasFile('logo') ? 'Replace' : 'Upload' }}</button>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
 
-                                <fieldset :disabled="submitting" class="cons-fields">
+                                <fieldset :disabled="busy" class="cons-fields">
                                     <hr class="cons-divider" />
                                     <h3 class="cons-subhead">Registered Address</h3>
                                     <div class="cons-row cons-row-addr">
@@ -147,6 +161,9 @@
                                         <label class="cons-field"><span>Country</span><input v-model.trim="org.regCountry" type="text" /></label>
                                     </div>
                                 </fieldset>
+                                <div class="cons-actions">
+                                    <button type="button" class="cons-btn cons-btn--primary" :disabled="busy" @click="saveSection('org')">{{ savingSection === 'org' ? 'Saving…' : 'Save Organization' }}</button>
+                                </div>
                             </div>
                         </section>
 
@@ -167,10 +184,13 @@
                                     <span class="cons-badge" :class="docs[d.key] ? 'cons-badge--green' : files[d.key] ? 'cons-badge--purple' : 'cons-badge--amber'">{{ docs[d.key] && !files[d.key] ? 'Uploaded' : files[d.key] ? 'Ready to submit' : 'Pending' }}</span>
                                     <div class="cons-doc-btns">
                                         <button v-if="hasFile(d.key)" type="button" class="cons-btn cons-btn--outline" @click="viewDoc(d.key)">View</button>
-                                        <button type="button" class="cons-btn" :class="hasFile(d.key) ? 'cons-btn--outline' : 'cons-btn--primary'" :disabled="submitting" @click="pickFile(d.key)">
+                                        <button type="button" class="cons-btn" :class="hasFile(d.key) ? 'cons-btn--outline' : 'cons-btn--primary'" :disabled="busy" @click="pickFile(d.key)">
                                             {{ hasFile(d.key) ? 'Replace' : 'Upload' }}
                                         </button>
                                     </div>
+                                </div>
+                                <div class="cons-actions">
+                                    <button type="button" class="cons-btn cons-btn--primary" :disabled="busy" @click="saveSection('docs')">{{ savingSection === 'docs' ? 'Saving…' : 'Save Documents' }}</button>
                                 </div>
                             </div>
                         </section>
@@ -211,7 +231,7 @@
                         <!-- One submit for the whole profile: all fields and all chosen files in one request -->
                         <div class="cons-submit-bar">
                             <p>{{ pendingCount ? `${pendingCount} file(s) ready to upload. ` : '' }}Review your details, then submit the whole profile.</p>
-                            <button type="button" class="cons-btn cons-btn--primary" :disabled="submitting" @click="submitProfile">
+                            <button type="button" class="cons-btn cons-btn--primary" :disabled="busy" @click="submitProfile">
                                 {{ submitting ? 'Submitting…' : 'Submit Profile' }}
                             </button>
                         </div>
@@ -345,6 +365,7 @@ const files = reactive<Record<string, File | null>>({})
 const pendingCount = computed(() => Object.values(files).filter(Boolean).length)
 const hasFile = (key: string) => !!(files[key] || docs[key])
 const fileName = (key: string) => files[key]?.name || docs[key]?.fileName || ''
+const fileStatus = (key: string) => files[key] ? `${files[key]!.name} · not saved yet` : docs[key]?.fileName || 'Not uploaded · PDF, JPG, PNG or Word, up to 50 MB'
 const leadNo = ref('')
 
 // Pricing is defined by GCC School and is read-only for the consultant.
@@ -506,42 +527,87 @@ function onFileChosen(e: Event) {
     files[key] = file
 }
 
-// Submit the whole profile in one request: every filled field and every chosen file.
-// The API keeps stored values for missing or empty fields, so empty fields are left out.
-const submitting = ref(false)
-async function submitProfile() {
-    const fields: Record<string, string> = {
-        // Authorised Person
-        firstName: person.firstName, lastName: person.lastName,
-        mobile: joinPhone(person.countryCode, person.mobile),
-        email: person.email,
-        altEmail: person.altEmail, address: person.address, landmark: person.landmark,
-        city: person.city, state: person.state, pinCode: person.pinCode, country: person.country,
-        // Organization
-        orgType: orgTypeValues[org.type] ?? '',
-        legalName: org.legalName, tradeName: org.tradeName, officialEmail: org.officialEmail, website: org.website,
-        officePhone: joinPhone(org.officeCC, org.officePhone),
-        gstNumber: org.gstNumber, tanNumber: org.tanNumber,
-        // PAN is kept only for Company and Partnership, CIN only for Company.
-        ...(org.type !== 'Sole Proprietorship' ? { panNumber: org.panNumber } : {}),
-        ...(org.type === 'Company' ? { cinNumber: org.cinNumber } : {}),
-        regAddress: org.regAddress, regLandmark: org.regLandmark, regCity: org.regCity,
-        regState: org.regState, regPinCode: org.regPinCode, regCountry: org.regCountry,
+type Section = 'person' | 'org' | 'docs'
+
+// Fields and files of one section, as the API names them.
+function sectionPayload(section: Section): { fields: Record<string, string>; fileKeys: string[] } {
+    if (section === 'person') {
+        return {
+            fields: {
+                firstName: person.firstName, lastName: person.lastName,
+                mobile: joinPhone(person.countryCode, person.mobile),
+                email: person.email,
+                altEmail: person.altEmail, address: person.address, landmark: person.landmark,
+                city: person.city, state: person.state, pinCode: person.pinCode, country: person.country,
+            },
+            fileKeys: [],
+        }
     }
+    if (section === 'org') {
+        return {
+            fields: {
+                orgType: orgTypeValues[org.type] ?? '',
+                legalName: org.legalName, tradeName: org.tradeName, officialEmail: org.officialEmail, website: org.website,
+                officePhone: joinPhone(org.officeCC, org.officePhone),
+                gstNumber: org.gstNumber, tanNumber: org.tanNumber,
+                // PAN is kept only for Company and Partnership, CIN only for Company.
+                ...(org.type !== 'Sole Proprietorship' ? { panNumber: org.panNumber } : {}),
+                ...(org.type === 'Company' ? { cinNumber: org.cinNumber } : {}),
+                regAddress: org.regAddress, regLandmark: org.regLandmark, regCity: org.regCity,
+                regState: org.regState, regPinCode: org.regPinCode, regCountry: org.regCountry,
+            },
+            // Only documents that belong to the selected organization type.
+            fileKeys: [...statutory.value.map(s => s.docKey), 'logo'],
+        }
+    }
+    return { fields: {}, fileKeys: documents.map(d => d.key) }
+}
 
-    // Only send documents that belong to the selected organization type.
-    const allowedDocs = new Set([...documents.map(d => d.key), ...statutory.value.map(s => s.docKey), 'logo'])
-
+// Send sections to POST /api/students/consultant/profile/ as one multipart request.
+// The API keeps stored values for missing or empty fields, so empty fields are left out.
+async function sendSections(sections: Section[]) {
     const form = new FormData()
-    for (const [k, v] of Object.entries(fields)) if (v) form.append(k, v)
-    for (const [k, f] of Object.entries(files)) if (f && allowedDocs.has(k)) form.append(k, f)
+    const sentFiles: string[] = []
+    for (const section of sections) {
+        const { fields, fileKeys } = sectionPayload(section)
+        for (const [k, v] of Object.entries(fields)) if (v) form.append(k, v)
+        for (const k of fileKeys) {
+            const f = files[k]
+            if (f) { form.append(k, f); sentFiles.push(k) }
+        }
+    }
+    if (![...form.keys()].length) {
+        showToast('Nothing to save yet.')
+        return false
+    }
+    const res: any = await $fetch(PROFILE_URL, { method: 'POST', headers: authHeaders(), body: form })
+    // Files of other sections stay on the page until their section is saved.
+    for (const k of sentFiles) delete files[k]
+    if (res?.data) applyProfile(res.data)
+    return true
+}
 
+const submitting = ref(false)
+const savingSection = ref<Section | ''>('')
+const busy = computed(() => submitting.value || !!savingSection.value)
+
+// Save one section on its own.
+async function saveSection(section: Section) {
+    savingSection.value = section
+    try {
+        if (await sendSections([section])) showToast('Saved.')
+    } catch (err) {
+        showToast(errorText(err))
+    } finally {
+        savingSection.value = ''
+    }
+}
+
+// Submit the whole profile in one request: every filled field and every chosen file.
+async function submitProfile() {
     submitting.value = true
     try {
-        const res: any = await $fetch(PROFILE_URL, { method: 'POST', headers: authHeaders(), body: form })
-        for (const k of Object.keys(files)) delete files[k]
-        if (res?.data) applyProfile(res.data)
-        showToast('Profile submitted.')
+        if (await sendSections(['person', 'org', 'docs'])) showToast('Profile submitted.')
     } catch (err) {
         showToast(errorText(err))
     } finally {
@@ -807,29 +873,42 @@ fieldset:disabled .cons-segment button { cursor: default; }
 .cons-divider { border: 0; border-top: 1px solid $line; margin: 18px 0; }
 .cons-subhead { font-size: 13px; font-weight: 700; color: #374151; margin: 0 0 14px; }
 
-.cons-file-line {
-    display: flex; align-items: center; justify-content: space-between;
-    font-size: 12px;
+.cons-field input:disabled { cursor: not-allowed; color: $muted; }
+
+/* Statutory number + its document */
+.cons-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 16px;
 }
-.cons-file-ok { color: #374151; i { color: #16a34a; margin-right: 6px; } }
-.cons-file-missing { color: #b45309; i { margin-right: 6px; } }
-.cons-file-line { gap: 8px; }
-.cons-file-doc { flex: 1; font-weight: 600; color: #374151; }
-.cons-field input[readonly] { cursor: default; }
-.cons-logo-box {
-    display: flex; align-items: center; gap: 12px;
-    padding: 10px;
+.cons-stat { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.cons-stat input:not(:disabled) { background: #fff; }
+.cons-upload {
+    display: flex; align-items: center; gap: 10px;
+    min-width: 0;
+    padding: 10px 12px;
     border: 1px dashed #d4d4dc;
     border-radius: 8px;
+    background: #fafafc;
+    &.is-set { border-style: solid; border-color: #cfe9d8; background: #f5fbf7; }
 }
-.cons-logo-mark {
-    width: 52px; height: 52px;
+.cons-upload-icon {
+    flex: none;
+    width: 34px; height: 34px;
     border-radius: 8px;
-    background: #4c1373; color: #fff;
     display: grid; place-items: center;
-    font-weight: 700; font-size: 18px;
+    background: #fff; border: 1px solid $line;
+    color: $muted; font-size: 16px;
+    .is-set & { color: #16a34a; border-color: #cfe9d8; }
+    &--logo { background: #4c1373; border-color: #4c1373; color: #fff; font-size: 13px; font-weight: 700; .is-set & { color: #fff; border-color: #4c1373; } }
 }
-.cons-logo-name { flex: 1; font-size: 12px; color: #374151; }
+.cons-upload-text {
+    flex: 1; min-width: 0;
+    display: flex; flex-direction: column; gap: 2px;
+    strong { font-size: 12.5px; font-weight: 600; color: #374151; line-height: 1.3; }
+    small { font-size: 11.5px; color: $muted; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
+.cons-upload-btns { flex: none; display: flex; gap: 6px; }
 
 /* Buttons. Upload/View inside Organization Details work only in edit mode (disabled fieldset). */
 .cons-btn {
@@ -841,15 +920,16 @@ fieldset:disabled .cons-segment button { cursor: default; }
     border: 1px solid #d4d4dc;
     background: #fff; color: $ink;
     white-space: nowrap;
-    &--sm { height: 36px; padding: 0 14px; }
+    &--sm { height: 32px; padding: 0 12px; font-size: 12px; }
     &--primary { background: $brand; border-color: $brand; color: #fff; &:hover { background: #730c68; } }
     &--outline { background: #fff; }
-    &--ghost { border-color: transparent; }
+    &--ghost { border-color: transparent; background: transparent; color: $brand; &:hover { background: $brand-soft; } }
 }
-.cons-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+.cons-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; padding-top: 16px; border-top: 1px solid $line; }
 
 /* Documents */
 .cons-docs { padding-top: 6px; padding-bottom: 6px; }
+.cons-docs .cons-actions { border-top: 0; margin-top: 0; padding-bottom: 10px; }
 .cons-doc-row {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto auto;
@@ -990,7 +1070,7 @@ fieldset:disabled .cons-segment button { cursor: default; }
     .cons-hero { flex-direction: column; align-items: flex-start; padding: 20px; }
     .cons-hero-status { position: static !important; }
     .cons-card-body { padding: 16px; }
-    .cons-row-3, .cons-row-4, .cons-row-addr, .cons-row-2 { grid-template-columns: 1fr; }
+    .cons-row-3, .cons-row-4, .cons-row-addr, .cons-row-2, .cons-stat-grid { grid-template-columns: 1fr; }
     .cons-terms { grid-template-columns: 1fr 1fr; }
     .cons-doc-row {
         grid-template-columns: 1fr auto;
